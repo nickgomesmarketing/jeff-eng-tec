@@ -524,8 +524,8 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.page.enter .hero .eyebrow,.page.enter .hero h1,.page.enter .hero .who-what,.page.enter .hero .ctas,.page.enter .hero .mission{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
-.page.enter .hero h1{animation-delay:.1s}.page.enter .hero .who-what{animation-delay:.22s}.page.enter .hero .ctas{animation-delay:.34s}.page.enter .hero .mission{animation-delay:.45s}
+.page.enter .hero .eyebrow,.page.enter .hero h1,.page.enter .hero .sectors,.page.enter .hero .ctas,.page.enter .hero .mission{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+.page.enter .hero h1{animation-delay:.1s}.page.enter .hero .sectors{animation-delay:.22s}.page.enter .hero .ctas{animation-delay:.34s}.page.enter .hero .mission{animation-delay:.45s}
 @keyframes kenburns{from{transform:scale(1.08)}to{transform:scale(1)}}
 .page.enter .hero-bg{animation:kenburns 6s ease-out both}
 .anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -754,7 +754,32 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .wv-axis i{flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#F26A1B,#4F8FCB,#2FB585);position:relative}
 .wv-axis i::after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid #2FB585;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
 @media (max-width:880px){.wave-prev{grid-template-columns:1fr;gap:30px}.wave-prev>.wv:nth-child(1),.wave-prev>.wv:nth-child(2){margin-top:0}.wv:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-28px;transform:translateX(-50%) rotate(90deg)}.wv .num{font-size:60px}}
+
+/* ---------- versão enxuta ---------- */
+.hero .wrap{grid-template-columns:minmax(0,1fr)!important;padding-block:120px 96px}
+.hero h1{font-size:clamp(40px,5.4vw,72px);max-width:900px}
+.hero-bg::after{background:linear-gradient(90deg,rgba(5,22,35,.97) 0%,rgba(5,22,35,.9) 40%,rgba(5,22,35,.55) 75%,rgba(5,22,35,.7) 100%),linear-gradient(0deg,rgba(5,22,35,.9) 0%,rgba(5,22,35,0) 45%)}
+.sectors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sectors li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 14px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#E3EAF1;background:rgba(7,29,43,.4)}
+.hero .ctas{align-items:center;gap:26px;margin-top:36px}
+.text-link{display:inline-flex;gap:8px;align-items:center;font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:4px}
+.text-link svg{width:16px;height:16px;transition:transform .25s}
+.text-link:hover{border-color:var(--orange)}.text-link:hover svg{transform:translateX(4px)}
+.calc-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:28px 40px;align-items:center;background:var(--navy-900);color:#fff;border-radius:10px;padding:32px 36px}
+.calc-band .field label{color:#E3EAF1}
+.calc-out{display:grid;gap:8px;border-left:1px solid var(--line-dark);padding-left:36px}
+.calc-out .mono{color:var(--steel)}
+.calc-out .ticker{font:700 clamp(38px,4vw,54px)/1 var(--f-display);color:var(--orange);font-variant-numeric:tabular-nums}
+.calc-out .text-link{justify-self:start;margin-top:6px}
+.svc-list li{align-items:center}
+.svc-list b{font-size:25px}
+.mission-band{background:var(--navy-900);color:#fff;padding-block:80px}
+.mission-band h2{font-size:clamp(30px,3.8vw,48px);text-transform:uppercase;margin:16px 0 30px;max-width:900px}
+.mission-band h2 em{font-style:normal;color:var(--orange)}
+.mission-band .triad{max-width:420px;text-align:left}
+@media (max-width:880px){.calc-band{grid-template-columns:1fr;padding:24px}.calc-out{border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:18px}.hero .wrap{padding-block:72px 56px}}
 </style>
+
 <style>body{margin:0}</style>
 </head>
 <body>
@@ -786,18 +811,6 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   </defs>
 </svg>
 
-<div class="proto" role="note"><div class="wrap">
-  <span><b>Protótipo navegável</b> · proposta de site para a Jeff.Eng.Tec por Nicholas Gomes</span>
-</div></div>
-
-<div class="topbar"><div class="wrap">
-  <div class="row">
-    <span><svg><use href="#i-phone"/></svg>(22) 99972-1234</span>
-    <span><svg><use href="#i-mail"/></svg>contato@jeffengtec.com.br</span>
-  </div>
-  <div class="row"><span><svg><use href="#i-pin"/></svg>Campos dos Goytacazes · RJ</span></div>
-</div></div>
-
 <header class="header">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Jeff.Eng.Tec, início">
@@ -820,30 +833,18 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 </header>
 
 <main id="conteudo">
-<div class="page" data-page="inicio">
 <div class="hero">
   <div class="hero-bg" style="--hero-img:url(assets/hero.jpg)"></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Confiabilidade que movimenta resultados</span>
-      <h1>Consultoria em manutenção e confiabilidade para indústrias de alta performance<em>.</em></h1>
-      <div class="who-what">
-        <div><span class="mono">Para quem</span><p>Gestores de manutenção, operação e diretoria de <b>mineração, siderurgia, portos e energia</b> que convivem com paradas não planejadas, corretivas caras e riscos na execução.</p></div>
-      </div>
+      <h1>Manutenção e confiabilidade para indústrias de alta performance<em>.</em></h1>
+      <ul class="sectors" aria-label="Setores atendidos"><li>Mineração</li><li>Siderurgia</li><li>Portos</li><li>Energia</li></ul>
       <div class="ctas">
-        <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico em 3 minutos <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico <svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="#servicos">Ver serviços <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <aside class="mission" aria-label="Nossa missão">
-      <span class="eyebrow">Nossa missão</span>
-      <p>Gerar valor para o negócio através da <b>confiabilidade</b> e da <b>gestão de ativos</b>.</p>
-      <div class="triad">
-        <div><svg><use href="#i-perf"/></svg>Performance</div>
-        <div><svg><use href="#i-shield"/></svg>Risco</div>
-        <div><svg><use href="#i-cost"/></svg>Custo</div>
-      </div>
-    </aside>
   </div>
 </div>
 <div class="stats" aria-label="Números">
@@ -855,31 +856,13 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div>
   </div>
 </div>
-
 <section class="light" aria-labelledby="dor-t">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">O ponto de partida</span><h2 id="dor-t">Quando a urgência <em>vira rotina</em></h2></div>
-      <p>O primeiro objetivo não é implantar tudo. É interromper a perda de controle e recuperar a capacidade de gestão da manutenção.</p>
-    </div>
-    <div class="pain">
-      <div class="question">
-        <div><span class="eyebrow">A pergunta decisiva</span><h3 style="margin-top:16px">Quanto custa continuar sem previsibilidade?</h3></div>
-        <div class="calc">
-          <div class="field"><label for="hCost">Custo de 1 hora de parada <output id="hCostO">R$ 50.000</output></label><input type="range" id="hCost" min="5000" max="500000" step="5000" value="50000"></div>
-          <div class="field"><label for="hHours">Horas paradas por mês <output id="hHoursO">18 h</output></label><input type="range" id="hHours" min="1" max="120" step="1" value="18"></div>
-          <div class="cost">Perda anual com paradas não planejadas</div>
-          <div class="ticker" id="ticker">R$ 10.800.000</div>
-        </div>
-      </div>
-      <ul>
-        <li>Paradas e falhas recorrentes, sem registro confiável</li>
-        <li>Despesas corretivas não previstas no orçamento</li>
-        <li>Backlog, ordens de serviço e prioridades sem controle</li>
-        <li>Equipes desorientadas e expostas a riscos</li>
-        <li>Desconhecimento do equilíbrio entre dimensionamento, confiabilidade, custos e riscos</li>
-      </ul>
-      <div class="promise"><strong>Mais previsibilidade. Menos perdas. Riscos sob controle.</strong><span>A Jeff.Eng.Tec entra como parceira da sua equipe: foco, método, disciplina e apoio na execução.</span></div>
+    <div class="sec-head"><span class="eyebrow">O ponto de partida</span><h2 id="dor-t">Quanto custa continuar <em>sem previsibilidade?</em></h2><p>Mova os controles e veja a perda anual da sua planta com paradas não planejadas.</p></div>
+    <div class="calc-band">
+      <div class="field"><label for="hCost">Custo de 1 hora de parada <output id="hCostO">R$ 50.000</output></label><input type="range" id="hCost" min="5000" max="500000" step="5000" value="50000"></div>
+      <div class="field"><label for="hHours">Horas paradas por mês <output id="hHoursO">18 h</output></label><input type="range" id="hHours" min="1" max="120" step="1" value="18"></div>
+      <div class="calc-out"><span class="mono">Perda anual</span><div class="ticker" id="ticker">R$ 10.800.000</div><a class="text-link" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -889,46 +872,42 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div class="split-txt">
       <span class="eyebrow">O que fazemos</span>
       <h2 id="hs-t" class="h2">Da ordem de serviço à <em>decisão de investimento</em></h2>
-      <p>A consultoria cobre a manutenção inteira: a rotina do PCM, a análise das falhas, a estratégia por criticidade e a gestão do ciclo de vida dos ativos. Cada frente entra no momento certo, conforme a maturidade da planta.</p>
-      <a class="more-link" href="#servicos">Ver todos os serviços <svg><use href="#i-arrow"/></svg></a>
+      <p>Toda a manutenção, do PCM à gestão do ciclo de vida dos ativos.</p>
+      <a class="more-link" href="#servicos">Ver serviços <svg><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="svc-list">
-      <li><svg><use href="#i-gear"/></svg><div><b>Engenharia de manutenção</b><span>Fluxo completo da OS, backlog, programação, planos e MRO por criticidade.</span></div></li>
-      <li><svg><use href="#i-shield"/></svg><div><b>Confiabilidade e desempenho</b><span>RCA com FRACAS, criticidade, FMEA e RCM, Pareto de perdas e bad actors.</span></div></li>
-      <li><svg><use href="#i-target"/></svg><div><b>Gestão de ativos</b><span>Sistema alinhado à ISO 55001 e decisões de CAPEX e OPEX por LCC/TOTEX.</span></div></li>
-      <li><svg><use href="#i-monitor"/></svg><div><b>Monitoramento e diagnóstico</b><span>Preditiva no intervalo P–F, indicadores com dono e Manutenção 4.0.</span></div></li>
+      <li><svg><use href="#i-gear"/></svg><b>Engenharia de manutenção</b></li>
+      <li><svg><use href="#i-shield"/></svg><b>Confiabilidade e desempenho</b></li>
+      <li><svg><use href="#i-target"/></svg><b>Gestão de ativos</b></li>
+      <li><svg><use href="#i-monitor"/></svg><b>Monitoramento e diagnóstico</b></li>
     </ul>
   </div>
 </section>
 
 <section class="dark" aria-labelledby="hm-t">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Como trabalhamos</span><h2 id="hm-t">Três ondas, <em>resultados progressivos</em></h2></div>
-      <p>Nenhuma meta é prometida antes do baseline. Cada onda tem OKRs, backlog e critérios de aceite, e a seguinte só começa quando a anterior está sustentada.</p>
-    </div>
+    <div class="sec-head"><span class="eyebrow">Como trabalhamos</span><h2 id="hm-t">Três ondas, <em>resultados progressivos</em></h2><p>Cada onda só começa quando a anterior está sustentada.</p></div>
     <div class="wave-prev">
-      <div class="wv" style="--wc:#F26A1B"><div class="wv-top"><span class="num">01</span><span class="wv-ico"><svg><use href="#i-risk"/></svg></span></div><span class="mono">Onda 01 · Estabilizar</span><b>Baixar o mato alto</b><p>Pareto de perdas, RCA das falhas recorrentes, fluxo de OS e bloqueio seguro de energias.</p><div class="deliv"><span class="mono">Entrega</span>Perdas e riscos visíveis, painel ativo e quick wins</div></div>
-      <div class="wv" style="--wc:#4F8FCB"><div class="wv-top"><span class="num">02</span><span class="wv-ico"><svg><use href="#i-gear"/></svg></span></div><span class="mono">Onda 02 · Estruturar</span><b>Organizar a base</b><p>Árvore de ativos, criticidade, FMEA e RCM, planos por modo de falha e MRO integrado.</p><div class="deliv"><span class="mono">Entrega</span>RACI/SIPOC, cadastro e criticidade validados</div></div>
-      <div class="wv" style="--wc:#2FB585"><div class="wv-top"><span class="num">03</span><span class="wv-ico"><svg><use href="#i-perf"/></svg></span></div><span class="mono">Onda 03 · Sustentar</span><b>Consolidar o valor</b><p>SAMP e planos de gestão de ativos, estudos LCC e RAM, governança e continuidade.</p><div class="deliv"><span class="mono">Entrega</span>Decisões por ciclo de vida e governança operante</div></div>
+      <div class="wv" style="--wc:#F26A1B"><div class="wv-top"><span class="num">01</span><span class="wv-ico"><svg><use href="#i-risk"/></svg></span></div><span class="mono">Estabilizar</span><b>Baixar o mato alto</b><div class="deliv"><span class="mono">Entrega</span>Perdas e riscos sob controle</div></div>
+      <div class="wv" style="--wc:#4F8FCB"><div class="wv-top"><span class="num">02</span><span class="wv-ico"><svg><use href="#i-gear"/></svg></span></div><span class="mono">Estruturar</span><b>Organizar a base</b><div class="deliv"><span class="mono">Entrega</span>Criticidade e planos validados</div></div>
+      <div class="wv" style="--wc:#2FB585"><div class="wv-top"><span class="num">03</span><span class="wv-ico"><svg><use href="#i-perf"/></svg></span></div><span class="mono">Sustentar</span><b>Consolidar o valor</b><div class="deliv"><span class="mono">Entrega</span>Gestão de ativos operante</div></div>
     </div>
     <div class="wv-axis" aria-hidden="true"><span>Reação</span><i></i><span>Previsibilidade</span></div>
-    <a class="more-link light-link" href="#metodo">Ver o método completo, com backlog e OKRs <svg><use href="#i-arrow"/></svg></a>
+    <a class="more-link light-link" href="#metodo">Ver o método <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
 <section class="sim" aria-labelledby="hsim-t">
   <div class="wrap split">
     <div class="split-txt">
-      <span class="eyebrow">Experimente agora</span>
-      <h2 id="hsim-t" class="h2">Qual é o nível de confiabilidade da <em>sua planta</em>?</h2>
-      <p style="color:#B9C8D6">Em 10 perguntas rápidas sobre OS, falhas, preditiva, bloqueio e gestão de ativos, o simulador mostra a planta reagindo a cada resposta e entrega:</p>
-      <ul class="ticks"><li>Índice de confiabilidade de 0 a 100 e nível de maturidade</li><li>Perda anual estimada com paradas</li><li>Plano de ação priorizado e por qual onda começar</li></ul>
-      <a class="btn btn-primary" href="#simulador" style="margin-top:8px">Fazer o diagnóstico em 3 minutos <svg><use href="#i-arrow"/></svg></a>
+      <span class="eyebrow">Experimente</span>
+      <h2 id="hsim-t" class="h2">Qual é o nível da <em>sua planta</em>?</h2>
+      <p style="color:#B9C8D6">10 perguntas, resultado na hora, com plano de ação.</p>
+      <a class="btn btn-primary" href="#simulador" style="margin-top:24px">Fazer o diagnóstico <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="sim-prev" aria-hidden="true">
-      <div class="sp-q"><span class="mono" style="color:var(--orange)">Missão 3 de 10 · Confiabilidade e RCA</span><b>Quando uma falha se repete, o que acontece?</b>
-        <div class="sp-o">0 · Troca-se a peça e a vida segue</div><div class="sp-o">1 · Discute-se o problema, sem registro</div><div class="sp-o on">2 · Fazemos RCA nas falhas de maior impacto</div><div class="sp-o">3 · RCA com FRACAS e verificação de eficácia</div></div>
+      <div class="sp-q"><span class="mono" style="color:var(--orange)">Missão 3 de 10</span><b>Quando uma falha se repete, o que acontece?</b>
+        <div class="sp-o">Troca-se a peça e a vida segue</div><div class="sp-o on">Fazemos RCA nas falhas de maior impacto</div></div>
       <div class="sp-assets"><span data-s="0">Britador</span><span data-s="1">Correia</span><span data-s="2">Moinho</span><span data-s="3">Bomba</span></div>
     </div>
   </div>
@@ -940,12 +919,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div>
       <span class="eyebrow">Quem está por trás</span>
       <h2 id="hb-t" class="h2">Jefferson Alvarenga Lima</h2>
-      <p class="bio-intro" style="margin-top:14px">Mais de 30 anos dentro de operações de <b>siderurgia, mineração e portos</b>. A Jeff.Eng.Tec leva para a sua planta o que funcionou no chão de fábrica dessas operações.</p>
-      <div class="facts">
-        <div><b>LLX Minas-Rio</b><span>Coordenação de PCM</span></div>
-        <div><b>Ferroport</b><span>Liderança da engenharia de manutenção e confiabilidade</span></div>
-        <div><b>ABRAMAN 2025</b><span>2º lugar com estudo de LCCA de motores elétricos</span></div>
-      </div>
+      <p class="bio-intro" style="margin-top:14px">Mais de 30 anos em <b>siderurgia, mineração e portos</b>.</p>
       <a class="more-link" href="#quem-somos">Conhecer a trajetória <svg><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -955,13 +929,13 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   <div class="wrap duo">
     <article class="case-feat">
       <div class="ph" style="background-image:url(assets/hero.jpg)"><span class="kpi">+21%</span></div>
-      <div class="bd"><span class="eyebrow">Case · Mineração</span><h3 id="hc-t">Aumento de 21% na disponibilidade operacional</h3><p>RCA das falhas recorrentes e criticidade aplicada aos ativos que mais pesavam na produção. Resultados também em portos, siderurgia e energia.</p><a class="more-link" href="#cases">Ver cases por setor <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="bd"><span class="eyebrow">Case · Mineração</span><h3 id="hc-t">Mais disponibilidade operacional</h3><a class="more-link" href="#cases">Ver cases <svg><use href="#i-arrow"/></svg></a></div>
     </article>
     <article class="art-feat">
-      <span class="eyebrow">Do blog</span>
+      <span class="eyebrow">Artigo</span>
       <h3>Quanto custa uma hora de parada não planejada?</h3>
-      <p>Produção perdida é só a parte visível. Somam-se horas extras, peças compradas em regime de urgência, frete expresso e o risco de intervir sem planejamento. O primeiro passo para controlar esse custo é medi-lo por evento e montar o Pareto das grandes perdas: em geral, poucos ativos respondem pela maior parte do prejuízo.</p>
-      <a class="more-link" href="#artigo-custo-parada">Ler o artigo completo <svg><use href="#i-arrow"/></svg></a>
+      <p>Produção perdida é só a parte visível do custo.</p>
+      <a class="more-link" href="#artigo-custo-parada">Ler artigo <svg><use href="#i-arrow"/></svg></a>
     </article>
   </div>
 </section>
@@ -995,6 +969,13 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
         </div>
       </div>
     </div>
+  </div>
+</section>
+<section class="mission-band" aria-labelledby="mis-t">
+  <div class="wrap">
+    <span class="eyebrow">Nossa missão</span>
+    <h2 id="mis-t">Gerar valor para o negócio através da <em>confiabilidade</em> e da <em>gestão de ativos</em>.</h2>
+    <div class="triad"><div><svg><use href="#i-perf"/></svg>Performance</div><div><svg><use href="#i-shield"/></svg>Risco</div><div><svg><use href="#i-cost"/></svg>Custo</div></div>
   </div>
 </section>
 <div class="values" aria-label="Valores">
@@ -1226,7 +1207,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     </div>
     <div><h4>Serviços</h4><a href="#servicos">Engenharia de manutenção</a><a href="#servicos">Confiabilidade e desempenho</a><a href="#servicos">Gestão de ativos</a><a href="#servicos">Monitoramento e diagnóstico</a></div>
     <div><h4>Empresa</h4><a href="#metodo">Método em três ondas</a><a href="#quem-somos">Trajetória</a><a href="#cases">Cases</a><a href="#artigos">Artigos e cursos</a></div>
-    <div><h4>Contato</h4><a href="#simulador">Simulador de confiabilidade</a><a href="#contato">Solicitar visita técnica</a><a href="https://www.linkedin.com/in/jeffersonalvarengalima-br251073/" target="_blank" rel="noopener">LinkedIn do Jefferson</a><span style="display:block;padding:4px 0">Campos dos Goytacazes-RJ</span></div>
+    <div><h4>Contato</h4><a href="#simulador">Simulador de confiabilidade</a><a href="#contato">Solicitar visita técnica</a><a href="https://www.linkedin.com/in/jeffersonalvarengalima-br251073/" target="_blank" rel="noopener">LinkedIn do Jefferson</a><span style="display:block;padding:4px 0">(22) 99972-1234</span><span style="display:block;padding:4px 0">contato@jeffengtec.com.br</span><span style="display:block;padding:4px 0">Campos dos Goytacazes-RJ</span></div>
     <div class="base"><span>Jeff Engenharia de Manutenção e Confiabilidade Ltda · CNPJ 68.908.861/0001-06</span><span>Performance · Risco · Custo · Sustentabilidade</span></div>
   </div>
 </footer>
@@ -1620,7 +1601,7 @@ window.addEventListener('hashchange',route);
 
 /* revelar ao rolar + contadores */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
 const sib=new Map();
 document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
 if(!reduce&&'IntersectionObserver' in window){
