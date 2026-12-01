@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jeff.Eng.Tec: consultoria em engenharia de manutenção, confiabilidade e gestão de ativos para indústrias de alta performance.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>Jeff.Eng.Tec</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: marca industrial navy + laranja; faixas cheias alternando campo escuro (operação) e chão claro (método), grade de 12 col. em 1200px */
+:root{
+  --navy-950:#051623; --navy-900:#071D2B; --navy-800:#0C2638; --navy-700:#143349; --navy-600:#1E4460;
+  --orange:#F26A1B; --orange-600:#D9560B; --orange-100:#FDEBDD;
+  --paper:#F3F5F7; --white:#FFFFFF; --ink:#0E1B26; --ink-2:#405263; --steel:#93A6B8; --line:#DCE3EA; --line-dark:#21415A;
+  --ok:#22A06B; --warn:#E8A317; --bad:#D64545; --wave3:#1F7A5E;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1200px; --r:6px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-900)}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--orange)}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tbc{display:inline-block;vertical-align:middle;font:500 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border:1px dashed currentColor;border-radius:3px;color:var(--warn);margin-left:6px;white-space:nowrap}
+.on-light .tbc,.light .tbc{color:#9A6A00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font:700 16px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-600)}
+.btn-ghost{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
+.btn-ghost:hover{background:#fff;color:var(--navy-900)}
+.btn-dark{background:var(--navy-900);color:#fff}
+.btn-dark:hover{background:var(--navy-700)}
+.btn svg{width:18px;height:18px;flex:none}
+.header .btn{white-space:nowrap}
+
+/* ---------- faixa de protótipo ---------- */
+.proto{background:#FFF4D6;color:#5A4300;font-size:13px;line-height:1.4}
+.proto .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.proto b{font-weight:700}
+.proto .tbc{color:#9A6A00;margin:0}
+
+/* ---------- topo ---------- */
+.topbar{background:var(--navy-950);color:#C9D5E0;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.topbar .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.topbar svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px;color:var(--orange)}
+.header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,29,43,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.brand img{width:46px;height:auto}
+.brand .name{font:600 26px/1 var(--f-display);letter-spacing:.06em}
+.brand .name b{color:var(--orange);font-weight:600}
+.brand small{display:block;font:600 9.5px/1.3 var(--f-body);letter-spacing:.08em;color:#AFC0CF;text-transform:uppercase;margin-top:4px}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{font:600 15px/1 var(--f-display);letter-spacing:.09em;text-transform:uppercase;color:#E6EDF3;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.active{color:var(--orange);border-color:var(--orange)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-dark);color:#fff;width:46px;height:46px;border-radius:4px;cursor:pointer}
+@media (max-width:1240px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy-900);flex-direction:column;align-items:stretch;gap:0;padding:8px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line-dark)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line-dark)}
+  .menu-btn{display:inline-grid;place-items:center}
+  .header .cta-top{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:var(--navy-900);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:var(--hero-img);background-size:cover;background-position:72% 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,22,35,.97) 0%,rgba(5,22,35,.88) 38%,rgba(5,22,35,.35) 70%,rgba(5,22,35,.55) 100%),linear-gradient(0deg,rgba(5,22,35,.9) 0%,rgba(5,22,35,0) 40%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:end;padding-block:88px 56px}
+.hero h1{font-size:clamp(38px,5vw,66px);text-transform:uppercase;margin:18px 0 22px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{font-size:19px;max-width:560px;color:#D5DEE7}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.mission{border:1px solid rgba(255,255,255,.18);background:rgba(7,29,43,.72);backdrop-filter:blur(6px);border-radius:var(--r);padding:26px}
+.mission p{font-size:17px;color:#E3EAF1;margin-top:12px}
+.mission p b{color:#fff}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;text-align:center}
+.triad div{font:600 12px/1.2 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#C8D4DF;display:grid;justify-items:center;gap:8px}
+.triad svg{width:30px;height:30px;color:var(--orange)}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-block:56px 40px}.hero-bg{background-position:65% 20%}.hero-bg::after{background:linear-gradient(180deg,rgba(5,22,35,.55) 0%,rgba(5,22,35,.95) 55%)}}
+
+/* ---------- números ---------- */
+.stats{background:var(--navy-900);color:#fff;border-top:1px solid var(--line-dark)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:0}
+.stat{display:flex;gap:14px;align-items:center;padding:26px 18px;border-right:1px solid var(--line-dark)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat svg{width:40px;height:40px;color:var(--orange);flex:none}
+.stat .n{font:700 34px/1 var(--f-display);letter-spacing:.01em}
+.stat .l{font-size:14px;line-height:1.3;color:#B9C8D6;margin-top:4px}
+@media (max-width:980px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:0;border-bottom:1px solid var(--line-dark);padding-left:0}.stat:last-child{grid-column:1/-1;border-bottom:0}}
+@media (max-width:460px){.stats .wrap{grid-template-columns:1fr}}
+
+/* ---------- seções ---------- */
+section{padding-block:96px}
+.sec-head{display:grid;gap:18px;margin-bottom:44px;max-width:820px}
+.sec-head h2{font-size:clamp(36px,4.6vw,58px);text-transform:uppercase;margin-top:14px}
+.sec-head h2 em{font-style:normal;color:var(--orange)}
+.sec-head p{color:var(--ink-2);font-size:18.5px;max-width:680px}
+.dark{background:var(--navy-900);color:#fff}
+.dark .sec-head p,.sim .sec-head p{color:#B9C8D6}
+[hidden]{display:none!important}
+@media (max-width:880px){section{padding-block:64px}.sec-head{grid-template-columns:1fr}}
+
+/* ---------- dor ---------- */
+.pain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.question{background:var(--navy-900);color:#fff;border-radius:var(--r);padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+.question h3{font-size:clamp(34px,4vw,52px)}
+.question .cost{font-family:var(--f-mono);font-size:13px;color:#B9C8D6;letter-spacing:.04em}
+.question .ticker{font:700 clamp(40px,5vw,64px)/1 var(--f-display);color:var(--orange);font-variant-numeric:tabular-nums}
+.pain ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pain li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 18px 54px;position:relative;font-weight:600;line-height:1.4}
+.pain li::before{content:"";position:absolute;left:20px;top:20px;width:14px;height:20px;background:var(--orange);border-radius:2px}
+.pain .promise{grid-column:1/-1;background:var(--orange-100);border-radius:var(--r);padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.pain .promise strong{font:700 20px/1.2 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:880px){.pain{grid-template-columns:1fr}.question{padding:30px}}
+
+/* ---------- serviços ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.pillar:hover{border-color:var(--orange);transform:translateY(-3px)}
+.pillar svg.ico{width:46px;height:46px;color:var(--orange)}
+.pillar h3{font-size:25px;text-transform:uppercase;letter-spacing:.02em}
+.pillar p{color:var(--ink-2);font-size:15.5px}
+.pillar ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.pillar li{display:flex;gap:9px}
+.pillar li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--orange);transform:rotate(45deg)}
+@media (max-width:1080px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.pillars{grid-template-columns:1fr}}
+.fronts-title{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:64px 0 20px}
+.fronts-title h3{font-size:30px;text-transform:uppercase}
+.fronts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.front{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.front img{aspect-ratio:240/215;object-fit:cover;width:100%;mix-blend-mode:multiply;background:#fff}
+.front span{background:var(--navy-900);color:#fff;font:600 13px/1.15 var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:10px;border-left:6px solid var(--orange);min-height:46px;display:flex;align-items:center}
+@media (max-width:1080px){.fronts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.fronts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- método / ondas ---------- */
+.waves-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line-dark);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.wave-tab{background:var(--navy-800);color:#C9D5E0;border:0;border-right:1px solid var(--line-dark);padding:22px 24px;text-align:left;cursor:pointer;display:grid;gap:6px;font:inherit;position:relative}
+.wave-tab:last-child{border-right:0}
+.wave-tab .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--steel)}
+.wave-tab .t{font:700 26px/1 var(--f-display);text-transform:uppercase;color:#fff}
+.wave-tab .s{font-size:14px;color:#9FB2C3}
+.wave-tab[aria-selected="true"]{background:var(--wc,var(--orange));color:#fff}
+.wave-tab[aria-selected="true"] .k,.wave-tab[aria-selected="true"] .s{color:rgba(255,255,255,.86)}
+.wave-panel{border:1px solid var(--line-dark);border-top:0;border-radius:0 0 var(--r) var(--r);background:var(--navy-800);padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px}
+.wave-panel h3{font-size:36px;text-transform:uppercase}
+.wave-panel .goal{color:#C9D5E0;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:1px solid var(--line-dark);background:var(--navy-700);color:#E3EAF1;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.okr{margin-top:26px;border-top:1px solid var(--line-dark);padding-top:18px}
+.okr .mono{color:var(--orange)}
+.okr ol{margin:10px 0 0;padding-left:20px;color:#D5DEE7;display:grid;gap:6px;font-size:15.5px}
+.backlog{width:100%;border-collapse:collapse;font-size:15px}
+.backlog th{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);text-align:left;padding:0 10px 10px 0;border-bottom:1px solid var(--line-dark)}
+.backlog td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line-dark);vertical-align:top;color:#D5DEE7}
+.backlog td:first-child{font-family:var(--f-mono);color:var(--orange);font-size:13px;white-space:nowrap}
+.backlog td b{color:#fff;font-weight:600;display:block}
+.backlog .cyc{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#9FB2C3;white-space:nowrap}
+.backlog .cyc.hot{color:var(--bad)}
+.tbl-scroll{overflow-x:auto}
+.cycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:48px;counter-reset:c}
+.cycle div{border-top:3px solid var(--line-dark);padding:18px 16px 0 0;position:relative}
+.cycle div::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px var(--navy-900)}
+.cycle .mono{color:var(--steel)}
+.cycle b{display:block;font:700 22px/1.1 var(--f-display);text-transform:uppercase;margin:6px 0 4px}
+.cycle span{color:#B9C8D6;font-size:14.5px}
+.gate{margin-top:36px;display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap;border:1px dashed var(--line-dark);border-radius:var(--r);padding:16px 20px;color:#C9D5E0;font-size:15.5px}
+.gate strong{color:#fff;font:700 18px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:880px){.waves-tabs{grid-template-columns:1fr}.wave-tab{border-right:0;border-bottom:1px solid var(--line-dark)}.wave-panel{grid-template-columns:1fr;padding:24px}.cycle{grid-template-columns:1fr;gap:18px}.cycle div{border-top:0;border-left:3px solid var(--line-dark);padding:0 0 0 20px}.cycle div::before{left:-8px;top:2px}}
+
+/* ---------- simulador ---------- */
+.sim{background:radial-gradient(1200px 600px at 85% -10%,rgba(242,106,27,.14),transparent 60%),var(--navy-950);color:#fff}
+.sim-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+.card-d{background:var(--navy-800);border:1px solid var(--line-dark);border-radius:8px}
+.game{padding:28px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.hud .mono{color:var(--steel)}
+.level-pill{display:inline-flex;gap:8px;align-items:center;background:var(--navy-700);border:1px solid var(--line-dark);border-radius:999px;padding:6px 12px 6px 6px;font:600 14px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.level-pill i{width:24px;height:24px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:700 13px/1 var(--f-display);font-style:normal}
+.xp{height:8px;background:var(--navy-700);border-radius:99px;overflow:hidden;margin:16px 0 26px}
+.xp b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB27A);transition:width .5s}
+.q-dim{font:600 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.q-title{font:700 clamp(26px,3vw,34px)/1.08 var(--f-display);margin:10px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--navy-700);border:1px solid var(--line-dark);color:#E3EAF1;border-radius:6px;padding:14px 16px;font:500 16px/1.4 var(--f-body);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--orange);transform:translateX(3px)}
+.opt .lv{flex:none;width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font:700 14px/1 var(--f-mono);background:var(--navy-900);color:var(--steel);border:1px solid var(--line-dark)}
+.opt.sel{border-color:var(--orange);background:#2A3B4A}
+.opt.sel .lv{background:var(--orange);color:#fff;border-color:var(--orange)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.linkbtn{background:none;border:0;color:#B9C8D6;font:600 15px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 0}
+.linkbtn:hover{color:#fff}
+.linkbtn[disabled]{opacity:.35;cursor:default}
+.setup-grid{display:grid;gap:22px}
+.field label,.field .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:10px;color:#E3EAF1}
+.field output{font:700 20px/1 var(--f-display);color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.field small{display:block;color:#8FA3B5;font-size:13px;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--orange);height:28px}
+.sector-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sector-chips button{background:var(--navy-700);border:1px solid var(--line-dark);color:#E3EAF1;border-radius:999px;padding:9px 15px;font:600 14px/1 var(--f-body);cursor:pointer}
+.sector-chips button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.plant{padding:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+.plant-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plant-head h3{font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.gauges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.gauge{background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:14px 16px}
+.gauge .mono{color:var(--steel);font-size:11px}
+.gauge .v{font:700 34px/1.05 var(--f-display);font-variant-numeric:tabular-nums;margin-top:6px}
+.gauge .v small{font-size:16px;color:var(--steel);font-weight:600}
+.gauge .bar{height:6px;background:var(--navy-700);border-radius:9px;margin-top:10px;overflow:hidden}
+.gauge .bar b{display:block;height:100%;width:0;transition:width .6s,background .6s}
+.assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.asset{background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:12px;display:grid;gap:8px;position:relative;transition:border-color .4s}
+.asset .top{display:flex;justify-content:space-between;align-items:center}
+.asset svg{width:28px;height:28px;color:#6F8597;transition:color .4s}
+.asset .led{width:11px;height:11px;border-radius:50%;background:#4B6074;box-shadow:0 0 0 3px rgba(75,96,116,.25)}
+.asset .nm{font:600 13.5px/1.15 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:#E3EAF1;min-height:31px}
+.asset .st{font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+.asset[data-s="0"]{border-color:rgba(214,69,69,.7)} .asset[data-s="0"] .led{background:var(--bad);box-shadow:0 0 0 3px rgba(214,69,69,.25);animation:blink 1s infinite} .asset[data-s="0"] svg{color:var(--bad)} .asset[data-s="0"] .st{color:#FF8A8A}
+.asset[data-s="1"] .led{background:var(--orange);box-shadow:0 0 0 3px rgba(242,106,27,.25)} .asset[data-s="1"] svg{color:var(--orange)} .asset[data-s="1"] .st{color:#FFB27A}
+.asset[data-s="2"] .led{background:var(--warn);box-shadow:0 0 0 3px rgba(232,163,23,.25)} .asset[data-s="2"] svg{color:var(--warn)} .asset[data-s="2"] .st{color:#F5CE77}
+.asset[data-s="3"] .led{background:var(--ok);box-shadow:0 0 0 3px rgba(34,160,107,.3)} .asset[data-s="3"] svg{color:var(--ok)} .asset[data-s="3"] .st{color:#7FDDB5}
+.asset[data-s="0"] svg.spin,.asset[data-s="none"] svg.spin{animation:none}
+.asset svg.spin{animation:spin 6s linear infinite}
+.asset[data-s="3"] svg.spin{animation-duration:2.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.25}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--line-dark);color:#60778B;border-radius:999px;padding:7px 11px}
+.badge svg{width:14px;height:14px}
+.badge.on{border-style:solid;border-color:var(--ok);color:#B8F0D8;background:rgba(34,160,107,.14);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.plant-note{font-size:12.5px;color:#7F94A7;margin-top:14px;line-height:1.45}
+
+.result{display:grid;gap:22px}
+.res-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.score-ring{width:150px;height:150px;position:relative}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.score-ring .val b{font:700 50px/1 var(--f-display);display:block}
+.score-ring .val small{font:500 10px/1 var(--f-mono);color:var(--steel);letter-spacing:.08em;text-transform:uppercase}
+.res-level{font:700 30px/1.05 var(--f-display);text-transform:uppercase}
+.res-text{color:#C9D5E0;margin-top:8px;font-size:16px}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.money>div{background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:16px}
+.money .v{font:700 30px/1.1 var(--f-display);font-variant-numeric:tabular-nums;margin-top:6px}
+.money .v.o{color:var(--orange)} .money .v.g{color:#7FDDB5}
+.money p{font-size:13px;color:#8FA3B5;margin-top:4px}
+.radar-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.radar svg{width:100%;height:auto;max-width:300px;display:block;margin:auto}
+.dimlist{display:grid;gap:10px}
+.dimrow .mono{color:#C9D5E0;display:flex;justify-content:space-between;font-size:11.5px}
+.dimrow .bar{height:7px;background:var(--navy-700);border-radius:9px;overflow:hidden;margin-top:6px}
+.dimrow .bar b{display:block;height:100%;border-radius:9px}
+.plan h4{font-size:22px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.plan .wave-rec{display:inline-flex;gap:8px;align-items:center;background:var(--orange);color:#fff;font:700 14px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:4px;margin:6px 0 14px}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:12px 14px}
+.plan li .id{font:500 12px/1.6 var(--f-mono);color:var(--orange)}
+.plan li b{display:block;font-weight:600;color:#fff}
+.plan li span{font-size:14px;color:#9FB2C3}
+.plan li em{font:500 10.5px/1.6 var(--f-mono);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);white-space:nowrap}
+.plan li em.hot{color:#FF8A8A}
+.res-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.disclaimer{font-size:13px;color:#7F94A7;line-height:1.5}
+@media (max-width:980px){.sim-shell{grid-template-columns:1fr}.plant{position:static;order:-1}}
+@media (max-width:560px){.game{padding:20px}.assets{grid-template-columns:repeat(2,minmax(0,1fr))}.res-top{grid-template-columns:1fr;justify-items:start}.money{grid-template-columns:1fr}.radar-wrap{grid-template-columns:1fr}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan li em{grid-column:2}}
+
+/* ---------- setores / cases ---------- */
+.cases-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.car-btns{display:flex;gap:8px}
+.car-btns button{width:48px;height:48px;border-radius:4px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.car-btns button:hover{border-color:var(--orange);color:var(--orange)}
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.case{scroll-snap-align:start;flex:0 0 calc((100% - 54px)/4);min-width:250px;background:var(--navy-900);color:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case .ph{aspect-ratio:16/10;background-size:cover;position:relative}
+.case .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,43,.1),rgba(7,29,43,.85))}
+.case .ph .kpi{position:absolute;left:18px;bottom:14px;z-index:1;font:700 44px/1 var(--f-display);color:#fff}
+.case .ph .kpi small{display:block;font:500 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#D5DEE7;margin-top:4px}
+.case .bd{padding:18px 18px 22px;display:grid;gap:8px;flex:1;align-content:start}
+.case .sec{font:600 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.case h3{font-size:22px}
+.case p{font-size:14.5px;color:#B9C8D6}
+@media (max-width:1080px){.case{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:620px){.case{flex-basis:86%}}
+
+/* ---------- trajetória ---------- */
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.portrait{position:relative;border-radius:var(--r);overflow:hidden;background:var(--navy-900);aspect-ratio:4/5;max-height:640px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+@media (min-width:881px){.portrait{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px)}}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(180deg,transparent,rgba(5,22,35,.95));color:#fff}
+.portrait figcaption b{font:700 28px/1 var(--f-display);text-transform:uppercase;display:block}
+.portrait figcaption span{color:#C9D5E0;font-size:15px}
+.portrait .tbc{position:absolute;top:14px;left:14px;background:rgba(5,22,35,.8);margin:0}
+.bio-intro{font-size:20px;line-height:1.55;color:var(--ink)}
+.bio-intro b{color:var(--orange-600)}
+.timeline{list-style:none;margin:32px 0 0;padding:0;border-left:2px solid var(--line);display:grid;gap:26px}
+.timeline li{padding-left:26px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--orange)}
+.timeline .when{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.timeline b{display:block;font:700 22px/1.15 var(--f-display);margin:6px 0 4px}
+.timeline p{color:var(--ink-2);font-size:16px}
+.skills{margin-top:36px}
+.skills .chips .chip{background:#fff;border-color:var(--line);color:var(--ink)}
+.award{margin-top:28px;display:flex;gap:18px;align-items:center;background:var(--navy-900);color:#fff;border-radius:var(--r);padding:20px 22px}
+.award svg{width:48px;height:48px;color:var(--orange);flex:none}
+.award b{font:700 22px/1.1 var(--f-display);display:block;text-transform:uppercase}
+.award span{color:#B9C8D6;font-size:15px}
+@media (max-width:880px){.bio{grid-template-columns:1fr;gap:32px}.portrait{max-height:520px;aspect-ratio:4/5}}
+
+/* ---------- valores ---------- */
+.values{background:var(--navy-950);color:#fff;padding-block:44px}
+.values .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.value{display:flex;gap:16px;align-items:flex-start;padding:8px 24px;border-left:1px solid var(--line-dark)}
+.value:first-child{border-left:0;padding-left:0}
+.value svg{width:42px;height:42px;color:var(--orange);flex:none}
+.value b{font:700 18px/1.1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:6px}
+.value span{color:#C9D5E0;font-size:15px}
+@media (max-width:980px){.values .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.value{border-left:0;padding-left:0}}
+@media (max-width:520px){.values .wrap{grid-template-columns:1fr}}
+
+/* ---------- conhecimento ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.post:hover{border-color:var(--orange)}
+.post .mono{color:var(--orange-600)}
+.post h3{font-size:25px}
+.post p{color:var(--ink-2);font-size:15.5px}
+.post .more{margin-top:auto;font:600 14px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:880px){.posts{grid-template-columns:1fr}}
+
+/* ---------- contato ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}
+.contact h2{font-size:clamp(38px,4.6vw,60px);text-transform:uppercase;margin-top:14px}
+.contact h2 em{font-style:normal;color:var(--orange)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;counter-increment:s;color:#C9D5E0}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--orange);display:grid;place-items:center;font:700 18px/1 var(--f-display);color:#fff}
+.steps b{color:#fff;display:block}
+.cinfo{margin-top:32px;display:grid;gap:10px;font-size:16px;color:#D5DEE7}
+.cinfo div{display:flex;gap:10px;align-items:center}
+.cinfo svg{flex:none}
+.cinfo svg{width:18px;height:18px;color:var(--orange)}
+form.cform{background:#fff;color:var(--ink);border-radius:8px;padding:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.cform input,.cform select,.cform textarea{width:100%;border:1px solid #C6D1DB;border-radius:4px;padding:12px;font:400 16px/1.4 var(--f-body);color:var(--ink);background:#fff}
+.cform textarea{min-height:120px;resize:vertical}
+.cform .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.cform .consent input{width:auto;margin-top:3px}
+.out{grid-column:1/-1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px}
+.out pre{margin:0;white-space:pre-wrap;font:400 14px/1.5 var(--f-mono);color:var(--ink);max-height:280px;overflow:auto}
+.out .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.out small{color:var(--ink-2)}
+@media (max-width:880px){.contact{grid-template-columns:1fr}form.cform{grid-template-columns:1fr;padding:22px}}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--navy-950);color:#9FB2C3;font-size:14px;border-top:1px solid var(--line-dark)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:52px 28px}
+footer h4{font:700 15px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer a{text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:var(--orange)}
+footer .slogan{font:600 20px/1.25 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:#fff;margin-top:18px}
+footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px}
+@media (max-width:880px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#1FAF5A;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none}
+.wa-float svg{width:30px;height:30px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- abas / páginas ---------- */
+.crumb{background:var(--white);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.crumb .wrap{display:flex;gap:10px;align-items:center;padding-block:12px}
+.crumb a{color:var(--orange-600);font-weight:600;text-decoration:none}
+.crumb [aria-current]{color:var(--ink);font-weight:600}
+.page:not([data-page="inicio"])>section:first-child:not(.art-hero){padding-top:72px}
+.nav a{white-space:nowrap}
+@media (max-width:1400px){.header .brand small{display:none}}
+.who-what{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:560px}
+.who-what>div{border-left:3px solid var(--orange);background:rgba(7,29,43,.6);padding:14px 18px;border-radius:0 var(--r) var(--r) 0}
+.who-what .mono{color:var(--orange)}
+.who-what p{color:#D5DEE7;font-size:16px;margin-top:6px;line-height:1.5}
+.who-what b{color:#fff}
+@media (max-width:620px){.who-what{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.map-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.map-card:hover{border-color:var(--orange);transform:translateY(-3px)}
+.map-card .ico{width:40px;height:40px;color:var(--orange)}
+.map-card h3{font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+.map-card p{color:var(--ink-2);font-size:15.5px}
+.map-card .go{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font:700 14px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-600);padding-top:6px}
+.map-card .go svg{width:16px;height:16px}
+.map-card.featured{grid-column:span 2;grid-row:span 2;background:var(--navy-900);color:#fff;border-color:var(--navy-900);background-image:radial-gradient(500px 300px at 100% 0,rgba(242,106,27,.25),transparent 70%);justify-content:flex-end;min-height:300px}
+.map-card.featured h3{font-size:clamp(32px,3.4vw,46px)}
+.map-card.featured p{color:#C9D5E0;font-size:17px;max-width:460px}
+.map-card.featured .go{color:var(--orange)}
+.mini{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#9FB2C3;font-size:14px}
+.mini .led{width:12px;height:12px;border-radius:50%}
+.mini .r{background:var(--bad)}.mini .o{background:var(--orange)}.mini .y{background:var(--warn)}.mini .g{background:var(--ok)}
+.mini b{color:#fff;font:700 20px/1 var(--f-display);margin-left:6px}
+@media (max-width:1080px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.map{grid-template-columns:1fr}.map-card.featured{grid-column:auto;grid-row:auto}}
+.cta-band{background:var(--orange);color:#fff}
+.cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:44px}
+.cta-band .eyebrow{color:#fff}.cta-band .eyebrow::before{background:#fff}
+.cta-band h2{font-size:clamp(28px,3.4vw,42px);text-transform:uppercase;margin-top:10px;max-width:680px}
+.cta-band .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta-band .btn-primary{background:var(--navy-900)}.cta-band .btn-primary:hover{background:var(--navy-700)}
+
+/* ---------- assistente virtual ---------- */
+.bot-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:62px;height:62px;border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(5,22,35,.35);cursor:pointer;transition:transform .2s}
+.bot-fab:hover{transform:scale(1.06)}
+.bot-fab svg{width:30px;height:30px}
+.bot-fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.bot-teaser{position:fixed;right:calc(92px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:70;max-width:min(280px,calc(100vw - 120px));background:#fff;color:var(--ink);border-radius:12px 12px 2px 12px;padding:12px 34px 12px 14px;box-shadow:0 12px 30px rgba(5,22,35,.25);font-size:14.5px;line-height:1.4;cursor:pointer;animation:pop .4s}
+.bot-teaser b{display:block;font:700 13px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-600);margin-bottom:3px}
+.bot-teaser button{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer;padding:4px}
+.bot{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:71;width:380px;max-width:calc(100vw - 36px);height:min(600px,calc(100vh - 140px));background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(5,22,35,.4);display:flex;flex-direction:column;overflow:hidden;animation:pop .3s}
+.bot-head{background:var(--navy-900);color:#fff;display:flex;gap:12px;align-items:center;padding:14px 14px 14px 16px}
+.bot-av{width:42px;height:42px;border-radius:50%;background:var(--navy-700);display:grid;place-items:center;flex:none;position:relative}
+.bot-av img{width:26px}
+.bot-av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid var(--navy-900)}
+.bot-head b{font:700 17px/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;display:block}
+.bot-head small{color:#9FB2C3;font-size:12.5px}
+.bot-head .x{margin-left:auto;background:none;border:0;color:#C9D5E0;width:38px;height:38px;border-radius:6px;cursor:pointer;font-size:24px;line-height:1}
+.bot-head .x:hover{background:var(--navy-700)}
+.bot-log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-line;animation:rise .25s}
+.msg.b{background:#fff;border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.u{background:var(--navy-900);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg b{color:var(--orange-600)}
+.msg.u b{color:#FFB27A}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:4px;padding:12px 14px;display:flex;gap:5px;align-items:center}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--steel);animation:tdot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+.typing em{font-style:normal;font-size:12px;color:var(--ink-2);margin-left:6px}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.quick button{border:1.5px solid var(--orange);background:#fff;color:var(--orange-600);border-radius:999px;padding:7px 12px;font:600 13.5px/1.2 var(--f-body);cursor:pointer;text-align:left}
+.quick button:hover{background:var(--orange);color:#fff}
+.bot-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.bot-form input{flex:1;min-width:0;border:1px solid #C6D1DB;border-radius:999px;padding:10px 14px;font:400 15px/1.3 var(--f-body);color:var(--ink);background:#fff}
+.bot-form button{width:42px;height:42px;border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.bot-form button svg{width:18px;height:18px}
+.bot-foot{font-size:11px;color:var(--ink-2);text-align:center;padding:0 10px 8px;background:#fff}
+@media (max-width:520px){.bot{right:0;left:0;bottom:0;width:auto;max-width:none;height:calc(100% - env(safe-area-inset-top,0px) - 40px);border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+
+/* ---------- home narrativa ---------- */
+.h2{font-size:clamp(34px,4.2vw,54px);text-transform:uppercase;margin-top:14px}
+.h2 em{font-style:normal;color:var(--orange)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.split-txt p{color:var(--ink-2);font-size:18px;margin-top:18px}
+.more-link{display:inline-flex;gap:8px;align-items:center;margin-top:24px;font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-600);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:4px}
+.more-link svg{width:16px;height:16px}
+.more-link:hover{color:var(--orange)}
+.light-link{color:var(--orange);margin-top:36px}
+.svc-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.svc-list li{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc-list svg{width:40px;height:40px;color:var(--orange);flex:none}
+.svc-list b{display:block;font:700 23px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.svc-list span{color:var(--ink-2);font-size:16px}
+.wave-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wave-prev>div{background:var(--navy-800);border:1px solid var(--line-dark);border-top:4px solid var(--wc);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.wave-prev .mono{color:var(--steel)}
+.wave-prev b{font:700 26px/1.1 var(--f-display);text-transform:uppercase}
+.wave-prev p{color:#C9D5E0;font-size:15.5px}
+.wave-prev em{font-style:normal;font-size:14px;color:#fff;border-top:1px solid var(--line-dark);padding-top:12px;margin-top:auto}
+.ticks{list-style:none;padding:0;margin:18px 0 20px;display:grid;gap:10px;color:#E3EAF1}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat}
+.sim-prev{background:var(--navy-800);border:1px solid var(--line-dark);border-radius:8px;padding:24px;display:grid;gap:18px}
+.sp-q b{display:block;font:700 26px/1.1 var(--f-display);margin:10px 0 14px}
+.sp-o{background:var(--navy-700);border:1px solid var(--line-dark);border-radius:6px;padding:11px 14px;margin-top:8px;color:#C9D5E0;font-size:15px}
+.sp-o.on{border-color:var(--orange);background:#2A3B4A;color:#fff}
+.sp-assets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sp-assets span{background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:10px;font:600 13px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.sp-assets span::before{content:"";width:10px;height:10px;border-radius:50%;flex:none}
+.sp-assets [data-s="0"]::before{background:var(--bad)}.sp-assets [data-s="1"]::before{background:var(--orange)}.sp-assets [data-s="2"]::before{background:var(--warn)}.sp-assets [data-s="3"]::before{background:var(--ok)}
+.bio-prev{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:center}
+.bio-prev img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;max-height:520px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{border-left:3px solid var(--orange);padding:4px 0 4px 14px}
+.facts b{display:block;font:700 20px/1.1 var(--f-display);text-transform:uppercase}
+.facts span{color:var(--ink-2);font-size:14.5px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.case-feat{background:var(--navy-900);color:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case-feat .ph{aspect-ratio:16/8;background-size:cover;background-position:75% 40%;position:relative}
+.case-feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(7,29,43,.9))}
+.case-feat .kpi{position:absolute;left:24px;bottom:12px;z-index:1;font:700 64px/1 var(--f-display)}
+.case-feat .bd{padding:24px 26px 28px}
+.case-feat h3,.art-feat h3{font-size:30px;margin:12px 0 10px}
+.case-feat p{color:#C9D5E0}
+.case-feat .more-link{color:var(--orange)}
+.art-feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.art-feat p{color:var(--ink-2);font-size:17px;line-height:1.65}
+.art-feat .more-link{margin-top:auto;padding-top:20px;align-self:flex-start}
+.calc{display:grid;gap:14px}
+.calc .field label{color:#E3EAF1}
+@media (max-width:880px){.split,.bio-prev,.duo{grid-template-columns:1fr;gap:32px}.wave-prev{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.bio-prev img{max-height:420px}}
+@media (max-width:520px){.sp-assets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- transições ---------- */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.page.enter .hero .eyebrow,.page.enter .hero h1,.page.enter .hero .who-what,.page.enter .hero .ctas,.page.enter .hero .mission{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+.page.enter .hero h1{animation-delay:.1s}.page.enter .hero .who-what{animation-delay:.22s}.page.enter .hero .ctas{animation-delay:.34s}.page.enter .hero .mission{animation-delay:.45s}
+@keyframes kenburns{from{transform:scale(1.08)}to{transform:scale(1)}}
+.page.enter .hero-bg{animation:kenburns 6s ease-out both}
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.anim .rv.in{opacity:1;transform:none}
+.btn svg,.more-link svg,.map-card .go svg{transition:transform .25s}
+.btn:hover svg,.more-link:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.98)}
+.case .ph,.case-feat .ph{transition:transform .6s ease}
+.case,.case-feat{transition:transform .3s,box-shadow .3s}
+.case:hover,.case-feat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(5,22,35,.25)}
+.post,.art-feat,.svc-list li,.wave-prev>div,.front{transition:transform .25s,border-color .25s,box-shadow .25s}
+.post:hover,.art-feat:hover,.wave-prev>div:hover,.front:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(5,22,35,.12)}
+.svc-list li:hover{transform:translateX(6px)}
+.header{transition:box-shadow .3s,background .3s}
+.header.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.nav a{transition:color .2s,border-color .2s}
+.wave-panel>*{animation:pageIn .45s ease both}
+@media (prefers-reduced-motion:reduce){.anim .rv{opacity:1;transform:none}}
+
+/* ---------- artigos ---------- */
+.art-hero{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;padding-block:80px 40px}
+.art-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22}
+.art-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy-900) 20%,rgba(7,29,43,.6))}
+.art-hero .wrap{position:relative;z-index:1}
+.art-hero h1{font-size:clamp(42px,5.6vw,76px);text-transform:uppercase;margin:16px 0 16px}
+.art-hero h1 em{font-style:normal;color:var(--orange)}
+.art-hero p{color:#C9D5E0;font-size:19px;max-width:640px}
+.art-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.art-filters button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#E3EAF1;border-radius:999px;padding:10px 16px;font:600 14px/1 var(--f-body);cursor:pointer;transition:background .2s,border-color .2s}
+.art-filters button:hover{border-color:var(--orange)}
+.art-filters button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.art-body{padding-top:56px}
+.art-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:28px}
+.art-top-img{min-height:380px;background-size:cover;background-position:70% 40%;position:relative}
+.art-top-img .tag{position:absolute;top:18px;left:18px;background:var(--orange);color:#fff;font:700 13px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:3px}
+.art-top-txt{padding:36px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.cat{font:500 12px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--orange-600)}
+.art-top-txt h2{font-size:clamp(30px,3vw,42px)}
+.art-top-txt p{color:var(--ink-2);font-size:16.5px}
+.art-top-txt .btn{align-self:flex-start}
+.byline{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--ink-2)}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.byline b{display:block;color:var(--ink)}
+.art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.acard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(5,22,35,.13);border-color:var(--orange)}
+.acard .cover{aspect-ratio:16/9;background:var(--c,#E3EAF1);display:grid;place-items:center;overflow:hidden}
+.acard .cover img{height:86%;width:auto;mix-blend-mode:multiply;transition:transform .5s}
+.acard .cover.photo{background-size:cover;background-position:center 30%}
+.acard:hover .cover img{transform:scale(1.07)}
+.acard .bd{padding:20px 22px 24px;display:grid;gap:10px}
+.acard h3{font-size:24px;line-height:1.08}
+.acard p{color:var(--ink-2);font-size:15px}
+.acard[hidden],.art-top[hidden]{display:none}
+.art-empty{color:var(--ink-2);margin-top:12px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.course{background:var(--navy-800);border:1px solid var(--line-dark);border-radius:10px;padding:20px;display:flex;gap:16px;align-items:flex-start;transition:border-color .25s,transform .25s}
+.course:hover{border-color:var(--orange);transform:translateY(-4px)}
+.course img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#fff;flex:none}
+.course .mono{color:var(--orange);font-size:11px}
+.course b{display:block;font:700 23px/1.1 var(--f-display);text-transform:uppercase;margin:6px 0}
+.course p{color:#B9C8D6;font-size:15px}
+.news{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) auto;gap:14px;align-items:center;background:var(--navy-700);border-radius:10px;padding:24px 26px}
+.news b{display:block;font:700 24px/1.1 var(--f-display);text-transform:uppercase}
+.news span{color:#B9C8D6;font-size:15px}
+.news input{border:1px solid var(--line-dark);background:var(--navy-900);color:#fff;border-radius:4px;padding:13px 14px;font:400 16px/1.3 var(--f-body);min-width:0}
+.news .news-ok{grid-column:1/-1;color:#7FDDB5}
+@media (max-width:980px){.art-top{grid-template-columns:1fr}.art-top-img{min-height:260px}.art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.courses{grid-template-columns:1fr}.news{grid-template-columns:1fr}}
+@media (max-width:600px){.art-grid{grid-template-columns:1fr}.art-top-txt{padding:24px}.art-hero{padding-block:56px 32px}}
+
+/* ---------- leitura ---------- */
+.rd-head{background:var(--navy-900);color:#fff;padding-block:64px 0;position:relative;overflow:hidden}
+.rd-head .wrap{max-width:900px}
+.rd-head .cat{color:var(--orange)}
+.rd-head h1{font-size:clamp(38px,5vw,64px);margin:14px 0 18px;text-transform:none;letter-spacing:0}
+.rd-lead{font-size:20px;color:#C9D5E0;line-height:1.55;max-width:760px}
+.rd-meta{display:flex;gap:14px;align-items:center;margin:28px 0 36px;flex-wrap:wrap;color:#B9C8D6;font-size:14.5px}
+.rd-meta img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--orange)}
+.rd-meta b{display:block;color:#fff;font-size:16px}
+.rd-cover{height:clamp(220px,34vw,420px);border-radius:10px 10px 0 0;background-size:cover;background-position:center 35%;display:grid;place-items:center;max-width:1100px;margin:0 auto}
+.rd-cover img{height:82%;width:auto;mix-blend-mode:multiply}
+.rd-body{max-width:760px;margin:0 auto;padding-block:56px 24px}
+.rd-body p{font-size:18.5px;line-height:1.75;color:#24323F;margin:0 0 22px}
+.rd-body h2{font-size:30px;margin:38px 0 14px;text-transform:none;letter-spacing:0}
+.rd-body ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.rd-body li{display:flex;gap:12px;font-size:17.5px;line-height:1.55;color:#24323F}
+.rd-body li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;background:var(--orange);transform:rotate(45deg)}
+.rd-body blockquote{margin:34px 0;padding:22px 26px;border-left:5px solid var(--orange);background:var(--orange-100);border-radius:0 8px 8px 0;font:600 24px/1.3 var(--f-display);color:var(--ink)}
+.rd-tie{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:30px}
+.rd-tie .mono{color:var(--ink-2)}
+.rd-tie b{font:700 20px/1.2 var(--f-display);display:block}
+.rd-tie a{margin-left:auto}
+.rd-cta{max-width:760px;margin:16px auto 0;background:var(--navy-900);color:#fff;border-radius:10px;padding:26px;display:flex;gap:18px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rd-cta b{font:700 24px/1.15 var(--f-display);text-transform:uppercase;display:block}
+.rd-cta span{color:#B9C8D6;font-size:15px}
+.rd-cta .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.rd-rel{padding-block:64px 88px}
+.rd-rel h2{font-size:32px;text-transform:uppercase;margin-bottom:24px}
+.reader{background:var(--paper)}
+@media (max-width:600px){.rd-body p{font-size:17px}.rd-tie a{margin-left:0}}
+
+/* ---------- simulador gamificado ---------- */
+.hud-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.xp-count{display:inline-flex;gap:6px;align-items:center;font:700 16px/1 var(--f-display);letter-spacing:.04em;color:#FFD3B5;background:rgba(242,106,27,.14);border:1px solid rgba(242,106,27,.4);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.xp-count svg{width:14px;height:14px;color:var(--orange)}
+.xp-count.bump{animation:pop .45s}
+.snd{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-dark);background:var(--navy-700);cursor:pointer;font-size:15px;line-height:1}
+.level-pill.up{animation:lvup .9s;border-color:var(--orange)}
+@keyframes lvup{0%{transform:scale(1)}30%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(242,106,27,.25)}100%{transform:scale(1)}}
+.mdots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:18px 0 26px}
+.mdots span{height:8px;border-radius:9px;background:var(--navy-700);transition:background .3s}
+.mdots span.cur{background:#3A5670;box-shadow:0 0 0 2px var(--orange)}
+.mdots .a0{background:var(--bad)}.mdots .a1{background:var(--orange)}.mdots .a2{background:var(--warn)}.mdots .a3{background:var(--ok)}
+.q-wrap{animation:qin .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.opt .tx{flex:1}
+.opt .pts{flex:none;font:500 11px/1.6 var(--f-mono);color:var(--steel);opacity:0;transition:opacity .2s}
+.opt:hover .pts{opacity:1}
+.opt.dim{opacity:.45}
+.opt.pick-bad{border-color:var(--bad);background:rgba(214,69,69,.15);animation:shake .4s}.opt.pick-bad .lv{background:var(--bad);border-color:var(--bad)}
+.opt.pick-warn{border-color:var(--orange)}
+.opt.pick-good{border-color:var(--warn);background:rgba(232,163,23,.12)}.opt.pick-good .lv{background:var(--warn);border-color:var(--warn)}
+.opt.pick-top{border-color:var(--ok);background:rgba(34,160,107,.16)}.opt.pick-top .lv{background:var(--ok);border-color:var(--ok)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.feedback{min-height:0;margin-top:0;border-radius:6px;overflow:hidden;max-height:0;transition:max-height .3s,margin .3s}
+.feedback.show{max-height:90px;margin-top:14px;padding:12px 14px;display:grid;gap:2px;animation:pop .35s}
+.feedback b{font:700 17px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.feedback span{font-size:14px;color:#C9D5E0}
+.feedback.bad{background:rgba(214,69,69,.16);border:1px solid rgba(214,69,69,.5)}.feedback.bad b{color:#FF8A8A}
+.feedback.warn{background:rgba(242,106,27,.14);border:1px solid rgba(242,106,27,.45)}.feedback.warn b{color:#FFB27A}
+.feedback.good{background:rgba(232,163,23,.14);border:1px solid rgba(232,163,23,.45)}.feedback.good b{color:#F5CE77}
+.feedback.top{background:rgba(34,160,107,.16);border:1px solid rgba(34,160,107,.5)}.feedback.top b{color:#7FDDB5}
+.asset.hit{animation:hit .7s}
+@keyframes hit{0%{transform:scale(1)}35%{transform:scale(1.07);box-shadow:0 0 0 3px rgba(255,255,255,.25)}100%{transform:scale(1)}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rules div{background:var(--navy-900);border:1px solid var(--line-dark);border-radius:6px;padding:12px;text-align:center}
+.rules b{display:block;font:700 28px/1 var(--f-display);color:var(--orange)}
+.rules span{font:500 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+.btn-go{animation:glow 2.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,106,27,.5)}50%{box-shadow:0 0 0 10px rgba(242,106,27,0)}}
+.fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.xp-float{position:fixed;z-index:91;font:700 20px/1 var(--f-display);color:#FFB27A;pointer-events:none;animation:xpf 1.1s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+@keyframes xpf{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
+.g-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 96px);transform:translateX(-50%);z-index:92;display:flex;gap:12px;align-items:center;background:var(--navy-900);color:#fff;border:1px solid var(--orange);border-radius:12px;padding:12px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:tin .45s cubic-bezier(.2,.9,.3,1.3);transition:opacity .4s,transform .4s}
+.g-toast.out{opacity:0;transform:translate(-50%,-12px)}
+.g-toast svg{width:30px;height:30px;color:var(--orange)}
+.g-toast small{display:block;font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+.g-toast b{font:700 22px/1.1 var(--f-display);text-transform:uppercase}
+.g-toast.badge-t{border-color:var(--ok)}.g-toast.badge-t svg{color:#7FDDB5}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-20px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+.badge.on svg{color:#7FDDB5}
+.analyze{display:grid;justify-items:center;gap:18px;padding:30px 0;text-align:center}
+.analyze b{font:700 26px/1.1 var(--f-display);text-transform:uppercase}
+.scan{width:120px;height:120px;border-radius:50%;background:var(--navy-900);border:2px solid var(--line-dark);display:grid;place-items:center;position:relative;overflow:hidden}
+.scan img{width:56px}
+.scan .beam{position:absolute;left:0;right:0;height:3px;background:var(--orange);box-shadow:0 0 18px 6px rgba(242,106,27,.5);animation:beam 1.2s ease-in-out infinite alternate}
+@keyframes beam{from{top:10%}to{top:90%}}
+.analyze ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}
+.analyze li{display:flex;gap:10px;align-items:center;color:#7F94A7;font-size:15.5px;transition:color .3s}
+.analyze li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line-dark);flex:none;transition:all .3s}
+.analyze li.ok{color:#fff}
+.analyze li.ok::before{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--ok)}
+/* relatório claro */
+.sim-shell.done{grid-template-columns:1fr}
+.sim-shell.done .plant{display:none}
+.game:has(.report){background:#F6F8FA;border-color:#F6F8FA;color:var(--ink);padding:0;overflow:hidden}
+.report{gap:0}
+.rep-head{background:linear-gradient(90deg,var(--orange),#FF8A45);color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.rep-head .mono{color:rgba(255,255,255,.85)}
+.rep-head h3{font-size:clamp(26px,3vw,36px);text-transform:uppercase;margin-top:6px}
+.rep-xp{display:flex;gap:8px;flex-wrap:wrap}
+.rep-xp span{background:rgba(7,29,43,.22);border-radius:999px;padding:8px 14px;font:700 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.rep-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;padding:30px}
+.rep-col{display:grid;gap:22px;align-content:start}
+.report .res-top{grid-template-columns:auto minmax(0,1fr)}
+.ring-box{display:grid;justify-items:center;gap:8px}
+.report .score-ring{width:140px;height:140px}
+.report .score-ring .val b{font:700 52px/1 var(--f-display);color:var(--ink)}
+.ring-lab{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.medal{display:inline-flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--mc) 14%,white);color:var(--ink);border:1px solid var(--mc);border-radius:999px;padding:6px 12px;font:700 14px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.medal svg{width:16px;height:16px;color:var(--mc)}
+.report .res-level{color:var(--navy-900)}
+.report .res-text{color:var(--ink-2)}
+.report .money>div{background:#fff;border:1px solid var(--line)}
+.report .money .mono{color:var(--ink-2)}
+.report .money .v.g{color:#167A52}
+.report .money p{color:var(--ink-2)}
+.report .dimrow .mono{color:var(--ink)}
+.report .dimrow .bar{background:#E3EAF1}
+.report .dimrow .bar b{width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.report.go .dimrow .bar b{width:var(--w)}
+.rep-badges{display:flex;flex-wrap:wrap;gap:8px}
+.report .badge{border-color:#C6D1DB;color:#8A9AAA}
+.report .badge.on{color:#0F6B47;background:#E2F5EC;border-color:var(--ok)}
+.report .badge.on svg{color:var(--ok)}
+.report .plan{background:var(--navy-900);color:#fff;border-radius:10px;padding:24px}
+.report .plan .res-text{color:#C9D5E0}
+.report .res-ctas .linkbtn{color:var(--ink-2)}
+.report .res-ctas .linkbtn:hover{color:var(--ink)}
+.report .disclaimer{color:var(--ink-2)}
+.report .rep-col>*{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.report.go .rep-col>*{opacity:1;transform:none}
+.report.go .rep-col>*:nth-child(2){transition-delay:.15s}.report.go .rep-col>*:nth-child(3){transition-delay:.3s}.report.go .rep-col>*:nth-child(4){transition-delay:.45s}
+.rpoly{transform-origin:150px 140px;animation:rgrow 1.2s cubic-bezier(.2,.7,.2,1)}
+@keyframes rgrow{from{transform:scale(0)}to{transform:scale(1)}}
+@media (max-width:980px){.rep-grid{grid-template-columns:1fr;padding:20px}.rep-head{padding:20px}}
+@media (max-width:560px){.report .res-top{grid-template-columns:1fr;justify-items:start}.rules b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.report .rep-col>*{opacity:1;transform:none}.report .dimrow .bar b{width:var(--w)}}
+
+/* ondas em destaque (início) */
+.wave-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.wave-prev>.wv{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--wc) 26%,var(--navy-800)) 0%,var(--navy-800) 55%);border:1px solid color-mix(in srgb,var(--wc) 55%,transparent);border-top:5px solid var(--wc);border-radius:10px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,box-shadow .3s}
+.wave-prev>.wv:nth-child(1){margin-top:72px}.wave-prev>.wv:nth-child(2){margin-top:36px}
+.wave-prev>.wv:hover{transform:translateY(-6px);box-shadow:0 20px 44px color-mix(in srgb,var(--wc) 30%,transparent)}
+.wv:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:22px;height:22px;background:var(--wc);clip-path:polygon(0 20%,55% 20%,55% 0,100% 50%,55% 100%,55% 80%,0 80%);z-index:2}
+.wv-top{display:flex;justify-content:space-between;align-items:flex-start}
+.wv .num{font:700 76px/.85 var(--f-display);color:var(--wc);letter-spacing:-.02em}
+.wv-ico{width:54px;height:54px;border-radius:50%;background:var(--wc);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--wc) 25%,transparent)}
+.wv-ico svg{width:28px;height:28px}
+.wv .mono{color:var(--wc);font-weight:500}
+.wv b{font:700 30px/1.05 var(--f-display);text-transform:uppercase;color:#fff}
+.wv p{color:#D5DEE7;font-size:15.5px}
+.wv .deliv{margin-top:auto;background:color-mix(in srgb,var(--wc) 18%,var(--navy-900));border:1px solid color-mix(in srgb,var(--wc) 50%,transparent);border-radius:8px;padding:12px 14px;color:#fff;font-weight:600;font-size:15px;line-height:1.4;display:grid;gap:4px}
+.wv .deliv .mono{font-size:11px;color:var(--wc)}
+.wv-axis{display:flex;align-items:center;gap:14px;margin-top:22px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+.wv-axis i{flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#F26A1B,#4F8FCB,#2FB585);position:relative}
+.wv-axis i::after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid #2FB585;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+@media (max-width:880px){.wave-prev{grid-template-columns:1fr;gap:30px}.wave-prev>.wv:nth-child(1),.wave-prev>.wv:nth-child(2){margin-top:0}.wv:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-28px;transform:translateX(-50%) rotate(90deg)}.wv .num{font-size:60px}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-gear" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20.5 4h7l1.2 5.3 3.6 1.5 4.6-2.9 5 5-2.9 4.6 1.5 3.6L44 20.5v7l-5.3 1.2-1.5 3.6 2.9 4.6-5 5-4.6-2.9-3.6 1.5L27.5 44h-7l-1.2-5.3-3.6-1.5-4.6 2.9-5-5 2.9-4.6-1.5-3.6L4 27.5v-7l5.3-1.2 1.5-3.6-2.9-4.6 5-5 4.6 2.9 3.6-1.5z"/><circle cx="24" cy="24" r="7"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4 7 10v12c0 11 7.5 18.6 17 22 9.5-3.4 17-11 17-22V10z"/><path d="m16 24 6 6 11-12"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="22" cy="26" r="17"/><circle cx="22" cy="26" r="10"/><circle cx="22" cy="26" r="3"/><path d="m22 26 18-18M33 8h7v7"/></g></symbol>
+    <symbol id="i-monitor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="7" width="40" height="27" rx="2"/><path d="M17 42h14M24 34v8M10 26l7-7 6 5 7-9 6 6 4-3"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="40" height="36" rx="2"/><path d="m10 32 9-10 7 6 12-14M32 14h6v6"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="14" r="6"/><circle cx="10" cy="18" r="4.5"/><circle cx="38" cy="18" r="4.5"/><path d="M13 40c0-7 5-12 11-12s11 5 11 12M3 38c0-5 3-9 7-9M45 38c0-5-3-9-7-9"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 6 8 12 8 19s-2 13-8 19c-6-6-8-12-8-19s2-13 8-19z"/></g></symbol>
+    <symbol id="i-perf" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 40V30M18 40V24M28 40V18M38 40V10M6 42h36"/></g></symbol>
+    <symbol id="i-risk" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5 3 42h42z"/><path d="M24 19v11M24 35v1"/></g></symbol>
+    <symbol id="i-cost" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12v8c0 3 6 5 14 5s14-2 14-5v-8M10 20v8c0 3 6 5 14 5s14-2 14-5v-8M10 28v8c0 3 6 5 14 5s14-2 14-5v-8"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M40 6C18 6 8 16 8 30c0 6 4 12 10 12 14 0 22-14 22-36z"/><path d="M8 44 30 18"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="m4 20 8-8 8 4 6-3 6 3 8-8 4 4-8 12-14 12-6-6-6-2z"/><path d="m20 16-6 8 4 3 8-8M22 34l4 4M28 30l4 4"/></g></symbol>
+    <symbol id="i-network" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="6" r="3"/><circle cx="24" cy="42" r="3"/><circle cx="7" cy="15" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="41" cy="33" r="3"/><path d="M24 9v10M24 29v10M10 16.5l9.5 5M38 16.5l-9.5 5M10 31.5l9.5-5M38 31.5l-9.5-5"/></g></symbol>
+    <symbol id="i-trophy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h20v12a10 10 0 0 1-20 0z"/><path d="M14 10H6c0 7 4 11 9 11M34 10h8c0 7-4 11-9 11M24 28v7M16 42h16l-2-7H18z"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m2.5 7v8h2.6v-8zm1.3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m3.4 4v8h2.5v-4.3c0-1.2.4-2 1.5-2s1.3.9 1.3 2V18H19v-4.8c0-2.5-1.2-3.4-3-3.4a2.7 2.7 0 0 0-2.4 1.3V10z"/></symbol>
+    <symbol id="eq-rot" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><path d="M24 8v8M24 32v8M8 24h8M32 24h8M12.7 12.7l5.7 5.7M29.6 29.6l5.7 5.7M12.7 35.3l5.7-5.7M29.6 18.4l5.7-5.7"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="proto" role="note"><div class="wrap">
+  <span><b>Protótipo navegável</b> · proposta de site para a Jeff.Eng.Tec por Nicholas Gomes</span>
+</div></div>
+
+<div class="topbar"><div class="wrap">
+  <div class="row">
+    <span><svg><use href="#i-phone"/></svg>(22) 99972-1234</span>
+    <span><svg><use href="#i-mail"/></svg>contato@jeffengtec.com.br</span>
+  </div>
+  <div class="row"><span><svg><use href="#i-pin"/></svg>Campos dos Goytacazes · RJ</span></div>
+</div></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Jeff.Eng.Tec, início">
+      <img src="assets/logo.png" alt="" width="46" height="53">
+      <span><span class="name">JEFF.ENG.<b>TEC</b></span><small>Engenharia de manutenção e confiabilidade · Gestão de ativos</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#metodo">Método</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#cases">Cases</a>
+      <a href="#artigos">Artigos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary cta-top" href="#contato">Fale conosco <svg><use href="#i-arrow"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="page" data-page="inicio">
+<div class="hero">
+  <div class="hero-bg" style="--hero-img:url(assets/hero.jpg)"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Confiabilidade que movimenta resultados</span>
+      <h1>Consultoria em manutenção e confiabilidade para indústrias de alta performance<em>.</em></h1>
+      <div class="who-what">
+        <div><span class="mono">Para quem</span><p>Gestores de manutenção, operação e diretoria de <b>mineração, siderurgia, portos e energia</b> que convivem com paradas não planejadas, corretivas caras e riscos na execução.</p></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico em 3 minutos <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <aside class="mission" aria-label="Nossa missão">
+      <span class="eyebrow">Nossa missão</span>
+      <p>Gerar valor para o negócio através da <b>confiabilidade</b> e da <b>gestão de ativos</b>.</p>
+      <div class="triad">
+        <div><svg><use href="#i-perf"/></svg>Performance</div>
+        <div><svg><use href="#i-shield"/></svg>Risco</div>
+        <div><svg><use href="#i-cost"/></svg>Custo</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="stats" aria-label="Números">
+  <div class="wrap">
+    <div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div>
+    <div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div>
+    <div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div>
+    <div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div>
+    <div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div>
+  </div>
+</div>
+
+<section class="light" aria-labelledby="dor-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">O ponto de partida</span><h2 id="dor-t">Quando a urgência <em>vira rotina</em></h2></div>
+      <p>O primeiro objetivo não é implantar tudo. É interromper a perda de controle e recuperar a capacidade de gestão da manutenção.</p>
+    </div>
+    <div class="pain">
+      <div class="question">
+        <div><span class="eyebrow">A pergunta decisiva</span><h3 style="margin-top:16px">Quanto custa continuar sem previsibilidade?</h3></div>
+        <div class="calc">
+          <div class="field"><label for="hCost">Custo de 1 hora de parada <output id="hCostO">R$ 50.000</output></label><input type="range" id="hCost" min="5000" max="500000" step="5000" value="50000"></div>
+          <div class="field"><label for="hHours">Horas paradas por mês <output id="hHoursO">18 h</output></label><input type="range" id="hHours" min="1" max="120" step="1" value="18"></div>
+          <div class="cost">Perda anual com paradas não planejadas</div>
+          <div class="ticker" id="ticker">R$ 10.800.000</div>
+        </div>
+      </div>
+      <ul>
+        <li>Paradas e falhas recorrentes, sem registro confiável</li>
+        <li>Despesas corretivas não previstas no orçamento</li>
+        <li>Backlog, ordens de serviço e prioridades sem controle</li>
+        <li>Equipes desorientadas e expostas a riscos</li>
+        <li>Desconhecimento do equilíbrio entre dimensionamento, confiabilidade, custos e riscos</li>
+      </ul>
+      <div class="promise"><strong>Mais previsibilidade. Menos perdas. Riscos sob controle.</strong><span>A Jeff.Eng.Tec entra como parceira da sua equipe: foco, método, disciplina e apoio na execução.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hs-t" style="padding-top:0">
+  <div class="wrap split">
+    <div class="split-txt">
+      <span class="eyebrow">O que fazemos</span>
+      <h2 id="hs-t" class="h2">Da ordem de serviço à <em>decisão de investimento</em></h2>
+      <p>A consultoria cobre a manutenção inteira: a rotina do PCM, a análise das falhas, a estratégia por criticidade e a gestão do ciclo de vida dos ativos. Cada frente entra no momento certo, conforme a maturidade da planta.</p>
+      <a class="more-link" href="#servicos">Ver todos os serviços <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="svc-list">
+      <li><svg><use href="#i-gear"/></svg><div><b>Engenharia de manutenção</b><span>Fluxo completo da OS, backlog, programação, planos e MRO por criticidade.</span></div></li>
+      <li><svg><use href="#i-shield"/></svg><div><b>Confiabilidade e desempenho</b><span>RCA com FRACAS, criticidade, FMEA e RCM, Pareto de perdas e bad actors.</span></div></li>
+      <li><svg><use href="#i-target"/></svg><div><b>Gestão de ativos</b><span>Sistema alinhado à ISO 55001 e decisões de CAPEX e OPEX por LCC/TOTEX.</span></div></li>
+      <li><svg><use href="#i-monitor"/></svg><div><b>Monitoramento e diagnóstico</b><span>Preditiva no intervalo P–F, indicadores com dono e Manutenção 4.0.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="hm-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Como trabalhamos</span><h2 id="hm-t">Três ondas, <em>resultados progressivos</em></h2></div>
+      <p>Nenhuma meta é prometida antes do baseline. Cada onda tem OKRs, backlog e critérios de aceite, e a seguinte só começa quando a anterior está sustentada.</p>
+    </div>
+    <div class="wave-prev">
+      <div class="wv" style="--wc:#F26A1B"><div class="wv-top"><span class="num">01</span><span class="wv-ico"><svg><use href="#i-risk"/></svg></span></div><span class="mono">Onda 01 · Estabilizar</span><b>Baixar o mato alto</b><p>Pareto de perdas, RCA das falhas recorrentes, fluxo de OS e bloqueio seguro de energias.</p><div class="deliv"><span class="mono">Entrega</span>Perdas e riscos visíveis, painel ativo e quick wins</div></div>
+      <div class="wv" style="--wc:#4F8FCB"><div class="wv-top"><span class="num">02</span><span class="wv-ico"><svg><use href="#i-gear"/></svg></span></div><span class="mono">Onda 02 · Estruturar</span><b>Organizar a base</b><p>Árvore de ativos, criticidade, FMEA e RCM, planos por modo de falha e MRO integrado.</p><div class="deliv"><span class="mono">Entrega</span>RACI/SIPOC, cadastro e criticidade validados</div></div>
+      <div class="wv" style="--wc:#2FB585"><div class="wv-top"><span class="num">03</span><span class="wv-ico"><svg><use href="#i-perf"/></svg></span></div><span class="mono">Onda 03 · Sustentar</span><b>Consolidar o valor</b><p>SAMP e planos de gestão de ativos, estudos LCC e RAM, governança e continuidade.</p><div class="deliv"><span class="mono">Entrega</span>Decisões por ciclo de vida e governança operante</div></div>
+    </div>
+    <div class="wv-axis" aria-hidden="true"><span>Reação</span><i></i><span>Previsibilidade</span></div>
+    <a class="more-link light-link" href="#metodo">Ver o método completo, com backlog e OKRs <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="sim" aria-labelledby="hsim-t">
+  <div class="wrap split">
+    <div class="split-txt">
+      <span class="eyebrow">Experimente agora</span>
+      <h2 id="hsim-t" class="h2">Qual é o nível de confiabilidade da <em>sua planta</em>?</h2>
+      <p style="color:#B9C8D6">Em 10 perguntas rápidas sobre OS, falhas, preditiva, bloqueio e gestão de ativos, o simulador mostra a planta reagindo a cada resposta e entrega:</p>
+      <ul class="ticks"><li>Índice de confiabilidade de 0 a 100 e nível de maturidade</li><li>Perda anual estimada com paradas</li><li>Plano de ação priorizado e por qual onda começar</li></ul>
+      <a class="btn btn-primary" href="#simulador" style="margin-top:8px">Fazer o diagnóstico em 3 minutos <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="sim-prev" aria-hidden="true">
+      <div class="sp-q"><span class="mono" style="color:var(--orange)">Missão 3 de 10 · Confiabilidade e RCA</span><b>Quando uma falha se repete, o que acontece?</b>
+        <div class="sp-o">0 · Troca-se a peça e a vida segue</div><div class="sp-o">1 · Discute-se o problema, sem registro</div><div class="sp-o on">2 · Fazemos RCA nas falhas de maior impacto</div><div class="sp-o">3 · RCA com FRACAS e verificação de eficácia</div></div>
+      <div class="sp-assets"><span data-s="0">Britador</span><span data-s="1">Correia</span><span data-s="2">Moinho</span><span data-s="3">Bomba</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hb-t">
+  <div class="wrap bio-prev">
+    <img src="assets/jefferson.jpg" alt="Retrato de Jefferson Alvarenga Lima">
+    <div>
+      <span class="eyebrow">Quem está por trás</span>
+      <h2 id="hb-t" class="h2">Jefferson Alvarenga Lima</h2>
+      <p class="bio-intro" style="margin-top:14px">Mais de 30 anos dentro de operações de <b>siderurgia, mineração e portos</b>. A Jeff.Eng.Tec leva para a sua planta o que funcionou no chão de fábrica dessas operações.</p>
+      <div class="facts">
+        <div><b>LLX Minas-Rio</b><span>Coordenação de PCM</span></div>
+        <div><b>Ferroport</b><span>Liderança da engenharia de manutenção e confiabilidade</span></div>
+        <div><b>ABRAMAN 2025</b><span>2º lugar com estudo de LCCA de motores elétricos</span></div>
+      </div>
+      <a class="more-link" href="#quem-somos">Conhecer a trajetória <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="light" aria-labelledby="hc-t" style="padding-top:0">
+  <div class="wrap duo">
+    <article class="case-feat">
+      <div class="ph" style="background-image:url(assets/hero.jpg)"><span class="kpi">+21%</span></div>
+      <div class="bd"><span class="eyebrow">Case · Mineração</span><h3 id="hc-t">Aumento de 21% na disponibilidade operacional</h3><p>RCA das falhas recorrentes e criticidade aplicada aos ativos que mais pesavam na produção. Resultados também em portos, siderurgia e energia.</p><a class="more-link" href="#cases">Ver cases por setor <svg><use href="#i-arrow"/></svg></a></div>
+    </article>
+    <article class="art-feat">
+      <span class="eyebrow">Do blog</span>
+      <h3>Quanto custa uma hora de parada não planejada?</h3>
+      <p>Produção perdida é só a parte visível. Somam-se horas extras, peças compradas em regime de urgência, frete expresso e o risco de intervir sem planejamento. O primeiro passo para controlar esse custo é medi-lo por evento e montar o Pareto das grandes perdas: em geral, poucos ativos respondem pela maior parte do prejuízo.</p>
+      <a class="more-link" href="#artigo-custo-parada">Ler o artigo completo <svg><use href="#i-arrow"/></svg></a>
+    </article>
+  </div>
+</section>
+<div class="cta-band"><div class="wrap"><div><span class="eyebrow">Próximo passo</span><h2>Comece pelo problema. Nós entregamos o controle.</h2></div><div class="ctas"><a class="btn btn-primary" href="#contato">Solicitar visita técnica <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#simulador">Fazer o diagnóstico</a></div></div></div>
+</div>
+<div class="page" data-page="quem-somos" hidden>
+<section aria-labelledby="traj-t">
+  <div class="wrap">
+    <div class="bio">
+      <figure class="portrait" style="margin:0">
+        <img src="assets/jefferson.jpg" alt="Retrato de Jefferson Alvarenga Lima">
+        <figcaption><b>Jefferson Alvarenga Lima</b><span>Fundador e consultor sênior em engenharia de confiabilidade e manutenção</span></figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow">Quem está por trás</span>
+        <h2 id="traj-t" style="font-size:clamp(36px,4.6vw,58px);text-transform:uppercase;margin:14px 0 22px">Três décadas dentro da <span style="color:var(--orange)">operação</span></h2>
+        <p class="bio-intro">A Jeff.Eng.Tec é nova. A experiência por trás dela não é. São <b>mais de 30 anos</b> liderando manutenção e confiabilidade em <b>siderurgia, mineração e portos</b>, com foco em gestão de ativos pela <b>ISO 55001</b> e Manutenção 4.0.</p>
+        <ol class="timeline">
+          <li><span class="when">Formação</span><b>Universidade Federal do Espírito Santo (UFES)</b><p>Base em engenharia para uma carreira construída no chão das grandes operações.</p></li>
+          <li><span class="when">Siderurgia</span><b>Manutenção em operações siderúrgicas</b><p>Primeiros anos de carreira em ambientes de processo contínuo e alto risco.</p></li>
+          <li><span class="when">Mineração · LLX Minas-Rio</span><b>Coordenação de PCM</b><p>Planejamento e controle da manutenção em um dos maiores sistemas integrados de mineração e logística do país.</p></li>
+          <li><span class="when">Portos · Ferroport</span><b>Liderança da engenharia de manutenção e confiabilidade</b><p>À frente da engenharia de manutenção no terminal de minério de ferro do Porto do Açu.</p></li>
+          <li><span class="when">2026 · Campos dos Goytacazes-RJ</span><b>Fundação da Jeff.Eng.Tec</b><p>Todo esse conhecimento organizado em método para ajudar outras plantas a sair da reação para a previsibilidade.</p></li>
+        </ol>
+        <div class="award"><svg><use href="#i-trophy"/></svg><div><b>2º lugar · ABRAMAN 2025</b><span>Time de engenharia de manutenção e confiabilidade sob sua liderança premiado entre os trabalhos técnicos, com um estudo de custo do ciclo de vida (LCCA) de motores elétricos.</span></div></div>
+        <div class="skills">
+          <span class="mono" style="color:var(--ink-2)">Competências</span>
+          <div class="chips">
+            <span class="chip">ISO 55001</span><span class="chip">PCM</span><span class="chip">RCM</span><span class="chip">FMEA</span><span class="chip">RCA e FRACAS</span><span class="chip">Criticidade</span><span class="chip">LCC / LCCA</span><span class="chip">Weibull / LDA</span><span class="chip">Crow-AMSAA</span><span class="chip">RAM</span><span class="chip">Preditiva</span><span class="chip">Lubrificação</span><span class="chip">LOTO</span><span class="chip">MRO</span><span class="chip">Manutenção 4.0</span><span class="chip">OKR e gestão ágil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="values" aria-label="Valores">
+  <div class="wrap">
+    <div class="value"><svg><use href="#i-target"/></svg><div><b>Foco no resultado</b><span>Entregamos valor mensurável para o seu negócio.</span></div></div>
+    <div class="value"><svg><use href="#i-network"/></svg><div><b>Inovação e tecnologia</b><span>Soluções modernas e baseadas em dados.</span></div></div>
+    <div class="value"><svg><use href="#i-leaf"/></svg><div><b>Segurança e sustentabilidade</b><span>Compromisso com pessoas, meio ambiente e futuro.</span></div></div>
+    <div class="value"><svg><use href="#i-hand"/></svg><div><b>Ética e transparência</b><span>Relacionamentos baseados em confiança e responsabilidade.</span></div></div>
+  </div>
+</div>
+
+</div>
+<div class="page" data-page="servicos" hidden>
+<section aria-labelledby="serv-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Soluções completas</span><h2 id="serv-t">Serviços que <em>geram valor</em></h2></div>
+      <p>Atuamos de ponta a ponta para aumentar a confiabilidade, reduzir custos e maximizar a performance dos seus ativos, do chão de fábrica à diretoria.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <svg class="ico"><use href="#i-gear"/></svg>
+        <h3>Engenharia de manutenção</h3>
+        <p>Estratégias e processos para otimizar a manutenção e aumentar a eficiência.</p>
+        <ul><li>PCM: fluxo de OS, backlog, priorização e programação</li><li>Organização, RACI, SIPOC e dimensionamento de equipes</li><li>Planos, rotas, instruções de trabalho e lubrificação</li><li>MRO por criticidade e curva ABC</li></ul>
+      </article>
+      <article class="pillar">
+        <svg class="ico"><use href="#i-shield"/></svg>
+        <h3>Confiabilidade e desempenho</h3>
+        <p>Análises, metodologias e ferramentas para garantir a confiabilidade operacional.</p>
+        <ul><li>RCA e FRACAS para falhas recorrentes</li><li>Criticidade, FMEA e RCM</li><li>Pareto de grandes perdas e bad actors</li><li>LDA/Weibull, RGA (Crow-AMSAA) e RAM</li></ul>
+      </article>
+      <article class="pillar">
+        <svg class="ico"><use href="#i-target"/></svg>
+        <h3>Gestão de ativos</h3>
+        <p>Gestão estratégica do ciclo de vida dos ativos, com foco em valor e sustentabilidade.</p>
+        <ul><li>Sistema de gestão alinhado à ISO 55001</li><li>Política, SAMP e planos de gestão de ativos</li><li>Custo do ciclo de vida (LCC/TOTEX) para CAPEX e OPEX</li><li>Make-or-buy, contratos e continuidade do negócio</li></ul>
+      </article>
+      <article class="pillar">
+        <svg class="ico"><use href="#i-monitor"/></svg>
+        <h3>Monitoramento e diagnóstico</h3>
+        <p>Soluções preditivas e digitais para decisões rápidas e assertivas.</p>
+        <ul><li>Diagnóstico de maturidade com baseline</li><li>Inspeção, preditiva e monitoramento online no intervalo P–F</li><li>Indicadores com fórmula, fonte e dono</li><li>Manutenção 4.0 e painéis de gestão</li></ul>
+      </article>
+    </div>
+
+    <div class="fronts-title"><h3>Frentes de atuação</h3><span class="mono" style="color:var(--ink-2)">do diagnóstico à gestão ágil</span></div>
+    <div class="fronts">
+      <div class="front"><img src="assets/ic_diagnostico.jpg" alt=""><span>Diagnóstico</span></div>
+      <div class="front"><img src="assets/ic_perdas.jpg" alt=""><span>Grandes perdas</span></div>
+      <div class="front"><img src="assets/ic_rca.jpg" alt=""><span>RCA</span></div>
+      <div class="front"><img src="assets/ic_pcm.jpg" alt=""><span>PCM</span></div>
+      <div class="front"><img src="assets/ic_indicadores.jpg" alt=""><span>Indicadores</span></div>
+      <div class="front"><img src="assets/ic_bloqueio.jpg" alt=""><span>Bloqueio seguro</span></div>
+      <div class="front"><img src="assets/ic_confiabilidade.jpg" alt=""><span>Confiabilidade</span></div>
+      <div class="front"><img src="assets/ic_okr.jpg" alt=""><span>OKR e gestão ágil</span></div>
+    </div>
+  </div>
+</section>
+<div class="cta-band"><div class="wrap"><div><span class="eyebrow">Próximo passo</span><h2>Comece pelo problema. Nós entregamos o controle.</h2></div><div class="ctas"><a class="btn btn-primary" href="#contato">Solicitar visita técnica <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#simulador">Fazer o diagnóstico</a></div></div></div>
+</div>
+<div class="page" data-page="metodo" hidden>
+<section class="dark" aria-labelledby="met-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Da reação à previsibilidade</span><h2 id="met-t">Transformação em <em>três ondas</em></h2></div>
+      <p>Cada onda tem diagnóstico, baseline, OKRs, backlog, sprints e critérios de aceite próprios. Sem baseline validado, não há meta confiável.</p>
+    </div>
+    <div class="waves-tabs" role="tablist" aria-label="Ondas">
+      <button class="wave-tab" role="tab" id="wt-0" aria-controls="wave-panel" aria-selected="true" style="--wc:var(--orange)"><span class="k">ONDA 01</span><span class="t">Estabilizar</span><span class="s">Baixar o mato alto</span></button>
+      <button class="wave-tab" role="tab" id="wt-1" aria-controls="wave-panel" aria-selected="false" style="--wc:var(--navy-600)"><span class="k">ONDA 02</span><span class="t">Estruturar</span><span class="s">Organizar a base</span></button>
+      <button class="wave-tab" role="tab" id="wt-2" aria-controls="wave-panel" aria-selected="false" style="--wc:var(--wave3)"><span class="k">ONDA 03</span><span class="t">Sustentar</span><span class="s">Consolidar o valor</span></button>
+    </div>
+    <div class="wave-panel" id="wave-panel" role="tabpanel" aria-labelledby="wt-0"></div>
+
+    <div class="cycle" aria-label="Ciclo de gestão">
+      <div><span class="mono">01</span><b>Avaliar</b><span>Evidências e baseline</span></div>
+      <div><span class="mono">02</span><b>Priorizar</b><span>Risco + valor + esforço</span></div>
+      <div><span class="mono">03</span><b>Planejar</b><span>OKR + backlog + dono</span></div>
+      <div><span class="mono">04</span><b>Executar</b><span>Sprint e remoção de impedimentos</span></div>
+      <div><span class="mono">05</span><b>Verificar</b><span>KR + aceite + ajuste</span></div>
+    </div>
+    <div class="gate"><strong>Gate executivo</strong><span>A passagem entre ondas exige evidências, riscos críticos controlados, entregáveis aceitos e plano de sustentação.</span></div>
+  </div>
+</section>
+</div>
+<div class="page" data-page="simulador" hidden>
+<section class="sim" aria-labelledby="sim-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Experimente</span><h2 id="sim-t">Simulador de <em>confiabilidade</em></h2></div>
+      <p>Responda 10 perguntas sobre a sua manutenção e veja a planta reagir. No final você recebe o índice de maturidade, a perda anual estimada e o plano de ação priorizado pelo método das três ondas.</p>
+    </div>
+    <div class="sim-shell">
+      <div class="card-d game" id="game"></div>
+      <aside class="card-d plant" aria-label="Painel da planta">
+        <div class="plant-head"><h3 id="plantName">Painel da planta</h3><span class="mono" id="plantSector" style="color:var(--steel)">Mineração</span></div>
+        <div class="gauges">
+          <div class="gauge"><div class="mono">Índice de confiabilidade</div><div class="v" id="gScore">–<small>/100</small></div><div class="bar"><b id="gScoreBar"></b></div></div>
+          <div class="gauge"><div class="mono">Perda anual com paradas</div><div class="v" id="gLoss" style="color:var(--orange)">–</div><div class="bar"><b id="gLossBar" style="background:var(--orange)"></b></div></div>
+        </div>
+        <div class="assets" id="assets"></div>
+        <div class="badges" id="badges"></div>
+        <p class="plant-note">Cada resposta atualiza os equipamentos ligados àquela prática. Verde: confiável · Amarelo: estável · Laranja: em alarme · Vermelho: falha iminente.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</div>
+<div class="page" data-page="cases" hidden>
+<section class="light" aria-labelledby="set-t">
+  <div class="wrap">
+    <div class="cases-head">
+      <div><span class="eyebrow">Projetos e cases por setor</span><h2 id="set-t" style="font-size:clamp(36px,4.6vw,58px);text-transform:uppercase;margin-top:14px">Resultados que <span style="color:var(--orange)">falam por nós</span></h2>
+      <p style="color:var(--ink-2);margin-top:12px;max-width:620px">Experiência construída dentro de operações que movimentam minério, aço e energia. Resultados apresentados sem expor nomes de clientes.</p></div>
+      <div class="car-btns"><button id="carPrev" aria-label="Case anterior"><svg width="22" height="22"><use href="#i-left"/></svg></button><button id="carNext" aria-label="Próximo case"><svg width="22" height="22"><use href="#i-right"/></svg></button></div>
+    </div>
+    <div class="carousel" id="carousel" tabindex="0" aria-label="Cases">
+      <article class="case"><div class="ph" style="background-image:url(assets/hero.jpg);background-position:80% 40%"><div class="kpi">+21%<small>disponibilidade operacional</small></div></div><div class="bd"><span class="sec">Mineração</span><h3>Aumento de 21% na disponibilidade operacional</h3><p>RCA das falhas recorrentes e criticidade aplicada aos ativos que mais pesavam na produção.</p></div></article>
+      <article class="case"><div class="ph" style="background-image:url(assets/ondas.jpg);background-position:85% 50%"><div class="kpi">−35%<small>custos de manutenção</small></div></div><div class="bd"><span class="sec">Portos e terminais</span><h3>Redução de 35% nos custos de manutenção</h3><p>Pareto de perdas, controle de custos por OS e estudo de custo do ciclo de vida de motores elétricos.</p></div></article>
+      <article class="case"><div class="ph" style="background-image:url(assets/worker.jpg);background-position:center 30%"><div class="kpi">ISO 55001<small>plano diretor integrado</small></div></div><div class="bd"><span class="sec">Siderurgia</span><h3>Plano diretor de manutenção integrado à ISO 55001</h3><p>Política, SAMP e planos de gestão de ativos conectados à rotina de PCM.</p></div></article>
+      <article class="case"><div class="ph" style="background-image:url(assets/hero.jpg);background-position:20% 60%"><div class="kpi">RAM<small>cultura de excelência</small></div></div><div class="bd"><span class="sec">Energia</span><h3>Programa de confiabilidade e cultura de excelência</h3><p>Modelos RAM, inspeção no intervalo P–F e ritos de gestão com OKRs.</p></div></article>
+    </div>
+  </div>
+</section>
+<div class="cta-band"><div class="wrap"><div><span class="eyebrow">Próximo passo</span><h2>Comece pelo problema. Nós entregamos o controle.</h2></div><div class="ctas"><a class="btn btn-primary" href="#contato">Solicitar visita técnica <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#simulador">Fazer o diagnóstico</a></div></div></div>
+</div>
+<div class="page" data-page="artigos" hidden>
+<section class="art-hero" aria-labelledby="art-t">
+  <div class="art-hero-bg" style="background-image:url(assets/ondas.jpg)"></div>
+  <div class="wrap">
+    <span class="eyebrow">Artigos e cursos</span>
+    <h1 id="art-t">Conhecimento que <em>integra</em></h1>
+    <p>Conteúdo técnico para gestores e engenheiros de manutenção, escrito a partir de 30 anos de chão de fábrica e do método da Jeff.Eng.Tec.</p>
+    <div class="art-filters" role="group" aria-label="Filtrar por tema">
+      <button type="button" aria-pressed="true" data-f="all">Todos</button><button type="button" aria-pressed="false" data-f="perdas">Grandes perdas</button><button type="button" aria-pressed="false" data-f="seg">Segurança</button><button type="button" aria-pressed="false" data-f="pcm">PCM</button><button type="button" aria-pressed="false" data-f="conf">Confiabilidade</button><button type="button" aria-pressed="false" data-f="ativos">Gestão de ativos</button>
+    </div>
+  </div>
+</section>
+
+<section class="light art-body" aria-label="Artigos">
+  <div class="wrap">
+    <article class="art-top" data-cat="perdas" data-slug="custo-parada">
+      <div class="art-top-img" style="background-image:url(assets/hero.jpg)"><span class="tag">Em destaque</span></div>
+      <div class="art-top-txt">
+        <span class="cat">Grandes perdas · 6 min de leitura</span>
+        <h2>Quanto custa uma hora de parada não planejada?</h2>
+        <p>Produção perdida é só a parte visível. Somam-se horas extras, peças compradas em regime de urgência, frete expresso e o risco de intervir sem planejamento. Neste artigo, um roteiro para medir esse custo por evento, montar o Pareto das grandes perdas e encontrar os poucos ativos que respondem pela maior parte do prejuízo.</p>
+        <div class="byline"><img src="assets/jefferson.jpg" alt=""><span><b>Jefferson Alvarenga Lima</b>Fundador da Jeff.Eng.Tec</span></div>
+        <a class="btn btn-primary" href="#artigo-custo-parada">Ler artigo <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+
+    <div class="art-grid" id="artGrid">
+      <a class="acard" href="#artigo-bloqueio-energias" data-slug="bloqueio-energias" data-cat="seg"><div class="cover" style="--c:#F7E3D6"><img src="assets/ic_bloqueio.jpg" alt=""></div><div class="bd"><span class="cat">Segurança · 5 min</span><h3>Bloqueio de energias antes de qualquer intervenção</h3><p>Por que o LOTO vem antes de toda melhoria e como colocá-lo dentro da OS.</p></div></a>
+      <a class="acard" href="#artigo-ciclo-de-vida" data-slug="ciclo-de-vida" data-cat="ativos"><div class="cover" style="--c:#F7E3D6"><img src="assets/ic_perdas.jpg" alt=""></div><div class="bd"><span class="cat">Gestão de ativos · 8 min</span><h3>Reformar ou substituir? Decida pelo ciclo de vida</h3><p>O que um estudo de LCCA de motores elétricos ensina sobre CAPEX e OPEX.</p></div></a>
+      <a class="acard" href="#artigo-backlog-saudavel" data-slug="backlog-saudavel" data-cat="pcm"><div class="cover" style="--c:#E3EAF1"><img src="assets/ic_pcm.jpg" alt=""></div><div class="bd"><span class="cat">PCM · 6 min</span><h3>Backlog saudável: como medir idade e risco das OS</h3><p>O backlog conta a história da manutenção. Saiba ler e priorizar.</p></div></a>
+      <a class="acard" href="#artigo-rca-eficaz" data-slug="rca-eficaz" data-cat="conf"><div class="cover" style="--c:#E3EAF1"><img src="assets/ic_rca.jpg" alt=""></div><div class="bd"><span class="cat">Confiabilidade · 7 min</span><h3>RCA que funciona: do evento à verificação de eficácia</h3><p>Sem FRACAS e sem checar o resultado, a falha volta. Um passo a passo.</p></div></a>
+      <a class="acard" href="#artigo-indicador-com-dono" data-slug="indicador-com-dono" data-cat="perdas"><div class="cover" style="--c:#F7E3D6"><img src="assets/ic_indicadores.jpg" alt=""></div><div class="bd"><span class="cat">Grandes perdas · 5 min</span><h3>Indicador sem dono não é indicador</h3><p>Fórmula, fonte, período, baseline e responsável: o mínimo para um KPI confiável.</p></div></a>
+      <a class="acard" href="#artigo-okr-manutencao" data-slug="okr-manutencao" data-cat="ativos"><div class="cover" style="--c:#E3EAF1"><img src="assets/ic_okr.jpg" alt=""></div><div class="bd"><span class="cat">Gestão de ativos · 6 min</span><h3>OKR na manutenção: baseline antes da meta</h3><p>Como transformar metas de diretoria em sprints que a equipe consegue entregar.</p></div></a>
+    </div>
+    <p class="art-empty" id="artEmpty" hidden>Nenhum artigo neste tema ainda. Veja todos os artigos.</p>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="cur-t">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Cursos e treinamentos</span><h2 id="cur-t">Capacitação <em>em campo</em></h2><p>Treinamentos práticos para a sua equipe, no formato in company e com exemplos da própria planta.</p></div>
+    <div class="courses">
+      <div class="course"><img src="assets/ic_pcm.jpg" alt=""><div><span class="mono">In company</span><b>PCM na prática</b><p>Fluxo da OS, priorização, programação semanal e controle do backlog.</p></div></div>
+      <div class="course"><img src="assets/ic_rca.jpg" alt=""><div><span class="mono">In company</span><b>RCA e FRACAS</b><p>Análise de causa raiz, plano de ação e verificação de eficácia.</p></div></div>
+      <div class="course"><img src="assets/ic_confiabilidade.jpg" alt=""><div><span class="mono">In company</span><b>Gestão de ativos e ISO 55001</b><p>Política, SAMP, criticidade e decisões pelo custo do ciclo de vida.</p></div></div>
+    </div>
+    <form class="news" id="newsForm" novalidate>
+      <div><b>Receba os próximos artigos</b><span>Um e-mail por mês com conteúdo técnico, sem propaganda.</span></div>
+      <label class="sr" for="newsMail">Seu e-mail</label><input id="newsMail" type="email" placeholder="seu@email.com.br" autocomplete="email">
+      <button class="btn btn-primary" type="submit">Quero receber</button>
+      <span class="news-ok" id="newsOk" hidden>Inscrição registrada. No site publicado, o e-mail entra na lista da Jeff.Eng.Tec.</span>
+    </form>
+  </div>
+</section>
+</div>
+<div class="page" data-page="leitura" hidden>
+<article class="reader" id="reader"></article>
+</div>
+<div class="page" data-page="contato" hidden>
+<section class="dark" aria-labelledby="cont-t">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Próximo passo</span>
+      <h2 id="cont-t">Começar pelo problema. <em>Entregar controle.</em></h2>
+      <ol class="steps">
+        <li><span><b>Definir patrocinador e áreas envolvidas</b>Uma conversa de 30 minutos para entender a sua planta.</span></li>
+        <li><span><b>Disponibilizar amostra de dados</b>OS, custos e histórico de paradas recentes.</span></li>
+        <li><span><b>Validar riscos, baseline e primeiro backlog</b>Visita técnica e levantamento da Onda 1.</span></li>
+      </ol>
+      <div class="cinfo">
+        <div><svg><use href="#i-wa"/></svg>(22) 99972-1234</div>
+        <div><svg><use href="#i-mail"/></svg>contato@jeffengtec.com.br</div>
+        <div><svg><use href="#i-pin"/></svg>Campos dos Goytacazes-RJ · atendimento no Brasil e na América Latina</div>
+      </div>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <div><label for="cNome">Nome *</label><input id="cNome" required autocomplete="name"></div>
+      <div><label for="cEmpresa">Empresa *</label><input id="cEmpresa" required autocomplete="organization"></div>
+      <div><label for="cCargo">Cargo</label><input id="cCargo" autocomplete="organization-title" placeholder="Ex.: gerente de manutenção"></div>
+      <div><label for="cSetor">Setor</label><select id="cSetor"><option>Mineração</option><option>Portos e terminais</option><option>Siderurgia</option><option>Energia</option><option>Outra indústria</option></select></div>
+      <div class="full"><label for="cFrente">O que você precisa primeiro?</label><select id="cFrente"><option>Diagnóstico de maturidade e visita técnica</option><option>Reduzir paradas e falhas recorrentes (RCA)</option><option>Organizar o PCM e o backlog</option><option>Padronizar bloqueio de energias (LOTO)</option><option>Criticidade, FMEA e RCM</option><option>Gestão de ativos e ISO 55001</option><option>Estudos de LCC, RAM ou Weibull</option><option>Treinamento da equipe</option></select></div>
+      <div class="full"><label for="cMsg">Mensagem *</label><textarea id="cMsg" required placeholder="Conte rapidamente o cenário da sua manutenção."></textarea></div>
+      <label class="consent full" for="cOk"><input type="checkbox" id="cOk" required> Autorizo o uso dos meus dados para responder a esta solicitação.</label>
+      <div class="full"><button class="btn btn-primary" type="submit" style="width:100%">Solicitar visita técnica <svg><use href="#i-arrow"/></svg></button></div>
+      <div class="out" id="cOut" hidden>
+        <small>No site publicado, esta mensagem segue direto para o WhatsApp e o e-mail do Jefferson. No protótipo, copie o texto gerado:</small>
+        <pre id="cText"></pre>
+        <div class="row"><button class="btn btn-dark" type="button" id="cCopy">Copiar mensagem</button><span id="cCopied" class="mono" style="color:var(--ok)"></span></div>
+      </div>
+      <p class="full" id="cErr" style="color:var(--bad);font-size:14px" hidden>Preencha nome, empresa, mensagem e a autorização para continuar.</p>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio" style="padding:0"><img src="assets/logo.png" alt="" width="40" height="46"><span><span class="name">JEFF.ENG.<b>TEC</b></span></span></a>
+      <p class="slogan">Conhecimento que integra.<br>Resultados que permanecem.</p>
+    </div>
+    <div><h4>Serviços</h4><a href="#servicos">Engenharia de manutenção</a><a href="#servicos">Confiabilidade e desempenho</a><a href="#servicos">Gestão de ativos</a><a href="#servicos">Monitoramento e diagnóstico</a></div>
+    <div><h4>Empresa</h4><a href="#metodo">Método em três ondas</a><a href="#quem-somos">Trajetória</a><a href="#cases">Cases</a><a href="#artigos">Artigos e cursos</a></div>
+    <div><h4>Contato</h4><a href="#simulador">Simulador de confiabilidade</a><a href="#contato">Solicitar visita técnica</a><a href="https://www.linkedin.com/in/jeffersonalvarengalima-br251073/" target="_blank" rel="noopener">LinkedIn do Jefferson</a><span style="display:block;padding:4px 0">Campos dos Goytacazes-RJ</span></div>
+    <div class="base"><span>Jeff Engenharia de Manutenção e Confiabilidade Ltda · CNPJ 68.908.861/0001-06</span><span>Performance · Risco · Custo · Sustentabilidade</span></div>
+  </div>
+</footer>
+
+<button class="bot-fab" id="botFab" aria-label="Abrir assistente virtual" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg><span class="dot"></span></button>
+<div class="bot-teaser" id="botTeaser" hidden><button type="button" aria-label="Fechar aviso" id="botTeaserX">×</button><b>Assistente Jeff.Eng.Tec</b>Sua planta para mais do que deveria? Posso ajudar você a achar o serviço certo.</div>
+<div class="bot" id="bot" role="dialog" aria-label="Assistente virtual Jeff.Eng.Tec" hidden>
+  <div class="bot-head"><span class="bot-av"><img src="assets/logo.png" alt=""></span><div><b>Assistente Jeff.Eng.Tec</b><small id="botStatus">online agora</small></div><button class="x" type="button" id="botClose" aria-label="Fechar assistente">×</button></div>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <form class="bot-form" id="botForm"><label class="sr" for="botIn">Escreva sua mensagem</label><input id="botIn" autocomplete="off" placeholder="Escreva sua dúvida..."><button type="submit" aria-label="Enviar"><svg><use href="#i-arrow"/></svg></button></form>
+  <div class="bot-foot">Assistente virtual · respostas automáticas</div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const fmtBRL=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const fmtShort=v=>v>=1e6?('R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi'):('R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil');
+
+/* menu */
+const nav=$('#nav'),mb=$('#menuBtn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+/* ondas */
+const WAVES=[
+ {title:'Retomar o controle da manutenção',goal:'Tratar o risco imediato e criar disciplina operacional antes de sofisticar o sistema.',chips:['PCM: OS, backlog e programação','Lubrificação','Preditiva','Inspeção','RCA','Confiabilidade e bad actors','Execução segura e treinamento'],
+  okr:['Reduzir paradas não planejadas e reincidência de falhas','Melhorar DF/DI e MTBF dos ativos priorizados','Elevar OS planejadas e aderência à programação','Elevar conformidade de bloqueio e conclusão das ações de RCA'],
+  rows:[['A01','Diagnóstico de maturidade e situação real','Gaps, evidências, linha de base e mapa de dores','Mobilizar'],['A02','Pareto das grandes perdas e riscos','Perdas evitáveis, exposição e bad actors','Inicial'],['A03','RCA das falhas recorrentes','Análise causal, ações, FRACAS e verificação','Inicial'],['A05','Implantar indicadores e ritos','Painel com fonte, fórmula, dono e baseline','Inicial'],['A07','Implantar fluxo completo das OS','Priorização, planejamento, kit, programação e encerramento','Implantar'],['A08','Padronizar bloqueio de energias','Cartilha, etapas na OS, autorização e verificação','Imediato']]},
+ {title:'Da reação para a gestão estruturada',goal:'Desenhar a organização, conhecer os ativos e fazer a estratégia orientar a execução e o suprimento.',chips:['Processos e pessoas','Risco e integridade','Árvore de ativos e criticidade','FMEA e RCM','Planos e inspeções','Indicadores e MRO'],
+  okr:['Ampliar cobertura do inventário e da criticidade validada','Implantar fluxos SIPOC/RACI com aderência auditada','Elevar cobertura de planos por modo de falha crítico','Reduzir rupturas e capital MRO não justificado'],
+  rows:[['B01','Redesenhar organização e processos','Organograma, SIPOC, fluxos e RACI','Desenhar'],['B03','Inventariar e hierarquizar os ativos','Taxonomia, árvore lógica e cadastro validado','Estruturar'],['B04','Aplicar criticidade, FMEA e RCM','Ranking por risco, catálogo de falhas e estratégias','Priorizar'],['B06','Padronizar tarefas e estratégias','Planos, IT, inspeções, preditiva e janela P–F','Implantar'],['B07','Otimizar MRO por criticidade e ABC','BOM, estoque alvo, lead time e risco de ruptura','Implantar']]},
+ {title:'Gestão de ativos para o longo prazo',goal:'Otimizar decisões do ciclo de vida e consolidar um modelo operacional resiliente.',chips:['Sistema de gestão de ativos','SAMP e AMPs','Primarização × terceirização','LCC, Weibull, Crow-AMSAA, RAM','Maturidade e vulnerabilidades','Continuidade do negócio'],
+  okr:['Evoluir aderência aos requisitos priorizados de gestão de ativos','Elevar decisões de CAPEX/OPEX suportadas por LCC/TOTEX','Aplicar modelos RAM/LDA/RGA nos sistemas priorizados','Reduzir exposição residual a perdas e obsolescência'],
+  rows:[['C01','Estruturar gestão de ativos e interfaces','SAMP/AMPs, governança, sistemas e dados-mestres','Estruturar'],['C02','Avaliar primarização ou terceirização','Modelo make-or-buy, desempenho e contratos','Decidir'],['C03','Aplicar confiabilidade quantitativa','Casos LCC, LDA, RGA e RAM com premissas','Priorizar'],['C04','Reavaliar maturidade e vulnerabilidades','Gap assessment, mapa residual e plano de melhoria','Validar'],['C05','Consolidar modelo e continuidade','Ritos, interfaces, contingência e handover','Sustentar']]}
+];
+const tabs=[...document.querySelectorAll('.wave-tab')],panel=$('#wave-panel');
+function showWave(i){
+  tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+  panel.setAttribute('aria-labelledby','wt-'+i);
+  const w=WAVES[i];
+  panel.innerHTML=`<div><h3>${w.title}</h3><p class="goal">${w.goal}</p><div class="chips">${w.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+  <div class="okr"><span class="mono">OKRs da onda</span><ol>${w.okr.map(o=>`<li>${o}</li>`).join('')}</ol></div></div>
+  <div class="tbl-scroll"><table class="backlog"><thead><tr><th>ID</th><th>Ação priorizada · entregável</th><th>Ciclo</th></tr></thead><tbody>${w.rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b>${r[2]}</td><td><span class="cyc ${r[3]==='Imediato'?'hot':''}">${r[3]}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>showWave(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:2))%3;tabs[n].focus();showWave(n)}})});
+showWave(0);
+
+/* carrossel */
+const car=$('#carousel');
+const step=d=>{const c=car.querySelector('.case');car.scrollBy({left:d*(c.getBoundingClientRect().width+18),behavior:'smooth'})};
+$('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---------------- SIMULADOR ---------------- */
+const SECTORS={
+ 'Mineração':['Britador primário','Transportador de correia','Moinho de bolas','Bomba de polpa','Peneira vibratória','Empilhadeira'],
+ 'Portos e terminais':['Virador de vagões','Transportador de correia','Recuperadora','Carregador de navios','Empilhadeira','Subestação'],
+ 'Siderurgia':['Soprador do alto-forno','Laminador','Ponte rolante','Exaustor','Bomba de resfriamento','Redutor principal'],
+ 'Energia':['Turbina','Gerador','Transformador','Bomba de alimentação','Torre de resfriamento','Compressor de ar'],
+ 'Outra indústria':['Motor elétrico','Bomba centrífuga','Compressor','Redutor','Ponte rolante','Transportador']
+};
+const DIMS=['PCM e execução','Confiabilidade e RCA','Inspeção e lubrificação','Segurança e perdas','Gestão de ativos e dados'];
+const BADGES=['Mestre do PCM','Caçador de causas','Olho no P–F','Guardião da segurança','Estrategista de ativos'];
+const Q=[
+ {d:0,t:'Como as ordens de serviço nascem e terminam na sua planta?',o:['A urgência do dia decide o que se faz','Há OS, mas sem priorização nem encerramento confiável','Fluxo de OS com priorização e programação semanal','Fluxo completo: priorização, kit, programação e encerramento com histórico'],a:['A07','Implantar fluxo completo das OS','Priorização, planejamento, kit, programação e encerramento',1]},
+ {d:0,t:'Que parte do trabalho da manutenção é planejada?',o:['Menos de 30%: a corretiva domina','Entre 30% e 50%','Entre 50% e 80%','Mais de 80%, com aderência à programação medida'],a:['A06','Clarificar estrutura e capacidades','Papéis de execução, inspeção, PCM e engenharia',1]},
+ {d:1,t:'Quando uma falha se repete, o que acontece?',o:['Troca-se a peça e a vida segue','Discute-se o problema, sem registro','Fazemos RCA nas falhas de maior impacto','RCA com FRACAS e verificação de eficácia das ações'],a:['A03','RCA das falhas recorrentes','Análise causal, ações, FRACAS e verificação',1]},
+ {d:1,t:'Vocês sabem quais ativos mais pesam no risco e no custo?',o:['Não há lista de criticidade','Lista informal, baseada na experiência','Matriz de criticidade aplicada a parte dos ativos','Criticidade validada, com FMEA e RCM nos críticos'],a:['B04','Aplicar criticidade, FMEA e RCM','Ranking por risco, catálogo de falhas e estratégias',2]},
+ {d:2,t:'Como as degradações são detectadas?',o:['Quando o equipamento para','Inspeção sensitiva, sem rota definida','Rotas de inspeção e alguma preditiva','Preditiva e online, com ação dentro do intervalo P–F'],a:['B06','Padronizar tarefas e estratégias de manutenção','Planos, IT, inspeções, preditiva e janela P–F',2]},
+ {d:2,t:'Como está a lubrificação dos equipamentos?',o:['Sem plano: cada um lubrifica como sabe','Há plano, mas ele não é seguido','Plano por ponto, com lubrificante correto','Plano controlado, com análise de óleo e controle de contaminação'],a:['ON1','Plano de lubrificação','Eliminar perdas evitáveis com lubrificantes e rotas corretos',1]},
+ {d:3,t:'Como é feito o bloqueio de energias antes de uma intervenção?',o:['Depende de cada executante','Existe um procedimento genérico','Procedimento por equipamento, com etapas na OS','Padronizado, autorizado, verificado e auditado'],a:['A08','Padronizar bloqueio de energias (LOTO)','Cartilha, etapas na OS, autorização e verificação',1,true]},
+ {d:3,t:'Vocês conhecem o tamanho das perdas?',o:['Não medimos perdas por parada','Sabemos as horas paradas, mas não o custo','Temos Pareto de perdas e bad actors','Perdas, custo por OS e desvios de OPEX acompanhados'],a:['A02','Pareto das grandes perdas e riscos','Perdas evitáveis, exposição e bad actors',1]},
+ {d:4,t:'Como estão os indicadores e as reuniões de gestão?',o:['Não há indicadores confiáveis','Indicadores sem fonte nem dono','Painel com MTBF, disponibilidade e backlog, revisado em reuniões','KPIs com fórmula, fonte, dono, baseline e OKRs'],a:['A05','Implantar indicadores e ritos','Painel com fonte, fórmula, dono e baseline',1]},
+ {d:4,t:'Como vocês decidem reformar, substituir ou comprar um ativo?',o:['Quando ele quebra de vez','Pela experiência e pelo orçamento do ano','Análise técnica caso a caso','LCC/TOTEX, risco e desempenho, alinhados à ISO 55001'],a:['C03','Aplicar confiabilidade quantitativa (LCC, RAM)','Casos LCC, LDA, RGA e RAM com premissas',3]}
+];
+/* equipamentos ligados às perguntas */
+const EQ_LINKS=[[0,2],[4,5],[3,6],[1,7],[4,8],[2,9]];
+const LEVELS=[[0,'Reativo','Mato alto: a urgência comanda a rotina.'],[25,'Em estabilização','Há esforço, mas o controle ainda escapa.'],[50,'Estruturado','A base existe; falta padronizar e sustentar.'],[70,'Gerenciado','Gestão por dados, pronta para otimizar o ciclo de vida.'],[85,'Referência','Gestão de ativos madura e sustentável.']];
+const ST_LABEL=['Falha iminente','Em alarme','Estável','Confiável'];
+
+const S={step:-1,sector:'Mineração',costH:50000,hours:18,ans:Array(Q.length).fill(null),badges:new Set()};
+const game=$('#game');
+
+function score(){const a=S.ans.filter(v=>v!==null);if(!a.length)return null;return Math.round(a.reduce((s,v)=>s+v,0)/(a.length*3)*100)}
+function dimScores(){return DIMS.map((_,d)=>{const qs=Q.map((q,i)=>q.d===d?i:-1).filter(i=>i>=0);const v=qs.map(i=>S.ans[i]).filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,0)/(v.length*3)*100:null})}
+function level(sc){let L=LEVELS[0];LEVELS.forEach(l=>{if(sc>=l[0])L=l});return L}
+function annualLoss(){return S.costH*S.hours*12}
+function recoverPct(sc){return Math.max(.1,Math.min(.45,.45-(sc/100)*.33))}
+
+/* ---------- efeitos do jogo ---------- */
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX={sound:false,ctx:null};
+function tone(f,d=.12,type='sine',v=.08,delay=0){if(!FX.sound)return;try{FX.ctx=FX.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=FX.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+delay);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+d+.02)}catch(_){}}
+const SFX={ans:k=>k>=2?(tone(660,.1,'triangle'),tone(880,.14,'triangle',.08,.08)):(tone(240,.16,'square',.04)),up:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.08,i*.09)),badge:()=>[784,1175].forEach((f,i)=>tone(f,.18,'sine',.09,i*.1)),done:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.07,i*.11))};
+const cv=document.createElement('canvas');cv.className='fx-canvas';document.body.appendChild(cv);const cx2=cv.getContext('2d');let parts=[],fxRaf=0;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
+function burst(x,y,n=40){if(RM)return;const cols=['#F26A1B','#FFB27A','#22A06B','#E8A317','#FFFFFF','#4F7FA6'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,g:.22,life:60+Math.random()*30,c:cols[i%cols.length],r:3+Math.random()*4,rot:Math.random()*6})}if(!fxRaf)loop()}
+function burstEl(el,n){if(!el)return;const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n)}
+function loop(){cx2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx2.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.life--;p.rot+=.2;cx2.save();cx2.globalAlpha=Math.min(1,p.life/30);cx2.translate(p.x,p.y);cx2.rotate(p.rot);cx2.fillStyle=p.c;cx2.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);cx2.restore()});fxRaf=parts.length?requestAnimationFrame(loop):0;if(!parts.length)cx2.clearRect(0,0,innerWidth,innerHeight)}
+function toast(html,cls=''){const t=document.createElement('div');t.className='g-toast '+cls;t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700)}
+function floatXP(el,txt){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='xp-float';f.textContent=txt;f.style.left=(r.right-90)+'px';f.style.top=(r.top+r.height/2-12)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
+const XP_PER=[25,50,75,100],FEED=[['bad','Ponto crítico detectado','Esta prática expõe a planta a perdas e riscos.'],['warn','Prática frágil','Existe algo, mas ainda depende de pessoas, não de método.'],['good','Boa prática','A base está aqui. Falta padronizar e sustentar.'],['top','Nível referência','Prática madura, como nas melhores operações.']];
+const MEDALS=['Aprendiz','Operador','Técnico','Especialista','Referência'];
+
+function renderPlant(hit){
+  const names=SECTORS[S.sector];
+  $('#plantSector').textContent=S.sector;
+  $('#assets').innerHTML=names.map((n,i)=>{
+    const v=EQ_LINKS[i].map(q=>S.ans[q]).filter(x=>x!==null);
+    const s=v.length?Math.round(Math.min(...v)*.6+v.reduce((a,b)=>a+b,0)/v.length*.4):'none';
+    const h=hit!==undefined&&EQ_LINKS[i].includes(hit)?' hit':'';
+    return `<div class="asset${h}" data-s="${s}"><div class="top"><svg class="spin"><use href="#eq-rot"/></svg><span class="led"></span></div><div class="nm">${n}</div><div class="st">${s==='none'?'Sem dados':ST_LABEL[s]}</div></div>`;
+  }).join('');
+  const sc=score();
+  $('#gScore').innerHTML=(sc===null?'–':sc)+'<small>/100</small>';
+  const sb=$('#gScoreBar');sb.style.width=(sc||0)+'%';sb.style.background=sc===null?'transparent':sc<25?'var(--bad)':sc<50?'var(--orange)':sc<70?'var(--warn)':'var(--ok)';
+  const loss=annualLoss();
+  $('#gLoss').textContent=fmtShort(loss);
+  $('#gLossBar').style.width=Math.min(100,loss/60e6*100)+'%';
+  const ds=dimScores();let fresh=-1;
+  ds.forEach((v,d)=>{if(v===100&&!S.badges.has(d)){S.badges.add(d);fresh=d}});
+  $('#badges').innerHTML=BADGES.map((b,d)=>`<span class="badge ${S.badges.has(d)?'on':''}" data-b="${d}" title="${S.badges.has(d)?'Conquistado':'Responda o nível máximo em '+DIMS[d]}"><svg><use href="#i-trophy"/></svg>${b}</span>`).join('');
+  if(fresh>=0){setTimeout(()=>{burstEl(document.querySelector(`.badge[data-b="${fresh}"]`),46);SFX.badge();toast(`<svg><use href="#i-trophy"/></svg><div><small>Conquista desbloqueada</small><b>${BADGES[fresh]}</b></div>`,'badge-t')},250)}
+}
+
+function hud(label,pill,pillN){const xp=S.xp||0;return `<div class="hud"><span class="mono">${label}</span><div class="hud-r"><span class="xp-count" id="xpCount"><svg><use href="#i-perf"/></svg>${xp.toLocaleString('pt-BR')} XP</span><button type="button" class="snd" id="sndBtn" aria-pressed="${FX.sound}" aria-label="Efeitos sonoros">${FX.sound?'🔊':'🔈'}</button><span class="level-pill" id="lvPill"><i>${pillN}</i>${pill}</span></div></div>`}
+function dots(cur){return `<div class="mdots" aria-hidden="true">${Q.map((_,k)=>`<span class="${S.ans[k]!==null?'a'+S.ans[k]:''} ${k===cur?'cur':''}"></span>`).join('')}</div>`}
+function bindSnd(){const b=$('#sndBtn');if(b)b.onclick=()=>{FX.sound=!FX.sound;b.setAttribute('aria-pressed',FX.sound);b.textContent=FX.sound?'🔊':'🔈';if(FX.sound)tone(660,.1,'triangle')}}
+
+function renderSetup(){
+  $('.sim-shell').classList.remove('done');
+  game.innerHTML=hud('Missão 0 de '+Q.length+' · Configure a sua planta','Pronto para começar','0')+dots(-1)+`
+  <div class="setup-grid">
+    <div class="field"><span class="lab">Setor da planta</span><div class="sector-chips" role="group" aria-label="Setor">${Object.keys(SECTORS).map(s=>`<button type="button" aria-pressed="${s===S.sector}" data-s="${s}">${s}</button>`).join('')}</div></div>
+    <div class="field"><label for="rCost">Quanto custa 1 hora de parada <output id="oCost">${fmtBRL(S.costH)}</output></label><input type="range" id="rCost" min="5000" max="500000" step="5000" value="${S.costH}"><small>Produção perdida + mão de obra + reparos. Exemplo preenchido; ajuste para a sua realidade.</small></div>
+    <div class="field"><label for="rHours">Horas de parada não planejada por mês <output id="oHours">${S.hours} h</output></label><input type="range" id="rHours" min="1" max="120" step="1" value="${S.hours}"></div>
+    <div class="rules"><div><b>10</b><span>missões</span></div><div><b>1.000</b><span>XP máximo</span></div><div><b>5</b><span>conquistas</span></div></div>
+    <button class="btn btn-primary btn-go" id="startBtn" type="button">Iniciar missão <svg><use href="#i-arrow"/></svg></button>
+  </div>`;
+  bindSnd();
+  game.querySelectorAll('.sector-chips button').forEach(b=>b.onclick=()=>{S.sector=b.dataset.s;game.querySelectorAll('.sector-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPlant()});
+  $('#rCost').oninput=e=>{S.costH=+e.target.value;$('#oCost').textContent=fmtBRL(S.costH);renderPlant()};
+  $('#rHours').oninput=e=>{S.hours=+e.target.value;$('#oHours').textContent=S.hours+' h';renderPlant()};
+  $('#startBtn').onclick=()=>{S.step=0;S.xp=0;renderQ()};
+}
+
+function renderQ(){
+  const i=S.step,q=Q[i],sc=score(),L=sc===null?null:level(sc);
+  game.innerHTML=hud('Missão '+(i+1)+' de '+Q.length,L?L[1]:'Sem leitura ainda',L?LEVELS.indexOf(L)+1:'–')+dots(i)+`
+  <div class="q-wrap"><div class="q-dim">${DIMS[q.d]}</div>
+  <h3 class="q-title">${q.t}</h3>
+  <div class="opts" role="radiogroup" aria-label="${q.t}">${q.o.map((o,k)=>`<button type="button" role="radio" aria-checked="${S.ans[i]===k}" class="opt ${S.ans[i]===k?'sel':''}" data-k="${k}"><span class="lv">${k}</span><span class="tx">${o}</span><span class="pts">+${XP_PER[k]} XP</span></button>`).join('')}</div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="q-nav"><button class="linkbtn" id="backBtn" type="button">← Voltar</button><span class="mono" style="color:var(--steel)">0 = reativo · 3 = referência</span></div></div>`;
+  bindSnd();
+  let locked=false;
+  game.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(locked)return;locked=true;
+    const k=+b.dataset.k,prevL=sc===null?-1:LEVELS.indexOf(level(sc)),prevAns=S.ans[i];
+    S.ans[i]=k;
+    if(prevAns===null){S.xp=(S.xp||0)+XP_PER[k];floatXP(b,'+'+XP_PER[k]+' XP')}
+    game.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b);if(x!==b)x.classList.add('dim')});
+    b.classList.add('pick-'+FEED[k][0]);
+    const f=$('#feedback');f.className='feedback show '+FEED[k][0];f.innerHTML=`<b>${FEED[k][1]}</b><span>${FEED[k][2]}</span>`;
+    const xc=$('#xpCount');if(xc){xc.innerHTML=`<svg><use href="#i-perf"/></svg>${S.xp.toLocaleString('pt-BR')} XP`;xc.classList.remove('bump');void xc.offsetWidth;xc.classList.add('bump')}
+    SFX.ans(k);if(k===3)burstEl(b,18);
+    renderPlant(i);
+    const nL=LEVELS.indexOf(level(score()));
+    if(prevL>=0&&nL>prevL){setTimeout(()=>{const p=$('#lvPill');if(p){p.innerHTML=`<i>${nL+1}</i>${LEVELS[nL][1]}`;p.classList.add('up')}SFX.up();toast(`<svg><use href="#i-perf"/></svg><div><small>Subiu de nível</small><b>${LEVELS[nL][1]}</b></div>`,'up-t')},300)}
+    if(window.matchMedia('(max-width:980px)').matches){}
+    setTimeout(()=>{if(S.step<Q.length-1){S.step++;renderQ()}else{analyzing()}},1150);
+  });
+  $('#backBtn').onclick=()=>{if(S.step===0){S.step=-1;renderSetup()}else{S.step--;renderQ()}};
+  if(window.matchMedia('(max-width:980px)').matches&&i>0){game.scrollIntoView({block:'start',behavior:'smooth'})}
+}
+
+function analyzing(){
+  const steps=['Lendo as respostas das 10 missões','Avaliando PCM, confiabilidade e segurança','Calculando a perda anual com paradas','Priorizando o backlog pelas três ondas'];
+  game.innerHTML=`<div class="analyze"><div class="scan"><img src="${document.querySelector('.brand img').src}" alt=""><span class="beam"></span></div><b>Gerando o seu diagnóstico</b><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;
+  const lis=[...game.querySelectorAll('.analyze li')];
+  lis.forEach((li,k)=>setTimeout(()=>{li.classList.add('ok');tone(500+k*120,.08,'triangle',.05)},RM?0:450+k*480));
+  setTimeout(renderResult,RM?200:2500);
+}
+
+function radarSVG(ds,light){
+  const ink=light?'#405263':'#C9D5E0',grid=light?'#D3DCE5':'#21415A';
+  const cx=150,cy=140,R=100,n=ds.length,pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+  let g='';[25,50,75,100].forEach(p=>{g+=`<polygon points="${ds.map((_,k)=>pt(k,R*p/100).join(',')).join(' ')}" fill="none" stroke="${grid}" stroke-width="1"/>`});
+  ds.forEach((_,k)=>{const[x,y]=pt(k,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${grid}"/>`});
+  const poly=ds.map((v,k)=>pt(k,R*Math.max(v,4)/100).join(',')).join(' ');
+  g+=`<polygon class="rpoly" points="${poly}" fill="rgba(242,106,27,.25)" stroke="#F26A1B" stroke-width="2.5" stroke-linejoin="round"/>`;
+  ds.forEach((v,k)=>{const[x,y]=pt(k,R*Math.max(v,4)/100);g+=`<circle cx="${x}" cy="${y}" r="4" fill="#F26A1B"/>`});
+  const short=['PCM','Confiab.','Inspeção','Segurança','Ativos'];
+  ds.forEach((_,k)=>{const[x,y]=pt(k,R+22);g+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${ink}" font-family="IBM Plex Mono,monospace" font-size="11">${short[k]}</text>`});
+  return `<svg viewBox="0 0 300 280" role="img" aria-label="Radar de maturidade por dimensão">${g}</svg>`;
+}
+
+function renderResult(){
+  S.step=Q.length;
+  const sc=score(),L=level(sc),li=LEVELS.indexOf(L),ds=dimScores().map(v=>v||0),loss=annualLoss(),pct=recoverPct(sc),rec=loss*pct;
+  const wave=sc<40?['01','Estabilizar','Baixar o mato alto: controlar perdas, riscos e a rotina de OS.']:sc<70?['02','Estruturar','Organizar a base: criticidade, planos por modo de falha e MRO.']:['03','Sustentar','Consolidar o valor: gestão de ativos, LCC/RAM e continuidade.'];
+  const acts=Q.map((q,i)=>({i,v:S.ans[i],a:q.a})).filter(x=>x.v<3).sort((x,y)=>(y.a[4]?1:0)-(x.a[4]?1:0)||x.v-y.v||x.a[3]-y.a[3]).slice(0,5);
+  const C=2*Math.PI*64,col=sc<25?'#D64545':sc<50?'#F26A1B':sc<70?'#E8A317':'#22A06B';
+  S.summary={sc,L,wave,loss,rec,pct,acts};
+  $('.sim-shell').classList.add('done');
+  game.innerHTML=`<div class="result report">
+   <div class="rep-head"><div><span class="mono">Relatório de confiabilidade · ${S.sector}</span><h3>Seu diagnóstico está pronto</h3></div><div class="rep-xp"><span>${(S.xp||0).toLocaleString('pt-BR')} XP</span><span>${S.badges.size} de 5 conquistas</span></div></div>
+   <div class="rep-grid">
+    <div class="rep-col">
+     <div class="res-top">
+       <div class="ring-box"><div class="score-ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#E3EAF1" stroke-width="12"/><circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/></svg><div class="val"><b id="scoreNum">0</b></div></div><span class="ring-lab">Índice de 0 a 100</span></div>
+       <div><span class="medal" style="--mc:${col}"><svg><use href="#i-trophy"/></svg>Nível ${li+1} · ${MEDALS[li]}</span><div class="res-level">${L[1]}</div><p class="res-text">${L[2]}</p></div>
+     </div>
+     <div class="money">
+       <div><span class="mono">Perda anual com paradas</span><div class="v o">${fmtBRL(loss)}</div><p>${fmtBRL(S.costH)} por hora × ${S.hours} h por mês × 12</p></div>
+       <div><span class="mono">Potencial de recuperação</span><div class="v g">até ${fmtBRL(rec)}</div><p>Faixa de referência de ${Math.round(pct*100)}% para o seu nível de maturidade</p></div>
+     </div>
+     <div class="radar-wrap"><div class="radar">${radarSVG(ds,true)}</div>
+       <div class="dimlist">${DIMS.map((d,k)=>`<div class="dimrow"><div class="mono"><span>${d}</span><span>${Math.round(ds[k])}</span></div><div class="bar"><b style="--w:${ds[k]}%;background:${ds[k]<34?'#D64545':ds[k]<67?'#E8A317':'#22A06B'}"></b></div></div>`).join('')}</div></div>
+     <div class="rep-badges">${BADGES.map((b,d)=>`<span class="badge ${S.badges.has(d)?'on':''}"><svg><use href="#i-trophy"/></svg>${b}</span>`).join('')}</div>
+    </div>
+    <div class="rep-col">
+     <div class="plan"><h4>Seu plano de ação priorizado</h4><span class="wave-rec">Começar pela Onda ${wave[0]} · ${wave[1]}</span><p class="res-text" style="margin:0 0 12px">${wave[2]}</p>
+       ${acts.length?`<ol>${acts.map(x=>`<li><span class="id">${x.a[0]==='ON1'?'O1':x.a[0]}</span><div><b>${x.a[1]}</b><span>${x.a[2]}</span></div><em class="${x.a[4]?'hot':''}">${x.a[4]?'Imediato':'Onda '+x.a[3]}</em></li>`).join('')}</ol>`:'<p class="res-text">Todas as práticas estão no nível de referência. O próximo passo é reavaliar maturidade e vulnerabilidades (C04) e sustentar o valor.</p>'}
+     </div>
+     <div class="res-ctas"><a class="btn btn-primary" href="#contato" id="sendDiag">Enviar meu diagnóstico ao Jefferson <svg><use href="#i-arrow"/></svg></a><button class="linkbtn" id="redo" type="button">↻ Jogar de novo</button></div>
+     <p class="disclaimer">Estimativa didática para iniciar a conversa. Pela metodologia da Jeff.Eng.Tec, metas e ganhos só são definidos após baseline validado e visita técnica.</p>
+    </div>
+   </div>
+  </div>`;
+  requestAnimationFrame(()=>{setTimeout(()=>{const a=$('#ringArc');if(a)a.style.strokeDashoffset=C*(1-sc/100);game.querySelector('.report').classList.add('go')},80)});
+  const el=$('#scoreNum'),t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(sc*e);if(p<1)requestAnimationFrame(tick);else{SFX.done()}})(t0);
+  $('#redo').onclick=()=>{S.ans.fill(null);S.badges.clear();S.xp=0;S.step=-1;renderSetup();renderPlant();$('#simulador .sim-shell').scrollIntoView({block:'start',behavior:'smooth'})};
+  $('#sendDiag').onclick=()=>{
+    $('#cSetor').value=S.sector;
+    const s=S.summary;
+    $('#cMsg').value=`Fiz o diagnóstico no site.\nÍndice de confiabilidade: ${s.sc}/100 (${s.L[1]}).\nPerda anual estimada com paradas: ${fmtBRL(s.loss)}.\nRecomendação: começar pela Onda ${s.wave[0]} (${s.wave[1]}).\nPrioridades: ${s.acts.map(x=>x.a[1]).join('; ')||'reavaliar maturidade'}.\nGostaria de agendar uma visita técnica.`;
+  };
+  game.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* estado inicial: exemplo já preenchido no painel, setup visível */
+renderSetup();renderPlant();
+
+
+/* calculadora da home */
+(function(){const c=$('#hCost'),h=$('#hHours'),el=$('#ticker');let cur=10800000,raf;
+ function upd(){const tgt=+c.value*+h.value*12;$('#hCostO').textContent=fmtBRL(+c.value);$('#hHoursO').textContent=h.value+' h';
+  cancelAnimationFrame(raf);const from=cur,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/400);cur=from+(tgt-from)*p;el.textContent=fmtBRL(cur);if(p<1)raf=requestAnimationFrame(f)})(t0)}
+ c.addEventListener('input',upd);h.addEventListener('input',upd)})();
+
+
+/* artigos: filtros e newsletter */
+(function(){const bs=[...document.querySelectorAll('.art-filters button')],items=[...document.querySelectorAll('.art-top,.acard')];
+ bs.forEach(b=>b.onclick=()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;items.forEach(it=>{const on=f==='all'||it.dataset.cat===f;it.hidden=!on;if(on){n++;it.classList.add('in')}});document.getElementById('artEmpty').hidden=n>0});
+ document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('newsMail');if(!/.+@.+\..+/.test(v.value)){v.focus();return}document.getElementById('newsOk').hidden=false;v.value=''});
+})();
+/* formulário */
+$('#cform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#cNome').value.trim(),emp=$('#cEmpresa').value.trim(),m=$('#cMsg').value.trim(),ok=$('#cOk').checked;
+  if(!n||!emp||!m||!ok){$('#cErr').hidden=false;return}
+  $('#cErr').hidden=true;
+  const cargo=$('#cCargo').value.trim();
+  $('#cText').textContent=`Olá, Jefferson! Sou ${n}${cargo?', '+cargo:''}, da ${emp} (${$('#cSetor').value}).\nPrioridade: ${$('#cFrente').value}.\n\n${m}`;
+  $('#cOut').hidden=false;$('#cCopied').textContent='';
+});
+$('#cCopy').addEventListener('click',()=>{const t=$('#cText').textContent;
+  const fb=()=>{const r=document.createRange();r.selectNodeContents($('#cText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#cCopied').textContent='Texto selecionado. Use Ctrl+C.'};
+  try{navigator.clipboard.writeText(t).then(()=>{$('#cCopied').textContent='Copiado'},fb)}catch(_){fb()}});
+
+const ARTS=[
+{slug:'custo-parada',cat:'perdas',catName:'Grandes perdas',min:6,title:'Quanto custa uma hora de parada não planejada?',
+ lead:'Produção perdida é só a parte visível. Para controlar o custo das paradas, é preciso medi-lo por evento e descobrir quais poucos ativos concentram o prejuízo.',
+ body:[
+ ['p','Pergunte a um gerente de manutenção quanto custa uma hora de parada e a resposta quase sempre será o valor da produção que deixou de sair. O número está certo, mas está incompleto. Uma parada não planejada carrega uma série de custos que não aparecem na mesma linha do orçamento.'],
+ ['h','O que entra na conta'],
+ ['ul',['Produção ou movimentação perdida durante o evento e na retomada','Horas extras e mobilização de equipes fora da programação','Peças compradas em regime de urgência, com frete expresso e sem negociação','Serviços de terceiros contratados às pressas','Danos secundários: um rolamento que trava e leva junto o eixo e o acoplamento','Exposição a risco: intervir sem planejamento e sem bloqueio adequado']],
+ ['p','Somados, esses itens costumam fazer o custo real da hora parada ser bem maior do que o valor da produção perdida. É por isso que a corretiva "barata" muitas vezes é a mais cara do orçamento.'],
+ ['h','Medir por evento, não por mês'],
+ ['p','O primeiro passo é registrar cada parada como um evento: ativo, modo de falha, duração, causa aparente e custo direto. Sem esse registro, a discussão vira percepção, e a área que grita mais alto define a prioridade.'],
+ ['h','O Pareto das grandes perdas'],
+ ['p','Com alguns meses de eventos registrados, ordene as perdas por ativo e por modo de falha. Em geral, poucos equipamentos, os chamados bad actors, respondem pela maior parte do prejuízo. São eles que recebem primeiro a RCA, o plano de manutenção revisado e a atenção da engenharia.'],
+ ['quote','Sem baseline validado, não há meta confiável. Antes de prometer redução de paradas, é preciso saber quanto elas custam hoje.'],
+ ['p','Esse levantamento é a ação A02 da Onda 1 do nosso método: Pareto das grandes perdas e riscos, com entregável de perdas evitáveis, exposição e bad actors. É o ponto de partida para transformar urgência em gestão.']
+ ],tie:['Onda 1 · Estabilizar','A02 · Pareto das grandes perdas e riscos']},
+{slug:'bloqueio-energias',cat:'seg',catName:'Segurança',min:5,title:'Bloqueio de energias antes de qualquer intervenção',
+ lead:'Nenhuma melhoria de confiabilidade compensa um acidente. Por isso o bloqueio de energias (LOTO) vem antes de tudo e precisa estar dentro da ordem de serviço.',
+ body:[
+ ['p','Em plantas pressionadas por urgência, o bloqueio de energias costuma ser o primeiro passo a ser encurtado. O executante conhece o equipamento, a parada precisa acabar logo e o procedimento parece burocracia. É exatamente nesse cenário que os acidentes graves acontecem.'],
+ ['h','Energia não é só elétrica'],
+ ['p','Um bloqueio eficaz considera todas as fontes: elétrica, hidráulica, pneumática, mecânica (molas, contrapesos, correias tensionadas), térmica e de gravidade. Um transportador desligado no painel ainda pode se mover se a correia estiver tensionada.'],
+ ['h','Do procedimento genérico ao específico'],
+ ['p','Muitas empresas têm um procedimento corporativo de bloqueio, mas não têm o passo a passo por equipamento. O resultado é que cada executante interpreta à sua maneira. O caminho é criar procedimentos específicos para os ativos críticos, com pontos de bloqueio identificados em campo.'],
+ ['h','Colocar o bloqueio dentro da OS'],
+ ['ul',['Etapas de bloqueio descritas na própria ordem de serviço','Autorização formal antes da intervenção','Verificação de energia zero antes de iniciar o trabalho','Auditorias periódicas de aderência, com aprovação de SSMA']],
+ ['quote','Bloqueio e LOTO devem ser priorizados antes das intervenções, com procedimentos específicos e aprovação de SSMA.'],
+ ['p','No método da Jeff.Eng.Tec, esta é a única ação marcada como imediata: A08, padronizar o bloqueio de energias, com cartilha, etapas na OS, autorização e verificação.']
+ ],tie:['Onda 1 · Estabilizar','A08 · Padronizar bloqueio de energias (imediato)']},
+{slug:'ciclo-de-vida',cat:'ativos',catName:'Gestão de ativos',min:8,title:'Reformar ou substituir? Decida pelo ciclo de vida',
+ lead:'Comparar só o preço de compra leva a decisões caras. O custo do ciclo de vida (LCC) coloca na mesma régua aquisição, energia, manutenção, falhas e descarte.',
+ body:[
+ ['p','Todo ano a mesma discussão volta ao orçamento: vale a pena reformar mais uma vez aquele motor, bomba ou redutor, ou é hora de substituir? Quando a decisão é tomada só pelo preço de compra, a opção mais barata hoje costuma ser a mais cara nos anos seguintes.'],
+ ['h','O que o LCC considera'],
+ ['ul',['Custo de aquisição e instalação','Consumo de energia ao longo da vida útil','Manutenção preventiva e corretiva','Custo das falhas: paradas, perdas e riscos','Descarte ou valor residual']],
+ ['p','Em equipamentos que operam de forma contínua, como motores elétricos de grande porte, a energia consumida ao longo dos anos pode superar com folga o valor pago na compra. Um equipamento mais eficiente e mais confiável pode se pagar mesmo custando mais.'],
+ ['h','Uma experiência premiada'],
+ ['p','O time de engenharia de manutenção e confiabilidade liderado por Jefferson Alvarenga Lima ficou em 2º lugar entre os trabalhos técnicos da ABRAMAN 2025 com um estudo de LCCA de motores elétricos. O estudo mostrou como o custo do ciclo de vida muda a decisão entre reformar e substituir.'],
+ ['h','Premissas e incertezas na mesa'],
+ ['p','Um bom estudo de LCC não esconde as premissas: taxa de desconto, horizonte de análise, taxa de falhas, preço da energia. Elas ficam explícitas para que a diretoria decida sabendo o grau de incerteza envolvido.'],
+ ['quote','Decisão de investimento: risco + desempenho + custo do ciclo de vida, com premissas e incertezas explicitadas.'],
+ ['p','Esse tipo de análise faz parte da Onda 3 do método, na ação C03, que aplica confiabilidade quantitativa com casos de LCC, LDA, RGA e RAM.']
+ ],tie:['Onda 3 · Sustentar','C03 · Aplicar confiabilidade quantitativa']},
+{slug:'backlog-saudavel',cat:'pcm',catName:'PCM',min:6,title:'Backlog saudável: como medir idade e risco das OS',
+ lead:'O backlog conta a história da manutenção. Mais importante do que o tamanho é saber a idade, o risco e o que está travando cada ordem de serviço.',
+ body:[
+ ['p','Backlog é o conjunto de serviços identificados e ainda não executados. Ele não é bom nem ruim por si só: uma equipe sem backlog está ociosa, e uma equipe com backlog descontrolado está apagando incêndio. O que importa é a composição.'],
+ ['h','Três leituras que valem mais que o total'],
+ ['ul',['Idade: há quanto tempo cada OS está aberta','Risco: o que acontece se ela não for executada (segurança, produção, meio ambiente)','Restrição: o que impede a execução (material, parada, mão de obra, projeto)']],
+ ['p','Um backlog pequeno cheio de OS antigas e de alto risco é mais perigoso do que um backlog grande e recente de baixo risco.'],
+ ['h','O fluxo completo da OS'],
+ ['p','Para o backlog ficar sob controle, cada ordem de serviço precisa passar pelo mesmo caminho: priorização, planejamento, preparação do kit, programação, execução e encerramento com histórico. Quando alguma etapa é pulada, a OS volta para a fila ou é encerrada sem registro da falha.'],
+ ['h','Ritos que sustentam'],
+ ['p','Uma reunião semanal de programação, com produção e manutenção na mesma mesa, resolve boa parte dos conflitos. A aderência à programação passa a ser medida e as restrições viram ações com dono.'],
+ ['quote','Critério de aceite: decisões priorizadas por evidências, riscos e viabilidade, não por urgência aparente.'],
+ ['p','Esse trabalho corresponde à ação A07 da Onda 1, implantar o fluxo completo das OS, e a um dos KRs da onda: reduzir a idade e o risco do backlog.']
+ ],tie:['Onda 1 · Estabilizar','A07 · Implantar fluxo completo das OS']},
+{slug:'rca-eficaz',cat:'conf',catName:'Confiabilidade',min:7,title:'RCA que funciona: do evento à verificação de eficácia',
+ lead:'Análise de causa raiz que termina em ata não resolve nada. Sem FRACAS e sem checar o resultado, a falha volta.',
+ body:[
+ ['p','Quase toda planta já fez análise de causa raiz. Poucas conseguem dizer quantas ações de RCA foram concluídas e quantas falhas deixaram de se repetir. A diferença está no que acontece depois da reunião.'],
+ ['h','Escolha bem o que analisar'],
+ ['p','Fazer RCA de toda falha esgota a equipe. Use o Pareto das grandes perdas para escolher os eventos recorrentes e de maior impacto. Poucas análises bem feitas valem mais do que muitas superficiais.'],
+ ['h','Da causa física à causa do sistema'],
+ ['p','Um rolamento falhou por falta de lubrificação. Essa é a causa física. Por que faltou lubrificação? Não havia rota, o lubrificante era inadequado, o ponto era de difícil acesso. Essas são as causas que, se tratadas, evitam a próxima falha em outros equipamentos também.'],
+ ['h','FRACAS: o ciclo fechado'],
+ ['ul',['Registrar a falha com dados suficientes','Analisar e definir ações com responsável e prazo','Acompanhar a execução das ações','Verificar a eficácia: a falha parou de acontecer?','Retroalimentar planos e padrões']],
+ ['quote','A meta não é fazer RCA. É reduzir a reincidência de falhas e melhorar o MTBF dos ativos priorizados.'],
+ ['p','No método, a ação A03 da Onda 1 entrega análise causal, ações, FRACAS e verificação. A conclusão das ações de RCA vira um KR acompanhado em cada sprint review.']
+ ],tie:['Onda 1 · Estabilizar','A03 · RCA das falhas recorrentes']},
+{slug:'indicador-com-dono',cat:'perdas',catName:'Grandes perdas',min:5,title:'Indicador sem dono não é indicador',
+ lead:'Painéis bonitos com números que ninguém sabe de onde vêm não ajudam a decidir. Um KPI confiável tem fórmula, fonte, período, baseline e responsável.',
+ body:[
+ ['p','É comum encontrar plantas com dezenas de indicadores de manutenção e nenhuma decisão tomada a partir deles. O MTBF de um mês não bate com o do relatório seguinte, a disponibilidade muda conforme quem calcula e ninguém sabe dizer qual é a meta.'],
+ ['h','O mínimo para um KPI confiável'],
+ ['ul',['Fórmula escrita e única','Fonte do dado (sistema, campo, planilha)','Período de apuração','Baseline validado','Meta negociada','Dono que responde pelo número','Evidência de aceite']],
+ ['h','Poucos e bons'],
+ ['p','Comece pelos indicadores que conversam com as perdas: paradas não planejadas, disponibilidade física dos ativos críticos, MTBF, idade do backlog, percentual de trabalho planejado e aderência à programação. O restante entra quando esses estiverem estáveis.'],
+ ['h','Indicador precisa de rito'],
+ ['p','Um número só vira gestão quando é discutido com frequência definida e gera ação. Reunião diária curta, checkpoint semanal, review quinzenal e revisão executiva por ciclo formam a rotina que sustenta os resultados.'],
+ ['quote','Todo KR: fórmula + fonte + período + baseline + meta negociada + dono + evidência de aceite.'],
+ ['p','É isso que a ação A05 da Onda 1 entrega: painel com fonte, fórmula, dono e baseline, junto com os ritos de acompanhamento.']
+ ],tie:['Onda 1 · Estabilizar','A05 · Implantar indicadores e ritos']},
+{slug:'okr-manutencao',cat:'ativos',catName:'Gestão de ativos',min:6,title:'OKR na manutenção: baseline antes da meta',
+ lead:'Metas de diretoria só viram resultado quando são desdobradas em objetivos, resultados-chave e entregas que a equipe consegue executar em ciclos curtos.',
+ body:[
+ ['p','"Aumentar a disponibilidade em 5%." A meta aparece no planejamento anual, mas ninguém na manutenção sabe exatamente o que fazer diferente na segunda-feira. OKR e gestão ágil ajudam a fechar essa lacuna.'],
+ ['h','Objetivo, resultado-chave e entrega'],
+ ['p','O objetivo diz aonde se quer chegar, por exemplo: reduzir perdas e intervenções emergenciais. Os resultados-chave dizem como medir: paradas não planejadas, reincidência de falhas, despesas emergenciais. As entregas do backlog dizem o que será feito em cada sprint.'],
+ ['h','Sem baseline, a meta é chute'],
+ ['p','Antes de definir quanto melhorar, é preciso saber onde se está. Por isso, no nosso método, cada onda tem o seu próprio levantamento e as metas só são pactuadas depois do baseline validado em visita técnica.'],
+ ['h','O ciclo que se repete'],
+ ['ul',['Avaliar: evidências e baseline','Priorizar: risco, valor e esforço','Planejar: OKR, backlog e dono','Executar: sprint e remoção de impedimentos','Verificar: KR, aceite e ajuste']],
+ ['quote','OKR orienta o resultado. Sprint entrega a mudança.'],
+ ['p','A passagem de uma onda para a outra acontece por gate executivo: evidências, riscos críticos controlados, entregáveis aceitos e plano de sustentação.']
+ ],tie:['Governança OKR + gestão ágil','Gate executivo entre as ondas']}
+];
+
+function renderArticle(slug){const a=ARTS.find(x=>x.slug===slug);if(!a)return false;
+  const src=document.querySelector('[data-slug="'+slug+'"]');let cover='';
+  if(src){const im=src.querySelector('.cover img');if(im){cover=`<div class="rd-cover" style="background:${src.querySelector('.cover').style.getPropertyValue('--c')||'#E3EAF1'}"><img src="${im.src}" alt=""></div>`}else{const bgEl=src.querySelector('.cover.photo,.art-top-img');cover=`<div class="rd-cover" style="background-image:${bgEl.style.backgroundImage.replace(/"/g,"'")}"></div>`}}
+  const jimg=document.querySelector('.byline img').src;
+  const body=a.body.map(([t,v])=>t==='p'?`<p>${v}</p>`:t==='h'?`<h2>${v}</h2>`:t==='ul'?`<ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<blockquote>${v}</blockquote>`).join('');
+  const rel=ARTS.filter(x=>x.slug!==slug).sort((x,y)=>(y.cat===a.cat)-(x.cat===a.cat)).slice(0,3).map(x=>{const c=document.querySelector('.acard[data-slug="'+x.slug+'"],.art-top[data-slug="'+x.slug+'"]');let cv;if(c&&c.classList.contains('acard')){cv=c.querySelector('.cover').outerHTML}else{cv=`<div class="cover photo" style="background-image:${c.querySelector('.art-top-img').style.backgroundImage.replace(/"/g,"'")}"></div>`}
+    return `<a class="acard" href="#artigo-${x.slug}">${cv}<div class="bd"><span class="cat">${x.catName} · ${x.min} min</span><h3>${x.title}</h3><p>${x.lead.split('. ')[0]}.</p></div></a>`}).join('');
+  document.getElementById('reader').innerHTML=`<header class="rd-head"><div class="wrap"><span class="cat">${a.catName} · ${a.min} min de leitura</span><h1>${a.title}</h1><p class="rd-lead">${a.lead}</p>
+   <div class="rd-meta"><img src="${jimg}" alt=""><span><b>Jefferson Alvarenga Lima</b>Fundador da Jeff.Eng.Tec · consultor sênior em confiabilidade</span></div></div>${cover}</header>
+   <div class="wrap"><div class="rd-body">${body}
+   <div class="rd-tie"><div><span class="mono">No método Jeff.Eng.Tec</span><b>${a.tie[0]}</b><span style="color:var(--ink-2)">${a.tie[1]}</span></div><a class="more-link" href="#metodo" style="margin-top:0">Ver o método <svg><use href="#i-arrow"/></svg></a></div></div>
+   <div class="rd-cta"><div><b>Como está a sua planta?</b><span>Faça o diagnóstico em 3 minutos ou converse direto com o Jefferson.</span></div><div class="ctas"><a class="btn btn-primary" href="#simulador">Fazer o diagnóstico</a><a class="btn btn-ghost" href="#contato">Agendar visita</a></div></div>
+   <section class="rd-rel" aria-label="Artigos relacionados"><h2>Leia também</h2><div class="art-grid">${rel}</div></section></div>`;
+  document.title=a.title+' · Jeff.Eng.Tec';return true}
+/* abas */
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('.nav a')];
+function route(){let h=(location.hash||'#inicio').slice(1);let nav=h;document.title='Jeff.Eng.Tec';if(h.startsWith('artigo-')&&renderArticle(h.slice(7))){h='leitura';nav='artigos'}if(!pages.some(p=>p.dataset.page===h)){h='inicio';nav='inicio'}
+  pages.forEach(p=>{const on=p.dataset.page===h;p.hidden=!on;p.classList.remove('enter');if(on){void p.offsetWidth;p.classList.add('enter')}});
+  links.forEach(l=>{const on=l.getAttribute('href')==='#'+nav;l.classList.toggle('active',on);if(on)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});
+  window.scrollTo(0,0);if(window.__reveal)requestAnimationFrame(window.__reveal)}
+window.addEventListener('hashchange',route);
+
+/* revelar ao rolar + contadores */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const sib=new Map();
+document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
+if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  window.__reveal=()=>{document.querySelectorAll('.page:not([hidden]) .rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.95)el.classList.add('in');else io.observe(el)})};
+}
+/* contadores */
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const m=el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent.match(/^(\D*)(\d+)(.*)$/):null;if(!m||reduce)return;
+  const [_,pre,num,post]=m,n=+num,t0=performance.now(),node=el.firstChild;(function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);node.textContent=pre+Math.round(n*e)+post;if(p<1)requestAnimationFrame(f)})(t0)}
+const cio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}}),{threshold:.5}):null;
+document.querySelectorAll('.stat .n,.facts b').forEach(el=>{if(/\d/.test(el.textContent)){if(cio)cio.observe(el)}});
+/* cabeçalho ao rolar */
+const hd=document.querySelector('.header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+route();
+})();
+
+/* ---------- assistente virtual ---------- */
+(function(){
+const $=s=>document.querySelector(s);
+const fab=$('#botFab'),bot=$('#bot'),log=$('#botLog'),teaser=$('#botTeaser'),inp=$('#botIn'),status=$('#botStatus');
+let started=false,busy=false,lead=null;
+const MENU=[['Conhecer os serviços','servicos'],['Minha planta para muito','paradas'],['Setores atendidos','setores'],['Quem é o Jefferson','jefferson'],['Fazer o diagnóstico','diagnostico'],['Agendar visita técnica','visita']];
+const BACK=[['Agendar visita técnica','visita'],['Fazer o diagnóstico','diagnostico'],['Voltar ao menu','menu']];
+const go=h=>{location.hash=h};
+const F={
+ menu:{say:['Em que mais posso ajudar?'],q:MENU},
+ start:{say:['Olá! Sou o assistente virtual da <b>Jeff.Eng.Tec</b>. 👋','Ajudo gestores de manutenção de mineração, siderurgia, portos e energia a <b>parar menos e gastar menos</b>.','Como posso ajudar você hoje?'],q:MENU},
+ servicos:{say:['Atuamos em 4 pilares:\n• <b>Engenharia de manutenção</b>: PCM, OS, backlog e planos\n• <b>Confiabilidade</b>: RCA, criticidade, FMEA e RCM\n• <b>Gestão de ativos</b>: ISO 55001 e custo do ciclo de vida\n• <b>Monitoramento</b>: preditiva, indicadores e Manutenção 4.0','Sobre qual deles quer saber mais?'],q:[['PCM e backlog','pcm'],['Falhas recorrentes (RCA)','rca'],['ISO 55001 e ciclo de vida','iso'],['Bloqueio seguro (LOTO)','loto'],['Abrir a página de serviços','pg-servicos']]},
+ pcm:{say:['No PCM a gente organiza o fluxo completo da OS: priorização, planejamento, kit, programação e encerramento com histórico.','O resultado esperado é mais trabalho planejado, backlog sob controle e aderência à programação medida.'],q:BACK},
+ rca:{say:['Falha que se repete é dinheiro saindo todo mês. Fazemos <b>RCA</b> das falhas recorrentes com <b>FRACAS</b>: análise causal, plano de ação e verificação de eficácia.','Começamos pelo Pareto das grandes perdas para atacar primeiro os bad actors.'],q:BACK},
+ iso:{say:['Estruturamos o sistema de gestão de ativos alinhado à <b>ISO 55001</b>: política, SAMP, planos e governança.','E apoiamos decisões de reformar ou substituir com <b>LCC/TOTEX</b>. O time liderado pelo Jefferson ficou em 2º lugar na ABRAMAN 2025 com um estudo de LCCA de motores elétricos.'],q:BACK},
+ loto:{say:['Segurança vem antes de qualquer melhoria. Padronizamos o <b>bloqueio de energias</b> com cartilha, etapas dentro da OS, autorização e verificação.','No nosso método ele é tratado como prioridade <b>imediata</b> da Onda 1.'],q:BACK},
+ paradas:{say:['Entendo. Quando a urgência vira rotina, a manutenção perde o controle e o custo cresce sem aparecer no orçamento.','Nesse cenário começamos pela <b>Onda 1 · Estabilizar</b>: Pareto de perdas, RCA das falhas recorrentes, fluxo de OS e bloqueio seguro.','Quer descobrir quanto essas paradas custam por ano? O simulador calcula em 3 minutos.'],q:[['Fazer o diagnóstico','diagnostico'],['Agendar visita técnica','visita'],['Ver o método em 3 ondas','pg-metodo']]},
+ setores:{say:['Nossa experiência vem de dentro de operações de <b>siderurgia, mineração e portos</b>, e atendemos também <b>energia</b> e outras indústrias com ativos críticos.','Atuamos em todo o Brasil e na América Latina, a partir de Campos dos Goytacazes-RJ.'],q:[['Ver cases por setor','pg-cases'],['Agendar visita técnica','visita'],['Voltar ao menu','menu']]},
+ jefferson:{say:['<b>Jefferson Alvarenga Lima</b> é o fundador da Jeff.Eng.Tec, com mais de 30 anos em siderurgia, mineração e portos.','Coordenou o PCM no sistema Minas-Rio (LLX) e liderou a engenharia de manutenção e confiabilidade na Ferroport, no Porto do Açu.'],q:[['Ver a trajetória completa','pg-quem-somos'],['Falar com ele','visita'],['Voltar ao menu','menu']]},
+ preco:{say:['Cada projeto começa por um <b>diagnóstico</b> com visita técnica. O escopo e o investimento são definidos a partir do baseline da sua planta, sem pacote genérico.','Posso adiantar seu pedido de visita?'],q:[['Sim, agendar visita','visita'],['Primeiro, fazer o diagnóstico','diagnostico'],['Voltar ao menu','menu']]},
+ diagnostico:{say:['Ótimo! Vou abrir o <b>Simulador de confiabilidade</b>. São 10 perguntas e o resultado sai na hora, com o plano de ação.'],after:()=>setTimeout(()=>go('simulador'),900),q:[['Voltar ao menu','menu']]},
+ 'pg-servicos':{say:['Abrindo a página de serviços.'],after:()=>go('servicos'),q:BACK},
+ 'pg-metodo':{say:['Abrindo o método em três ondas.'],after:()=>go('metodo'),q:BACK},
+ 'pg-cases':{say:['Abrindo os cases por setor.'],after:()=>go('cases'),q:BACK},
+ 'pg-quem-somos':{say:['Abrindo a trajetória do Jefferson.'],after:()=>go('quem-somos'),q:BACK},
+ visita:{say:['Perfeito, vou preparar seu pedido de visita técnica. São 4 perguntas rápidas.','Qual é o seu nome?'],ask:'nome'}
+};
+const PAINS=['Paradas e falhas recorrentes','PCM e backlog sem controle','Segurança e bloqueio (LOTO)','Gestão de ativos e ISO 55001','Ainda não sei, quero um diagnóstico'];
+const SECT=['Mineração','Portos e terminais','Siderurgia','Energia','Outra indústria'];
+function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function quick(opts){const w=document.createElement('div');w.className='quick';opts.forEach(([l,k])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{if(busy)return;w.remove();add('u',l);handle(k,l)};w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function say(lines){busy=true;status.textContent='digitando...';
+  for(const l of lines){const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span><em>digitando</em>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+    await wait(Math.min(2200,550+l.replace(/<[^>]+>/g,'').length*14));t.remove();add('b',l);await wait(250)}
+  status.textContent='online agora';busy=false}
+async function run(k){const n=F[k];if(!n)return;await say(n.say);if(n.after)n.after();if(n.ask){lead={step:n.ask};inp.focus();return}if(n.q)quick(n.q)}
+async function handle(k,label){
+  if(lead){return leadStep(label)}
+  run(k)}
+async function leadStep(v){
+  const L=lead;
+  if(L.step==='nome'){L.nome=v;L.step='empresa';await say([`Prazer, <b>${esc(v.split(' ')[0])}</b>! Em qual empresa você trabalha?`]);inp.focus();return}
+  if(L.step==='empresa'){L.empresa=v;L.step='setor';await say(['E qual é o setor da planta?']);quick(SECT.map(x=>[x,'_']));return}
+  if(L.step==='setor'){L.setor=v;L.step='dor';await say(['Por último: qual é a maior dor da manutenção hoje?']);quick(PAINS.map(x=>[x,'_']));return}
+  if(L.step==='dor'){L.dor=v;lead=null;
+    await say([`Pronto! Resumo do seu pedido:\n• <b>${esc(L.nome)}</b>, ${esc(L.empresa)}\n• Setor: ${esc(L.setor)}\n• Prioridade: ${esc(L.dor)}`,'Vou levar você ao formulário de contato com tudo preenchido. É só revisar e enviar.']);
+    $('#cNome').value=L.nome;$('#cEmpresa').value=L.empresa;
+    const sel=$('#cSetor');[...sel.options].forEach(o=>{if(o.text===L.setor)sel.value=o.text});
+    $('#cMsg').value=`Pedido feito pelo assistente do site.\nMaior dor hoje: ${L.dor}.\nGostaria de agendar uma visita técnica.`;
+    setTimeout(()=>go('contato'),900);quick([['Voltar ao menu','menu']]);return}
+}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function intent(t){t=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const has=(...w)=>w.some(x=>t.includes(x));
+  if(has('preco','valor','quanto custa','orcamento','investimento'))return'preco';
+  if(has('visita','agendar','contato','falar','whats','telefone','email','reuniao'))return'visita';
+  if(has('simul','diagnost','teste','avaliar','maturidade'))return'diagnostico';
+  if(has('pcm','backlog','ordem','os ','programac','planejamento'))return'pcm';
+  if(has('rca','falha','quebra','recorrent','causa'))return'rca';
+  if(has('iso','55001','ativo','ciclo de vida','lcc','capex'))return'iso';
+  if(has('loto','bloqueio','seguranc','acidente'))return'loto';
+  if(has('parad','parando','disponib','perda'))return'paradas';
+  if(has('setor','mineracao','siderurg','porto','energia','industria','case'))return'setores';
+  if(has('jefferson','quem','experiencia','trajetoria','fundador'))return'jefferson';
+  if(has('servic','faz','oferece','atua'))return'servicos';
+  if(has('oi','ola','bom dia','boa tarde','boa noite'))return'menu';
+  return null}
+$('#botForm').addEventListener('submit',async e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value='';
+  log.querySelectorAll('.quick').forEach(q=>q.remove());add('u',esc(v));
+  if(lead){leadStep(v);return}
+  const k=intent(v);if(k){run(k)}else{await say(['Ainda estou aprendendo e não entendi bem. Posso ajudar com um destes assuntos:']);quick(MENU)}});
+function open(){bot.hidden=false;teaser.hidden=true;fab.setAttribute('aria-expanded','true');if(!started){started=true;run('start')}setTimeout(()=>inp.focus(),300)}
+function close(){bot.hidden=true;fab.setAttribute('aria-expanded','false');fab.focus()}
+fab.onclick=()=>bot.hidden?open():close();
+$('#botClose').onclick=close;
+teaser.onclick=e=>{if(e.target.id==='botTeaserX'){teaser.hidden=true;e.stopPropagation();return}open()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bot.hidden)close()});
+setTimeout(()=>{if(!started&&bot.hidden)teaser.hidden=false},3500);
+})();
+</script>
+
+</body>
+</html>
