@@ -830,6 +830,17 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .hero-bg::after{background:linear-gradient(90deg,rgba(5,22,35,.92) 0%,rgba(5,22,35,.8) 38%,rgba(5,22,35,.25) 58%,rgba(5,22,35,0) 75%),linear-gradient(0deg,rgba(5,22,35,.85) 0%,rgba(5,22,35,0) 30%)!important}
 }
 @media (max-width:1099px){.hero-bg{background-position:62% center}}
+/* ---------- foto inteira + texto maior ---------- */
+@media (min-width:1100px){
+.hero{aspect-ratio:1672/941;display:flex;align-items:center}
+.hero .wrap{width:100%;padding-block:40px}
+.hero-bg{background-size:100% 100%;background-position:center}
+.hero .wrap>div{width:min(760px,52%);margin-left:0}
+.hero h1{font-size:clamp(56px,5.6vw,96px);line-height:.98;margin:0 0 30px}
+.hero .sectors li{font-size:16px;padding:10px 20px}
+.hero .ctas .btn{font-size:17px;padding:18px 30px}
+.hero .ctas .text-link{font-size:17px}
+}
 </style>
 
 <style>body{margin:0}</style>
