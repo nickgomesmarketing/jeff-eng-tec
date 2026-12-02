@@ -778,6 +778,34 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .mission-band h2 em{font-style:normal;color:var(--orange)}
 .mission-band .triad{max-width:420px;text-align:left}
 @media (max-width:880px){.calc-band{grid-template-columns:1fr;padding:24px}.calc-out{border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:18px}.hero .wrap{padding-block:72px 56px}}
+/* ---------- início em 4 dobras ---------- */
+.tri-axis{display:flex;justify-content:space-between;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:14px}
+.tri{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.tri::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,rgba(242,106,27,.18),var(--orange))}
+.tri li{position:relative;padding:44px 40px 0 0}
+.tri li+li{padding-left:40px;border-left:1px solid var(--line-dark)}
+.tri i{position:absolute;top:-7px;left:0;width:16px;height:16px;border-radius:50%;border:2px solid var(--orange);background:var(--navy-950)}
+.tri li+li i{left:-8px}
+.tri-2 i{background:linear-gradient(90deg,var(--orange) 50%,var(--navy-950) 50%)}
+.tri-3 i{background:var(--orange);box-shadow:0 0 0 6px rgba(242,106,27,.18)}
+.tri-n{font:500 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.tri h3{font:700 clamp(28px,2.6vw,36px)/1.02 var(--f-display);text-transform:uppercase;color:#fff;margin:14px 0 12px}
+.tri p{color:#B9C8D6;font-size:16.5px;line-height:1.6;max-width:32ch}
+.tri-e{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line-dark);color:#fff;font-weight:600;font-size:15px}
+.tri-e span{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+.cost-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(5,22,35,.14)}
+.calc-card{background:var(--navy-900);color:#fff;padding:40px;display:grid;gap:26px}
+.calc-res{border-top:1px solid var(--line-dark);padding-top:22px}
+.calc-res span{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.calc-res .ticker{font:700 clamp(44px,5vw,68px)/1 var(--f-display);color:var(--orange);font-variant-numeric:tabular-nums;margin-top:10px}
+.lvl{background:#fff;padding:40px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-left:0}
+.lvl h3{font:700 clamp(30px,3vw,40px)/1.02 var(--f-display);text-transform:uppercase}
+.lvl h3 em{font-style:normal;color:var(--orange)}
+.lvl p{color:var(--ink-2);font-size:17px;line-height:1.6}
+.lvl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.lvl li::before{content:"✓ ";color:var(--orange)}
+.lvl .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:880px){.tri{grid-template-columns:1fr;padding-left:22px}.tri::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,rgba(242,106,27,.18),var(--orange))}.tri li,.tri li+li{padding:0 0 36px 18px;border-left:0}.tri i,.tri li+li i{left:-22px;top:0}.cost-grid{grid-template-columns:1fr}.calc-card,.lvl{padding:26px}.lvl{border-left:1px solid var(--line);border-top:0}.tri-axis{display:none}}
 </style>
 
 <style>body{margin:0}</style>
@@ -857,21 +885,9 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div>
   </div>
 </div>
-<section class="light" aria-labelledby="dor-t">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">O ponto de partida</span><h2 id="dor-t">Quanto custa continuar <em>sem previsibilidade?</em></h2><p>Mova os controles e veja a perda anual da sua planta com paradas não planejadas.</p></div>
-    <div class="calc-band">
-      <div class="field"><label for="hCost">Custo de 1 hora de parada <output id="hCostO">R$ 50.000</output></label><input type="range" id="hCost" min="5000" max="500000" step="5000" value="50000"></div>
-      <div class="field"><label for="hHours">Horas paradas por mês <output id="hHoursO">18 h</output></label><input type="range" id="hHours" min="1" max="120" step="1" value="18"></div>
-      <div class="calc-out"><span class="mono">Perda anual</span><div class="ticker" id="ticker">R$ 10.800.000</div><a class="text-link" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="hs-t" style="padding-top:0">
+<section aria-labelledby="hs-t">
   <div class="wrap split">
     <div class="split-txt">
-      <span class="eyebrow">O que fazemos</span>
       <h2 id="hs-t" class="h2">Da ordem de serviço à <em>decisão de investimento</em></h2>
       <p>Toda a manutenção, do PCM à gestão do ciclo de vida dos ativos.</p>
       <a class="more-link" href="#servicos">Ver serviços <svg><use href="#i-arrow"/></svg></a>
@@ -887,60 +903,35 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 
 <section class="dark" aria-labelledby="hm-t">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Como trabalhamos</span><h2 id="hm-t">Três ondas, <em>resultados progressivos</em></h2><p>Cada onda só começa quando a anterior está sustentada.</p></div>
-    <div class="wave-prev">
-      <div class="wv" style="--wc:#F26A1B"><div class="wv-top"><span class="num">01</span><span class="wv-ico"><svg><use href="#i-risk"/></svg></span></div><span class="mono">Estabilizar</span><b>Baixar o mato alto</b><div class="deliv"><span class="mono">Entrega</span>Perdas e riscos sob controle</div></div>
-      <div class="wv" style="--wc:#4F8FCB"><div class="wv-top"><span class="num">02</span><span class="wv-ico"><svg><use href="#i-gear"/></svg></span></div><span class="mono">Estruturar</span><b>Organizar a base</b><div class="deliv"><span class="mono">Entrega</span>Criticidade e planos validados</div></div>
-      <div class="wv" style="--wc:#2FB585"><div class="wv-top"><span class="num">03</span><span class="wv-ico"><svg><use href="#i-perf"/></svg></span></div><span class="mono">Sustentar</span><b>Consolidar o valor</b><div class="deliv"><span class="mono">Entrega</span>Gestão de ativos operante</div></div>
-    </div>
-    <div class="wv-axis" aria-hidden="true"><span>Reação</span><i></i><span>Previsibilidade</span></div>
+    <div class="sec-head"><h2 id="hm-t">Três ondas, <em>resultados progressivos</em></h2><p>Cada onda só começa quando a anterior está sustentada.</p></div>
+    <div class="tri-axis" aria-hidden="true"><span>Reação</span><span>Previsibilidade</span></div>
+    <ol class="tri">
+      <li class="tri-1"><i></i><span class="tri-n">01 · Estabilizar</span><h3>Baixar o mato alto</h3><p>Atacamos as falhas que mais param a planta e os riscos que não podem esperar.</p><div class="tri-e"><span>Entrega</span>Perdas e riscos sob controle</div></li>
+      <li class="tri-2"><i></i><span class="tri-n">02 · Estruturar</span><h3>Organizar a base</h3><p>Criticidade, planos de manutenção e PCM rodando com rotina e com dono.</p><div class="tri-e"><span>Entrega</span>Criticidade e planos validados</div></li>
+      <li class="tri-3"><i></i><span class="tri-n">03 · Sustentar</span><h3>Consolidar o valor</h3><p>Indicadores e decisões de ciclo de vida passam a guiar o investimento.</p><div class="tri-e"><span>Entrega</span>Gestão de ativos operante</div></li>
+    </ol>
     <a class="more-link light-link" href="#metodo">Ver o método <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-<section class="sim" aria-labelledby="hsim-t">
-  <div class="wrap split">
-    <div class="split-txt">
-      <span class="eyebrow">Experimente</span>
-      <h2 id="hsim-t" class="h2">Qual é o nível da <em>sua planta</em>?</h2>
-      <p style="color:#B9C8D6">10 perguntas, resultado na hora, com plano de ação.</p>
-      <a class="btn btn-primary" href="#simulador" style="margin-top:24px">Fazer o diagnóstico <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="sim-prev" aria-hidden="true">
-      <div class="sp-q"><span class="mono" style="color:var(--orange)">Missão 3 de 10</span><b>Quando uma falha se repete, o que acontece?</b>
-        <div class="sp-o">Troca-se a peça e a vida segue</div><div class="sp-o on">Fazemos RCA nas falhas de maior impacto</div></div>
-      <div class="sp-assets"><span data-s="0">Britador</span><span data-s="1">Correia</span><span data-s="2">Moinho</span><span data-s="3">Bomba</span></div>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="hb-t">
-  <div class="wrap bio-prev">
-    <img src="assets/jefferson.jpg" alt="Retrato de Jefferson Alvarenga Lima">
-    <div>
-      <span class="eyebrow">Quem está por trás</span>
-      <h2 id="hb-t" class="h2">Jefferson Alvarenga Lima</h2>
-      <p class="bio-intro" style="margin-top:14px">Mais de 30 anos em <b>siderurgia, mineração e portos</b>.</p>
-      <a class="more-link" href="#quem-somos">Conhecer a trajetória <svg><use href="#i-arrow"/></svg></a>
+<section class="light" aria-labelledby="dor-t">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="dor-t">Quanto custa continuar <em>sem previsibilidade?</em></h2><p>Mova os controles e veja quanto a sua planta perde por ano com paradas não planejadas.</p></div>
+    <div class="cost-grid">
+      <div class="calc-card">
+        <div class="field"><label for="hCost">Custo de 1 hora de parada <output id="hCostO">R$ 50.000</output></label><input type="range" id="hCost" min="5000" max="500000" step="5000" value="50000"></div>
+        <div class="field"><label for="hHours">Horas paradas por mês <output id="hHoursO">18 h</output></label><input type="range" id="hHours" min="1" max="120" step="1" value="18"></div>
+        <div class="calc-res"><span>Perda anual estimada</span><div class="ticker" id="ticker">R$ 10.800.000</div></div>
+      </div>
+      <div class="lvl">
+        <h3>Qual é o nível da <em>sua planta</em>?</h3>
+        <p>Esse número mostra o tamanho da perda. O diagnóstico mostra de onde ela vem e o que atacar primeiro.</p>
+        <ul><li>10 perguntas</li><li>Resultado na hora</li><li>Plano de ação</li></ul>
+        <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
-
-<section class="light" aria-labelledby="hc-t" style="padding-top:0">
-  <div class="wrap duo">
-    <article class="case-feat">
-      <div class="ph" style="background-image:url(assets/hero.jpg)"><span class="kpi">+21%</span></div>
-      <div class="bd"><span class="eyebrow">Case · Mineração</span><h3 id="hc-t">Mais disponibilidade operacional</h3><a class="more-link" href="#cases">Ver cases <svg><use href="#i-arrow"/></svg></a></div>
-    </article>
-    <article class="art-feat">
-      <span class="eyebrow">Artigo</span>
-      <h3>Quanto custa uma hora de parada não planejada?</h3>
-      <p>Produção perdida é só a parte visível do custo.</p>
-      <a class="more-link" href="#artigo-custo-parada">Ler artigo <svg><use href="#i-arrow"/></svg></a>
-    </article>
-  </div>
-</section>
-<div class="cta-band"><div class="wrap"><div><span class="eyebrow">Próximo passo</span><h2>Comece pelo problema. Nós entregamos o controle.</h2></div><div class="ctas"><a class="btn btn-primary" href="#contato">Solicitar visita técnica <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#simulador">Fazer o diagnóstico</a></div></div></div>
 </div>
 <div class="page" data-page="quem-somos" hidden>
 <section aria-labelledby="traj-t">
@@ -1602,7 +1593,7 @@ window.addEventListener('hashchange',route);
 
 /* revelar ao rolar + contadores */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.tri li,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
 const sib=new Map();
 document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
 if(!reduce&&'IntersectionObserver' in window){
