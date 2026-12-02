@@ -536,7 +536,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .case .ph,.case-feat .ph{transition:transform .6s ease}
 .case,.case-feat{transition:transform .3s,box-shadow .3s}
 .case:hover,.case-feat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(5,22,35,.25)}
-.post,.art-feat,.svc-list li,.wave-prev>div,.front{transition:transform .25s,border-color .25s,box-shadow .25s}
+.post,.art-feat,.svc2-list li,.svc-list li,.wave-prev>div,.front{transition:transform .25s,border-color .25s,box-shadow .25s}
 .post:hover,.art-feat:hover,.wave-prev>div:hover,.front:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(5,22,35,.12)}
 .svc-list li:hover{transform:translateX(6px)}
 .header{transition:box-shadow .3s,background .3s}
@@ -881,6 +881,21 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .hero h1{font-size:5.2vw;max-width:none;white-space:nowrap}
 .hero .wrap>div{width:auto}
 }
+/* ---------- segunda dobra: serviços com linha ---------- */
+.svc2 .split-txt p{font-size:18px}
+.svc2-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;color:var(--orange);font-weight:600;font-size:17px;padding-bottom:6px;border-bottom:2px solid var(--orange)}
+.svc2-link svg{width:18px;height:18px}
+.svc2-list{list-style:none;margin:0;padding:0;position:relative}
+.svc2-list::before{content:"";position:absolute;left:31px;top:60px;bottom:60px;width:2px;background:var(--orange)}
+.svc2-list li{position:relative;display:flex;align-items:center;gap:26px;padding:16px 18px 16px 0}
+.svc2-list li+li div{border-top:1px solid var(--line)}
+.svc2-list li div{flex:1;padding:14px 0}
+.svc2-list li+li{margin-top:-1px}
+.svc2-list li.on div{background:#FCEBDD;border-top-color:transparent;padding:16px 18px;margin:-2px 0}
+.svc2-ic{position:relative;z-index:1;flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--orange);background:var(--bg,#F3F5F8);display:grid;place-items:center;color:var(--orange)}
+.svc2-ic svg{width:30px;height:30px}
+.svc2-list b{display:block;font:700 clamp(22px,2vw,28px)/1.1 var(--f-display);text-transform:uppercase;color:var(--ink)}
+.svc2-list div>span{display:block;color:var(--ink-2);font-size:16.5px;margin-top:6px}
 </style>
 
 <style>body{margin:0}</style>
@@ -952,17 +967,17 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 </div>
 <div class="stats" aria-label="Números"><div class="marquee"><div class="mq-track"><div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div><div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div><div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div><div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div><div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div><div class="mq-dup" aria-hidden="true"><div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div><div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div><div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div><div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div><div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div></div></div></div></div>
 <section aria-labelledby="hs-t">
-  <div class="wrap split">
+  <div class="wrap split svc2">
     <div class="split-txt">
       <h2 id="hs-t" class="h2">Da ordem de serviço à <em>decisão de investimento</em></h2>
-      <p>Toda a manutenção, do PCM à gestão do ciclo de vida dos ativos.</p>
-      <a class="more-link" href="#servicos">Ver serviços <svg><use href="#i-arrow"/></svg></a>
+      <p>Do planejamento da manutenção às decisões sobre seus ativos.</p>
+      <a class="svc2-link" href="#servicos">Conheça nossas soluções <svg><use href="#i-arrow"/></svg></a>
     </div>
-    <ul class="svc-list">
-      <li><svg><use href="#i-gear"/></svg><b>Engenharia de manutenção</b></li>
-      <li><svg><use href="#i-shield"/></svg><b>Confiabilidade e desempenho</b></li>
-      <li><svg><use href="#i-target"/></svg><b>Gestão de ativos</b></li>
-      <li><svg><use href="#i-monitor"/></svg><b>Monitoramento e diagnóstico</b></li>
+    <ul class="svc2-list">
+      <li><span class="svc2-ic"><svg><use href="#i-gear"/></svg></span><div><b>Engenharia de manutenção</b><span>Organize o PCM e priorize as ordens de serviço.</span></div></li>
+      <li><span class="svc2-ic"><svg><use href="#i-monitor"/></svg></span><div><b>Monitoramento e diagnóstico</b><span>Identifique sinais de desgaste antes que virem paradas.</span></div></li>
+      <li><span class="svc2-ic"><svg><use href="#i-shield"/></svg></span><div><b>Confiabilidade e desempenho</b><span>Entenda as causas das falhas e onde atuar primeiro.</span></div></li>
+      <li class="on"><span class="svc2-ic"><svg><use href="#i-target"/></svg></span><div><b>Gestão de ativos</b><span>Decida quando manter, modernizar ou substituir.</span></div></li>
     </ul>
   </div>
 </section>
