@@ -912,6 +912,24 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .tri li.focus{transform:translateY(-10px) scale(1.02);box-shadow:0 26px 60px color-mix(in srgb,var(--wc) 38%,transparent)}
 @media (max-width:880px){.tri{padding-left:0;gap:40px}.tri li,.tri li+li{padding:26px 22px}.tri i,.tri li+li i{top:auto;bottom:-41px;right:auto;left:50%;width:2px;height:40px}.tri i::after{right:-4px;top:auto;bottom:-4px}}
 @media (prefers-reduced-motion:reduce){.tri li,.tri li+li,.tri i,.tri-n{transition:none}}
+/* ---------- panorama + máquina de escrever ---------- */
+.hero-bg{background-position:center}
+@media (min-width:1100px){
+.hero{aspect-ratio:2022/778;align-items:center}
+.hero .wrap{padding-block:24px}
+.hero h1{font-size:4.6vw;margin-bottom:26px}
+.hero .ctas{margin-top:30px}
+.hero-bg{background-size:cover}
+.hero-bg::after{background:linear-gradient(90deg,rgba(5,22,35,.85) 0%,rgba(5,22,35,.6) 40%,rgba(5,22,35,.15) 70%,rgba(5,22,35,0) 100%),linear-gradient(0deg,rgba(5,22,35,.7) 0%,rgba(5,22,35,0) 30%)!important}
+}
+@media (max-width:1099px){.hero-bg{background-position:72% center}}
+.l2{position:relative;display:inline-block}
+.tw-ghost{visibility:hidden}
+.tw{position:absolute;inset:0;text-align:inherit;white-space:inherit}
+.tw em{font-style:normal;color:var(--orange)}
+.tw::after{content:"";display:inline-block;width:.07em;height:.82em;margin-left:.06em;background:var(--orange);vertical-align:-.04em;animation:twBlink .9s steps(1) infinite}
+@keyframes twBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw::after{display:none}}
 </style>
 
 <style>body{margin:0}</style>
@@ -969,10 +987,10 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 <main id="conteudo">
 <div class="page" data-page="inicio">
 <div class="hero">
-  <div class="hero-bg" style="--hero-img:url(assets/hero-latam.jpg)"></div>
+  <div class="hero-bg" style="--hero-img:url(assets/hero-panorama.jpg)"></div>
   <div class="wrap">
     <div>
-      <h1><span class="l1">Manutenção e confiabilidade</span> <br class="br-d"><span class="l2">para indústrias de alta performance<em>.</em></span></h1>
+      <h1 aria-label="Manutenção e confiabilidade para indústrias de alta performance."><span class="l1" aria-hidden="true">Manutenção e confiabilidade</span> <br class="br-d"><span class="l2" aria-hidden="true"><span class="tw-ghost">para indústrias de alta performance<em>.</em></span><span class="tw" id="tw"></span></span></h1>
       <ul class="sectors" aria-label="Setores atendidos"><li>Mineração</li><li>Siderurgia</li><li>Portos</li><li>Energia</li></ul>
       <div class="ctas">
         <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico <svg><use href="#i-arrow"/></svg></a>
@@ -1794,6 +1812,17 @@ setTimeout(()=>{if(!started&&bot.hidden)teaser.hidden=false},3500);
  function go(){if(run)return;run=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.forEach(l=>l.classList.add('paint'));return}
   L.forEach((l,i)=>setTimeout(()=>{L.forEach(x=>x.classList.remove('focus'));l.classList.add('paint','focus')},1000+i*2000))}
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.35});io.observe(t)}else go();
+})();
+
+/* título: máquina de escrever */
+(function(){const el=document.getElementById('tw');if(!el)return;const T='para indústrias de alta performance';
+ const done=()=>{el.innerHTML=T+'<em>.</em>'};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+ let i=0,dir=1;
+ function step(){
+  if(dir>0){i++;el.textContent=T.slice(0,i);if(i>=T.length){done();dir=-1;return setTimeout(step,3800)}return setTimeout(step,70)}
+  i--;el.textContent=T.slice(0,i);if(i<=0){dir=1;return setTimeout(step,600)}setTimeout(step,28)}
+ setTimeout(step,900);
 })();
 </script>
 
