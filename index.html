@@ -899,12 +899,12 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 /* ---------- três ondas: cartões conectados que acendem ---------- */
 .tri{gap:56px;align-items:stretch}
 .tri::before{display:none}
-.tri li,.tri li+li{position:relative;padding:34px 32px 30px;border:1px solid var(--line-dark);border-left:1px solid var(--line-dark);border-radius:12px;background:var(--navy-800);transition:background-color 2s ease,border-color 2s ease,box-shadow .7s ease,transform .7s ease}
+.tri li,.tri li+li{position:relative;padding:34px 32px 30px;border:1px solid var(--line-dark);border-left:1px solid var(--line-dark);border-radius:12px;background:var(--navy-800);transition:background-color .5s ease,border-color .5s ease,box-shadow .7s ease,transform .7s ease}
 .tri-1{--wc:#F26A1B}.tri-2{--wc:#3B8FD9}.tri-3{--wc:#2FB585}
-.tri i,.tri li+li i{position:absolute;top:50%;left:auto;right:-57px;width:56px;height:2px;border:0;border-radius:0;background:var(--line-dark);box-shadow:none;transition:background-color 2s ease}
+.tri i,.tri li+li i{position:absolute;top:50%;left:auto;right:-57px;width:56px;height:2px;border:0;border-radius:0;background:var(--line-dark);box-shadow:none;transition:background-color .5s ease}
 .tri i::after{content:"";position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:inherit}
 .tri li:last-child i{display:none}
-.tri-n{color:var(--steel);transition:color 2s ease}
+.tri-n{color:var(--steel);transition:color .5s ease}
 .tri li.paint{background-color:color-mix(in srgb,var(--wc) 26%,var(--navy-800));border-color:var(--wc)}
 .tri li.paint .tri-n{color:var(--wc)}
 .tri li.paint i{background-color:var(--wc)}
@@ -1810,7 +1810,7 @@ setTimeout(()=>{if(!started&&bot.hidden)teaser.hidden=false},3500);
 /* três ondas: sequência de cores */
 (function(){const t=document.querySelector('.tri');if(!t)return;const L=[...t.children];let run=false;
  function go(){if(run)return;run=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.forEach(l=>l.classList.add('paint'));return}
-  L.forEach((l,i)=>setTimeout(()=>{L.forEach(x=>x.classList.remove('focus'));l.classList.add('paint','focus')},1000+i*2000))}
+  L.forEach((l,i)=>setTimeout(()=>{L.forEach(x=>x.classList.remove('focus'));l.classList.add('paint','focus')},1000+i*500))}
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.35});io.observe(t)}else go();
 })();
 
