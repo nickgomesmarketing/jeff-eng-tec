@@ -821,6 +821,15 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
 @media (max-width:880px){.hero .wrap{padding-block:96px 80px}.hero-bg::after{background:rgba(5,22,35,.8)!important}.stats .stat,.stats .stat:first-child{padding:20px 28px}}
+/* ---------- foto América Latina no topo ---------- */
+.hero-bg{background-position:right center}
+@media (min-width:1100px){
+.hero .wrap{justify-items:start}
+.hero .wrap>div{width:min(640px,48%);margin-left:max(0px,calc(22% - 320px))}
+.hero h1{font-size:clamp(40px,4.2vw,62px)}
+.hero-bg::after{background:linear-gradient(90deg,rgba(5,22,35,.92) 0%,rgba(5,22,35,.8) 38%,rgba(5,22,35,.25) 58%,rgba(5,22,35,0) 75%),linear-gradient(0deg,rgba(5,22,35,.85) 0%,rgba(5,22,35,0) 30%)!important}
+}
+@media (max-width:1099px){.hero-bg{background-position:62% center}}
 </style>
 
 <style>body{margin:0}</style>
@@ -878,7 +887,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 <main id="conteudo">
 <div class="page" data-page="inicio">
 <div class="hero">
-  <div class="hero-bg" style="--hero-img:url(assets/hero.jpg)"></div>
+  <div class="hero-bg" style="--hero-img:url(assets/hero-latam.jpg)"></div>
   <div class="wrap">
     <div>
       <h1>Manutenção e confiabilidade para indústrias de alta performance<em>.</em></h1>
