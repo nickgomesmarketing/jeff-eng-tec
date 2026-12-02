@@ -930,6 +930,43 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .tw::after{content:"";display:inline-block;width:.07em;height:.82em;margin-left:.06em;background:var(--orange);vertical-align:-.04em;animation:twBlink .9s steps(1) infinite}
 @keyframes twBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.tw::after{display:none}}
+/* ---------- movimento e chamadas ---------- */
+@keyframes kenburns{from{transform:scale(1.22)}to{transform:scale(1)}}
+.page.enter .hero-bg{animation:kenburns 14s cubic-bezier(.2,.6,.3,1) both}
+.lvl{background:#FDF1E7;border:2px solid var(--orange);border-left:0;position:relative}
+.lvl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange)}
+.lvl-k{font:500 13px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.lvl-v{font:700 clamp(40px,4.2vw,58px)/1 var(--f-display);color:var(--orange);font-variant-numeric:tabular-nums;margin-top:-4px}
+.lvl-s{font:600 15px/1 var(--f-body);color:var(--ink);margin-top:-8px}
+@keyframes pulseBtn{0%{box-shadow:0 0 0 0 rgba(242,106,27,.65);transform:scale(1)}50%{transform:scale(1.035)}70%{box-shadow:0 0 0 16px rgba(242,106,27,0)}100%{box-shadow:0 0 0 0 rgba(242,106,27,0);transform:scale(1)}}
+.btn-pulse{animation:pulseBtn 1.8s ease-out infinite}
+.btn-pulse:hover{animation-play-state:paused}
+.svc2-ic{width:76px;height:76px;background:#fff;overflow:hidden;border-color:var(--line);transition:border-color .4s ease,box-shadow .4s ease}
+.svc2-ic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.9) opacity(.55);transition:filter .5s ease}
+.svc2-list::before{left:37px;background:var(--line);transition:background .4s}
+.svc2-list li.lit .svc2-ic{border-color:var(--orange)}
+.svc2-list li.lit .svc2-ic img{filter:none}
+.svc2-list li div{transition:background-color .4s ease}
+.svc2-list li.hl div{background:#FCEBDD;border-top-color:transparent;padding:16px 18px;margin:-2px 0}
+.svc2-list li.hl .svc2-ic{box-shadow:0 0 0 6px rgba(242,106,27,.18)}
+.svc2-list.done::before{background:var(--orange)}
+.pt-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.portrait{aspect-ratio:auto;max-height:none;overflow:visible;background:none}
+.portrait img{aspect-ratio:4/5;max-height:600px;border-radius:var(--r);display:block}
+.portrait figcaption.pt-tags{position:static;padding:0;background:none}
+.pt-tags .pt-name,.pt-tags .pt-role,.pt-tags .pt-in{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;background:var(--orange);color:#fff;font:600 15px/1.25 var(--f-body)}
+.portrait figcaption .pt-name{font:700 19px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase}
+.portrait figcaption .pt-role{color:#fff;font-size:14.5px;border-radius:14px}
+.pt-tags .pt-in{background:var(--navy-900);color:#fff;font-weight:700}
+.pt-tags .pt-in svg{width:18px;height:18px}
+.pt-tags .pt-in:hover{background:#0A66C2}
+.ask-cta{background:var(--navy-900);color:#fff;padding-block:72px;border-top:4px solid var(--orange)}
+.ask-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.ask-cta h2{font:700 clamp(30px,3.4vw,48px)/1.05 var(--f-display);text-transform:uppercase;max-width:760px}
+.ask-cta h2 em{font-style:normal;color:var(--orange)}
+.ask-cta p{color:#B9C8D6;font-size:17.5px;margin-top:12px;max-width:640px}
+.ask-cta .btn{font-size:17px;padding:20px 30px}
+@media (prefers-reduced-motion:reduce){.btn-pulse{animation:none}}
 </style>
 
 <style>body{margin:0}</style>
@@ -1008,10 +1045,10 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
       <a class="svc2-link" href="#servicos">Conheça nossas soluções <svg><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="svc2-list">
-      <li><span class="svc2-ic"><svg><use href="#i-gear"/></svg></span><div><b>Engenharia de manutenção</b><span>Organize o PCM e priorize as ordens de serviço.</span></div></li>
-      <li><span class="svc2-ic"><svg><use href="#i-monitor"/></svg></span><div><b>Monitoramento e diagnóstico</b><span>Identifique sinais de desgaste antes que virem paradas.</span></div></li>
-      <li><span class="svc2-ic"><svg><use href="#i-shield"/></svg></span><div><b>Confiabilidade e desempenho</b><span>Entenda as causas das falhas e onde atuar primeiro.</span></div></li>
-      <li class="on"><span class="svc2-ic"><svg><use href="#i-target"/></svg></span><div><b>Gestão de ativos</b><span>Decida quando manter, modernizar ou substituir.</span></div></li>
+      <li><span class="svc2-ic"><img src="assets/ic_pcm.jpg" alt=""></span><div><b>Engenharia de manutenção</b><span>Organize o PCM e priorize as ordens de serviço.</span></div></li>
+      <li><span class="svc2-ic"><img src="assets/ic_indicadores.jpg" alt=""></span><div><b>Monitoramento e diagnóstico</b><span>Identifique sinais de desgaste antes que virem paradas.</span></div></li>
+      <li><span class="svc2-ic"><img src="assets/ic_confiabilidade.jpg" alt=""></span><div><b>Confiabilidade e desempenho</b><span>Entenda as causas das falhas e onde atuar primeiro.</span></div></li>
+      <li><span class="svc2-ic"><img src="assets/ic_okr.jpg" alt=""></span><div><b>Gestão de ativos</b><span>Decida quando manter, modernizar ou substituir.</span></div></li>
     </ul>
   </div>
 </section>
@@ -1039,10 +1076,12 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
         <div class="calc-res"><span>Perda anual estimada</span><div class="ticker" id="ticker">R$ 10.800.000</div></div>
       </div>
       <div class="lvl">
-        <h3>Qual é o nível da <em>sua planta</em>?</h3>
-        <p>Esse número mostra o tamanho da perda. O diagnóstico mostra de onde ela vem e o que atacar primeiro.</p>
+        <span class="lvl-k">Cortando 30% dessas paradas, sua planta recupera</span>
+        <div class="lvl-v" id="recover">R$ 3.240.000</div>
+        <span class="lvl-s">por ano</span>
+        <p>O número mostra o tamanho da perda. O diagnóstico mostra de onde ela vem e o que atacar primeiro.</p>
         <ul><li>10 perguntas</li><li>Resultado na hora</li><li>Plano de ação</li></ul>
-        <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary btn-pulse" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -1054,7 +1093,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div class="bio">
       <figure class="portrait" style="margin:0">
         <img src="assets/jefferson.jpg" alt="Retrato de Jefferson Alvarenga Lima">
-        <figcaption><b>Jefferson Alvarenga Lima</b><span>Fundador e consultor sênior em engenharia de confiabilidade e manutenção</span></figcaption>
+        <figcaption class="pt-tags"><b class="pt-name">Jefferson Alvarenga Lima</b><span class="pt-role">Fundador e consultor sênior em engenharia de confiabilidade e manutenção</span><a class="pt-in" href="https://www.linkedin.com/in/jeffersonalvarengalima-br251073/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>Ver LinkedIn</a></figcaption>
       </figure>
       <div>
         <span class="eyebrow">Quem está por trás</span>
@@ -1094,6 +1133,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   </div>
 </div>
 
+<section class="ask-cta" aria-label="Próximo passo"><div class="wrap"><div><h2>Quer gerar valor e <em>evitar riscos</em> na sua operação?</h2><p>Três décadas de chão de fábrica a serviço da sua planta, do diagnóstico ao controle.</p></div><a class="btn btn-primary btn-pulse" href="#contato" data-frente="Diagnóstico de maturidade e visita técnica" data-msg="Quero gerar valor e evitar riscos na operação. Gostaria de agendar uma conversa.">Sim, quero evitar riscos <svg><use href="#i-arrow"/></svg></a></div></section>
 </div>
 <div class="page" data-page="servicos" hidden>
 <section aria-labelledby="serv-t">
@@ -1168,6 +1208,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     <div class="gate"><strong>Gate executivo</strong><span>A passagem entre ondas exige evidências, riscos críticos controlados, entregáveis aceitos e plano de sustentação.</span></div>
   </div>
 </section>
+<section class="ask-cta" aria-label="Próximo passo"><div class="wrap"><div><h2>Quer gerar valor e estar <em>em conformidade</em> com a ISO 55001?</h2><p>O método em três ondas leva a gestão de ativos da reação à previsibilidade, com evidência em cada etapa.</p></div><a class="btn btn-primary btn-pulse" href="#contato" data-frente="Gestão de ativos e ISO 55001" data-msg="Quero gerar valor e estar em conformidade com a ISO 55001. Gostaria de entender o método aplicado à nossa planta.">Sim, quero estar em conformidade <svg><use href="#i-arrow"/></svg></a></div></section>
 </div>
 <div class="page" data-page="simulador" hidden>
 <section class="sim" aria-labelledby="sim-t">
@@ -1191,6 +1232,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     </div>
   </div>
 </section>
+<section class="ask-cta" aria-label="Próximo passo"><div class="wrap"><div><h2>Quer gerar valor e <em>reduzir paradas</em> de verdade?</h2><p>O simulador mostra o tamanho do problema. A visita técnica mostra onde atacar primeiro.</p></div><a class="btn btn-primary btn-pulse" href="#contato" data-frente="Reduzir paradas e falhas recorrentes (RCA)" data-msg="Quero gerar valor e reduzir as paradas não planejadas. Gostaria de agendar uma visita técnica.">Sim, quero reduzir paradas <svg><use href="#i-arrow"/></svg></a></div></section>
 </div>
 <div class="page" data-page="cases" hidden>
 <section class="light" aria-labelledby="set-t">
@@ -1563,7 +1605,7 @@ renderSetup();renderPlant();
 
 /* calculadora da home */
 (function(){const c=$('#hCost'),h=$('#hHours'),el=$('#ticker');let cur=10800000,raf;
- function upd(){const tgt=+c.value*+h.value*12;$('#hCostO').textContent=fmtBRL(+c.value);$('#hHoursO').textContent=h.value+' h';
+ function upd(){const tgt=+c.value*+h.value*12;const rv=$('#recover');if(rv)rv.textContent=fmtBRL(Math.round(tgt*.3));$('#hCostO').textContent=fmtBRL(+c.value);$('#hHoursO').textContent=h.value+' h';
   cancelAnimationFrame(raf);const from=cur,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/400);cur=from+(tgt-from)*p;el.textContent=fmtBRL(cur);if(p<1)raf=requestAnimationFrame(f)})(t0)}
  c.addEventListener('input',upd);h.addEventListener('input',upd)})();
 
@@ -1708,7 +1750,7 @@ window.addEventListener('hashchange',route);
 
 /* revelar ao rolar + contadores */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.cycle>div,.gate,.waves-tabs,.wave-panel,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
 const sib=new Map();
 document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
 if(!reduce&&'IntersectionObserver' in window){
@@ -1824,6 +1866,15 @@ setTimeout(()=>{if(!started&&bot.hidden)teaser.hidden=false},3500);
   i--;el.textContent=T.slice(0,i);if(i<=0){dir=1;return setTimeout(step,600)}setTimeout(step,28)}
  setTimeout(step,900);
 })();
+
+/* serviços: laranja passando */
+(function(){const ul=document.querySelector('.svc2-list');if(!ul)return;const L=[...ul.children];let run=false;
+ function go(){if(run)return;run=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.forEach(l=>l.classList.add('lit'));L[L.length-1].classList.add('hl');ul.classList.add('done');return}
+  L.forEach((l,i)=>setTimeout(()=>{L.forEach(x=>x.classList.remove('hl'));l.classList.add('lit','hl');if(i===L.length-1)ul.classList.add('done')},500+i*500))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.4});io.observe(ul)}else go();
+})();
+/* CTAs: pré-preenche o formulário */
+document.querySelectorAll('a[data-frente]').forEach(a=>a.addEventListener('click',()=>{const f=document.getElementById('cFrente'),m=document.getElementById('cMsg');if(f)f.value=a.dataset.frente;if(m&&a.dataset.msg)m.value=a.dataset.msg;setTimeout(()=>{const n=document.getElementById('cNome');if(n)n.focus({preventScroll:true})},450)}));
 </script>
 
 </body>
