@@ -841,6 +841,26 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .hero .ctas .btn{font-size:17px;padding:18px 30px}
 .hero .ctas .text-link{font-size:17px}
 }
+/* ---------- topo: texto ainda maior ---------- */
+@media (min-width:1100px){
+.hero .wrap{padding-block:24px}
+.hero .wrap>div{width:min(900px,60%)}
+.hero h1{font-size:clamp(68px,6.8vw,118px);line-height:.94;margin:0 0 34px}
+.hero .sectors{gap:12px}
+.hero .sectors li{font-size:clamp(16px,1.4vw,21px);padding:12px 24px;border-width:1.5px}
+.hero .ctas{gap:34px;margin-top:40px}
+.hero .ctas .btn{font-size:clamp(17px,1.5vw,22px);padding:22px 38px}
+.hero .ctas .btn svg{width:22px;height:22px}
+.hero .ctas .text-link{font-size:clamp(17px,1.5vw,22px)}
+}
+/* ---------- topo escala com a foto ---------- */
+@media (min-width:1100px){
+.hero .wrap{max-width:none;padding-inline:5vw}
+.hero .wrap>div{width:54vw}
+.hero h1{font-size:6.7vw}
+.hero .sectors li{font-size:1.4vw}
+.hero .ctas .btn,.hero .ctas .text-link{font-size:1.55vw}
+}
 </style>
 
 <style>body{margin:0}</style>
