@@ -896,6 +896,22 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .svc2-ic svg{width:30px;height:30px}
 .svc2-list b{display:block;font:700 clamp(22px,2vw,28px)/1.1 var(--f-display);text-transform:uppercase;color:var(--ink)}
 .svc2-list div>span{display:block;color:var(--ink-2);font-size:16.5px;margin-top:6px}
+/* ---------- três ondas: cartões conectados que acendem ---------- */
+.tri{gap:56px;align-items:stretch}
+.tri::before{display:none}
+.tri li,.tri li+li{position:relative;padding:34px 32px 30px;border:1px solid var(--line-dark);border-left:1px solid var(--line-dark);border-radius:12px;background:var(--navy-800);transition:background-color 2s ease,border-color 2s ease,box-shadow .7s ease,transform .7s ease}
+.tri-1{--wc:#F26A1B}.tri-2{--wc:#3B8FD9}.tri-3{--wc:#2FB585}
+.tri i,.tri li+li i{position:absolute;top:50%;left:auto;right:-57px;width:56px;height:2px;border:0;border-radius:0;background:var(--line-dark);box-shadow:none;transition:background-color 2s ease}
+.tri i::after{content:"";position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:inherit}
+.tri li:last-child i{display:none}
+.tri-n{color:var(--steel);transition:color 2s ease}
+.tri li.paint{background-color:color-mix(in srgb,var(--wc) 26%,var(--navy-800));border-color:var(--wc)}
+.tri li.paint .tri-n{color:var(--wc)}
+.tri li.paint i{background-color:var(--wc)}
+.tri li.paint .tri-e{border-top-color:color-mix(in srgb,var(--wc) 45%,transparent)}
+.tri li.focus{transform:translateY(-10px) scale(1.02);box-shadow:0 26px 60px color-mix(in srgb,var(--wc) 38%,transparent)}
+@media (max-width:880px){.tri{padding-left:0;gap:40px}.tri li,.tri li+li{padding:26px 22px}.tri i,.tri li+li i{top:auto;bottom:-41px;right:auto;left:50%;width:2px;height:40px}.tri i::after{right:-4px;top:auto;bottom:-4px}}
+@media (prefers-reduced-motion:reduce){.tri li,.tri li+li,.tri i,.tri-n{transition:none}}
 </style>
 
 <style>body{margin:0}</style>
@@ -1674,7 +1690,7 @@ window.addEventListener('hashchange',route);
 
 /* revelar ao rolar + contadores */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.tri li,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
 const sib=new Map();
 document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
 if(!reduce&&'IntersectionObserver' in window){
@@ -1771,6 +1787,13 @@ $('#botClose').onclick=close;
 teaser.onclick=e=>{if(e.target.id==='botTeaserX'){teaser.hidden=true;e.stopPropagation();return}open()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bot.hidden)close()});
 setTimeout(()=>{if(!started&&bot.hidden)teaser.hidden=false},3500);
+})();
+
+/* três ondas: sequência de cores */
+(function(){const t=document.querySelector('.tri');if(!t)return;const L=[...t.children];let run=false;
+ function go(){if(run)return;run=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.forEach(l=>l.classList.add('paint'));return}
+  L.forEach((l,i)=>setTimeout(()=>{L.forEach(x=>x.classList.remove('focus'));l.classList.add('paint','focus')},1000+i*2000))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.35});io.observe(t)}else go();
 })();
 </script>
 
