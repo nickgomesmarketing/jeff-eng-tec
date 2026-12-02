@@ -806,6 +806,21 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .lvl li::before{content:"✓ ";color:var(--orange)}
 .lvl .btn{align-self:flex-start;margin-top:auto}
 @media (max-width:880px){.tri{grid-template-columns:1fr;padding-left:22px}.tri::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,rgba(242,106,27,.18),var(--orange))}.tri li,.tri li+li{padding:0 0 36px 18px;border-left:0}.tri i,.tri li+li i{left:-22px;top:0}.cost-grid{grid-template-columns:1fr}.calc-card,.lvl{padding:26px}.lvl{border-left:1px solid var(--line);border-top:0}.tri-axis{display:none}}
+/* ---------- topo centralizado + esteira ---------- */
+.hero .wrap{justify-items:center;text-align:center;padding-block:140px 120px}
+.hero .wrap>div{display:flex;flex-direction:column;align-items:center}
+.hero h1{max-width:1000px;margin-inline:auto}
+.hero .sectors,.hero .ctas{justify-content:center}
+.hero-bg::after{background:radial-gradient(ellipse 70% 75% at 50% 50%,rgba(5,22,35,.88) 0%,rgba(5,22,35,.72) 60%,rgba(5,22,35,.6) 100%),linear-gradient(0deg,rgba(5,22,35,.95) 0%,rgba(5,22,35,0) 40%)!important}
+.stats .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq-dup{display:flex}
+.stats .marquee:hover .mq-track{animation-play-state:paused}
+.stats .stat,.stats .stat:first-child{padding:24px 44px;border-right:1px solid var(--line-dark);border-bottom:0;white-space:nowrap}
+.stats .stat .l{white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+@media (max-width:880px){.hero .wrap{padding-block:96px 80px}.hero-bg::after{background:rgba(5,22,35,.8)!important}.stats .stat,.stats .stat:first-child{padding:20px 28px}}
 </style>
 
 <style>body{margin:0}</style>
@@ -866,7 +881,6 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   <div class="hero-bg" style="--hero-img:url(assets/hero.jpg)"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Confiabilidade que movimenta resultados</span>
       <h1>Manutenção e confiabilidade para indústrias de alta performance<em>.</em></h1>
       <ul class="sectors" aria-label="Setores atendidos"><li>Mineração</li><li>Siderurgia</li><li>Portos</li><li>Energia</li></ul>
       <div class="ctas">
@@ -876,15 +890,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
     </div>
   </div>
 </div>
-<div class="stats" aria-label="Números">
-  <div class="wrap">
-    <div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div>
-    <div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div>
-    <div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div>
-    <div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div>
-    <div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div>
-  </div>
-</div>
+<div class="stats" aria-label="Números"><div class="marquee"><div class="mq-track"><div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div><div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div><div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div><div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div><div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div><div class="mq-dup" aria-hidden="true"><div class="stat"><svg><use href="#i-gear"/></svg><div><div class="n">+30 anos</div><div class="l">em operações industriais de grande porte</div></div></div><div class="stat"><svg><use href="#i-chart"/></svg><div><div class="n">+200</div><div class="l">projetos executados com sucesso</div></div></div><div class="stat"><svg><use href="#i-shield"/></svg><div><div class="n">+98%</div><div class="l">de disponibilidade alcançada</div></div></div><div class="stat"><svg><use href="#i-people"/></svg><div><div class="n">+50</div><div class="l">clientes em diversos segmentos</div></div></div><div class="stat"><svg><use href="#i-globe"/></svg><div><div class="n">BR + LATAM</div><div class="l">atuação em todo o Brasil e na América Latina</div></div></div></div></div></div></div>
 <section aria-labelledby="hs-t">
   <div class="wrap split">
     <div class="split-txt">
@@ -1593,7 +1599,7 @@ window.addEventListener('hashchange',route);
 
 /* revelar ao rolar + contadores */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.tri li,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.stat,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
+const RV='.sec-head,.pain>*,.pillar,.front,.svc-list li,.wave-prev>div,.split-txt,.calc-band,.tri li,.cost-grid>*,.mission-band .wrap>*,.sim-prev,.bio-prev>*,.facts>div,.duo>*,.case,.post,.timeline li,.award,.skills,.value,.cycle>div,.gate,.waves-tabs,.wave-panel,.portrait,.cta-band .wrap>*,.steps li,.cform,.cinfo,.fronts-title,.cases-head,.art-top,.acard,.course,.news';
 const sib=new Map();
 document.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');const p=el.parentElement;const k=sib.get(p)||0;sib.set(p,k+1);el.style.setProperty('--d',Math.min(k,6)*0.08+'s')});
 if(!reduce&&'IntersectionObserver' in window){
@@ -1605,7 +1611,7 @@ if(!reduce&&'IntersectionObserver' in window){
 function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const m=el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent.match(/^(\D*)(\d+)(.*)$/):null;if(!m||reduce)return;
   const [_,pre,num,post]=m,n=+num,t0=performance.now(),node=el.firstChild;(function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);node.textContent=pre+Math.round(n*e)+post;if(p<1)requestAnimationFrame(f)})(t0)}
 const cio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}}),{threshold:.5}):null;
-document.querySelectorAll('.stat .n,.facts b').forEach(el=>{if(/\d/.test(el.textContent)){if(cio)cio.observe(el)}});
+document.querySelectorAll('.facts b').forEach(el=>{if(/\d/.test(el.textContent)){if(cio)cio.observe(el)}});
 /* cabeçalho ao rolar */
 const hd=document.querySelector('.header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
 route();
