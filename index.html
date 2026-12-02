@@ -874,6 +874,13 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 .hero .wrap>div{align-items:flex-start}
 .hero .sectors,.hero .ctas{justify-content:flex-start}
 }
+/* ---------- título: exatamente 2 linhas ---------- */
+@media (min-width:700px){
+.br-d{display:inline}
+.hero h1 .l1,.hero h1 .l2{white-space:nowrap}
+.hero h1{font-size:5.2vw;max-width:none;white-space:nowrap}
+.hero .wrap>div{width:auto}
+}
 </style>
 
 <style>body{margin:0}</style>
@@ -934,7 +941,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   <div class="hero-bg" style="--hero-img:url(assets/hero-latam.jpg)"></div>
   <div class="wrap">
     <div>
-      <h1>Manutenção e confiabilidade para <br class="br-d">indústrias de alta performance<em>.</em></h1>
+      <h1><span class="l1">Manutenção e confiabilidade</span> <br class="br-d"><span class="l2">para indústrias de alta performance<em>.</em></span></h1>
       <ul class="sectors" aria-label="Setores atendidos"><li>Mineração</li><li>Siderurgia</li><li>Portos</li><li>Energia</li></ul>
       <div class="ctas">
         <a class="btn btn-primary" href="#simulador">Fazer o diagnóstico <svg><use href="#i-arrow"/></svg></a>
