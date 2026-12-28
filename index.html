@@ -739,6 +739,109 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 @media (max-width:980px){.rep-grid{grid-template-columns:1fr;padding:20px}.rep-head{padding:20px}}
 @media (max-width:560px){.report .res-top{grid-template-columns:1fr;justify-items:start}.rules b{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.report .rep-col>*{opacity:1;transform:none}.report .dimrow .bar b{width:var(--w)}}
+/* simulador: diagnóstico de 66 itens */
+.mdots button{background:none;border:0;padding:8px 0;margin:0;cursor:pointer;display:block;width:100%}
+.mdots button span{display:block}
+.mdots{margin:8px 0 20px}
+.mdots .a4{background:#3FC48A}.mdots .a5{background:#7FDDB5}.mdots .ana{background:var(--steel)}
+.chs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}
+.chs button{background:var(--navy-700);border:1px solid var(--line-dark);border-radius:6px;color:#E3EAF1;padding:8px 2px;cursor:pointer;display:grid;gap:3px;justify-items:center;min-height:44px}
+.chs button:hover{border-color:var(--orange)}
+.chs b{font:700 17px/1 var(--f-display)}
+.chs small{font:500 10.5px/1 var(--f-mono);color:var(--steel)}
+.chs .cur{border-color:var(--orange);background:#2A3B4A}
+.chs .full{border-color:var(--ok)}.chs .full small{color:#7FDDB5}
+.setup-grid{margin-top:24px}
+.q-title{margin-bottom:10px}
+.q-meta{font:500 12px/1.5 var(--f-mono);color:var(--steel);margin-bottom:18px}
+.q-extra{display:grid;gap:8px;margin-top:16px}
+.ev{border:1px solid var(--line-dark);border-radius:6px;padding:0 14px}
+.ev summary{cursor:pointer;padding:12px 0;font-weight:500;font-size:15px;color:#C9D5E0}
+.ev p{font-size:14px;color:#9FB2C3;margin-bottom:10px}
+.ev textarea{width:100%;background:var(--navy-900);border:1px solid var(--line-dark);border-radius:4px;color:#fff;padding:10px 12px;font:400 16px/1.4 var(--f-body);margin-bottom:12px;resize:vertical}
+.ev textarea::placeholder{color:#7F94A7}
+.ruler .rl-bar{position:relative;height:10px;border-radius:99px;margin:8px 0 12px;background:linear-gradient(90deg,#D64545,#F26A1B 20%,#E8A317 40%,#22A06B 60%,#3FC48A 80%,#7FDDB5)}
+.rl-bar i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--orange);transform:translate(-50%,-50%);transition:left .6s;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.rl-bar u{position:absolute;left:60%;top:-4px;bottom:-4px;width:2px;background:#fff}
+.rl-lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.rl-lv span{border-top:3px solid var(--lc);background:var(--navy-900);border-radius:4px;padding:7px 2px;text-align:center;font:600 11.5px/1.1 var(--f-display);letter-spacing:.02em;color:#9FB2C3;overflow-wrap:anywhere}
+.rl-lv b{display:block;font-size:17px;color:#E3EAF1;margin-bottom:2px}
+.rl-lv .on{background:#2A3B4A;color:#fff;box-shadow:0 0 0 1px var(--lc)}
+.rl-ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#9FB2C3;margin-top:9px}
+.gauge .gl{font-size:13px;color:#C9D5E0;margin-top:6px}
+.plant .assets{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+.plant .asset{padding:10px}
+.plant .asset .st{line-height:1.3;overflow-wrap:anywhere}
+.plant{position:static}
+.crit-note{font-size:14px;line-height:1.45;background:rgba(214,69,69,.14);border:1px solid rgba(214,69,69,.5);border-radius:6px;padding:10px 12px;color:#FFC4C4;margin-top:14px}
+.crit-note[hidden]{display:none}
+.badge small{font:500 10.5px/1 var(--f-mono);opacity:.85}
+.badge.r-bronze{border-color:#D08B4C;color:#F3C79F;background:rgba(208,139,76,.16)}.badge.r-bronze svg{color:#D08B4C}
+.badge.r-prata{border-color:#B9C8D6;color:#E9F0F6;background:rgba(185,200,214,.16)}.badge.r-prata svg{color:#D6E0E9}
+.badge.r-ouro{border-color:#E8B53A;color:#FBE09A;background:rgba(232,181,58,.16)}.badge.r-ouro svg{color:#E8B53A}
+.catalog{grid-column:1/-1;padding:24px}
+.sim-shell.done .catalog{display:none}
+.cat-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0}
+.cat-top select{display:block;width:100%;margin-top:8px;background:var(--navy-700);color:#fff;border:1px solid var(--line-dark);border-radius:4px;padding:9px 10px;font:500 16px/1.3 var(--f-body)}
+.cat-list{max-height:430px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--navy-600) transparent;padding-right:6px}
+.cat-list h4{font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:var(--orange);margin:16px 0 10px}
+.cat-list h4:first-child{margin-top:0}
+.cat-list .assets{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cat-list .nm{overflow-wrap:anywhere}
+.report .rl-lv span{background:#fff;color:var(--ink-2);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.report .rl-lv b{color:var(--ink)}
+.report .rl-lv .on{background:#FDEBDD;color:var(--ink)}
+.report .rl-bar u{background:var(--navy-900)}
+.report .rl-ft{color:var(--ink-2)}
+.report .crit-note{color:#8E2323;background:#FBE9E9;margin:0}
+.report .badge.r-bronze{color:#7A4312;background:#F8E9DB;border-color:#C57F3E}.report .badge.r-bronze svg{color:#B56A28}
+.report .badge.r-prata{color:#33475A;background:#E8EEF3;border-color:#8FA3B5}.report .badge.r-prata svg{color:#6F8597}
+.report .badge.r-ouro{color:#6B4C00;background:#FCF1CF;border-color:#D9A21B}.report .badge.r-ouro svg{color:#C28A00}
+.report .badge{color:#5F7284}
+.pstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pstats div{background:var(--navy-800);border:1px solid var(--line-dark);border-radius:6px;padding:12px}
+.pstats b{display:block;font:700 26px/1 var(--f-display);color:#FFB27A}
+.pstats span{font-size:13px;line-height:1.35;color:#9FB2C3;display:block;margin-top:5px}
+.res-ctas:empty{display:none}
+.res-ctas.exp{gap:4px 22px}
+.rep-full{padding:4px 30px 30px;color:var(--ink)}
+.rep-full>h4{font-size:26px;text-transform:uppercase}
+.rep-full>p{color:var(--ink-2);margin:6px 0 16px}
+.rch{background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.rch summary{cursor:pointer;display:flex;gap:6px 16px;align-items:center;padding:16px 18px;list-style:none}
+.rch summary::-webkit-details-marker{display:none}
+.rch summary::before{content:"+";font:700 22px/1 var(--f-display);color:var(--orange);width:14px}
+.rch[open] summary::before{content:"–"}
+.rch summary b{font:700 19px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.rch summary span{color:var(--ink-2);font-size:14px;margin-left:auto;text-align:right}
+.rch summary i{font:700 20px/1 var(--f-display);font-style:normal;color:var(--orange-600);min-width:40px;text-align:right}
+.rcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 18px 18px}
+.rc{border:1px solid var(--line);border-top:3px solid var(--steel);border-radius:6px;padding:16px;font-size:15px;line-height:1.5}
+.rc.crit{border-top-color:var(--bad)}.rc.gap{border-top-color:var(--warn)}.rc.ok{border-top-color:var(--ok)}
+.rc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.rc-h .mono{color:var(--ink-2);font-size:11px}
+.rc-h h5{font:700 20px/1.1 var(--f-display);margin:4px 0 0}
+.rc-h em{font:600 12px/1.2 var(--f-body);font-style:normal;color:var(--ink-2);text-align:right;flex:none;max-width:120px}
+.rc.crit em{color:#B02A2A}
+.rc ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.rc li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px}
+.rc li b{font:700 14px/1.6 var(--f-display);color:var(--orange-600);white-space:nowrap}
+.rc-m{font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:980px){.plant{order:0}.cat-list .assets{grid-template-columns:repeat(4,minmax(0,1fr))}.rcs{grid-template-columns:1fr}.rep-full{padding:4px 20px 20px}}
+@media (max-width:560px){.plant .assets,.cat-list .assets{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog{padding:18px}.cat-top{grid-template-columns:1fr 1fr}.cat-top>:first-child{grid-column:1/-1}.rl-lv span{font-size:9.5px;padding:6px 1px}.rch summary{flex-wrap:wrap}.rch summary b{flex:1}.rch summary span{order:3;width:100%;margin:0 0 0 30px;text-align:left}.rcs{padding:0 12px 12px}.q-nav{flex-wrap:wrap}.opt .pts{display:none}}
+@media print{
+ body:has(.report){background:#fff}
+ body:has(.report) :is(.topbar,.header,.proto,footer,.ask-cta,.sec-head,.res-ctas,.bot-fab,.bot-teaser,.bot,.ck,.fx-canvas,.g-toast,.wa-float,.catalog,.plant){display:none!important}
+ body:has(.report) .sim{background:#fff;padding:0}
+ .game:has(.report){overflow:visible;border:0}
+ .report,.report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .report .rep-col>*{opacity:1!important;transform:none!important}
+ .report .dimrow .bar b{width:var(--w)!important}
+ .rep-grid,.sim-shell{display:block}
+ .rep-col>*{margin-bottom:18px;break-inside:avoid}
+ .rep-col>.plan{break-inside:auto}
+ .rc,.plan li{break-inside:avoid}
+}
 
 /* ondas em destaque (início) */
 .wave-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
@@ -1107,7 +1210,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
         <div class="lvl-v" id="recover">R$ 3.240.000</div>
         <span class="lvl-s">por ano</span>
         <p>O número mostra o tamanho da perda. O diagnóstico mostra de onde ela vem e o que atacar primeiro.</p>
-        <ul><li>10 perguntas</li><li>Resultado na hora</li><li>Plano de ação</li></ul>
+        <ul><li>66 perguntas</li><li>Resultado na hora</li><li>Plano de ação</li></ul>
         <a class="btn btn-primary btn-pulse" href="#simulador">Fazer o diagnóstico completo <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -1242,20 +1345,23 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Experimente</span><h2 id="sim-t">Simulador de <em>confiabilidade</em></h2></div>
-      <p>Responda 10 perguntas sobre a sua manutenção e veja a planta reagir. No final você recebe o índice de maturidade, a perda anual estimada e o plano de ação priorizado pelo método das três ondas.</p>
+      <p>São 66 perguntas nos 7 capítulos da ISO 55001. A cada resposta, o painel reage. No final você recebe o nível de maturidade de 0 a 5, a perda anual estimada e o plano de evolução pelo método das três ondas.</p>
     </div>
     <div class="sim-shell">
       <div class="card-d game" id="game"></div>
-      <aside class="card-d plant" aria-label="Painel da planta">
-        <div class="plant-head"><h3 id="plantName">Painel da planta</h3><span class="mono" id="plantSector" style="color:var(--steel)">Mineração</span></div>
+      <aside class="card-d plant" aria-label="Painel de maturidade">
+        <div class="plant-head"><h3 id="plantName">Painel de maturidade</h3><span class="mono" id="plantSector" style="color:var(--steel)">Mineração</span></div>
         <div class="gauges">
-          <div class="gauge"><div class="mono">Índice de confiabilidade</div><div class="v" id="gScore">–<small>/100</small></div><div class="bar"><b id="gScoreBar"></b></div></div>
+          <div class="gauge"><div class="mono">Maturidade</div><div class="v" id="gScore">–<small>/5</small></div><div class="bar"><b id="gScoreBar"></b></div><div class="gl" id="gLevel"></div></div>
           <div class="gauge"><div class="mono">Perda anual com paradas</div><div class="v" id="gLoss" style="color:var(--orange)">–</div><div class="bar"><b id="gLossBar" style="background:var(--orange)"></b></div></div>
         </div>
+        <div id="ruler"></div>
+        <p class="crit-note" id="critNote" hidden></p>
         <div class="assets" id="assets"></div>
         <div class="badges" id="badges"></div>
-        <p class="plant-note">Cada resposta atualiza os equipamentos ligados àquela prática. Verde: confiável · Amarelo: estável · Laranja: em alarme · Vermelho: falha iminente.</p>
+        <p class="plant-note">Cada resposta atualiza o capítulo da ISO 55001 ligado àquela prática. Verde: nível 3 ou mais · Amarelo: nível 2 · Laranja: nível 1 · Vermelho: nível 0.</p>
       </aside>
+      <div class="card-d catalog" id="catalog"></div>
     </div>
   </div>
 </section>
@@ -1379,7 +1485,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
       <div><label for="cNome">Nome *</label><input id="cNome" required autocomplete="name"></div>
       <div><label for="cEmpresa">Empresa *</label><input id="cEmpresa" required autocomplete="organization"></div>
       <div><label for="cCargo">Cargo</label><input id="cCargo" autocomplete="organization-title" placeholder="Ex.: gerente de manutenção"></div>
-      <div><label for="cSetor">Setor</label><select id="cSetor"><option>Mineração</option><option>Portos e terminais</option><option>Siderurgia</option><option>Energia</option><option>Outra indústria</option></select></div>
+      <div><label for="cSetor">Setor</label><select id="cSetor"><option>Mineração</option><option>Portos e Terminais</option><option>Siderurgia de Aço</option><option>Energia</option><option>Papel e Celulose</option><option>Outra indústria</option></select></div>
       <div class="full"><label for="cFrente">O que você precisa primeiro?</label><select id="cFrente"><option>Diagnóstico de maturidade e visita técnica</option><option>Reduzir paradas e falhas recorrentes (RCA)</option><option>Organizar o PCM e o backlog</option><option>Padronizar bloqueio de energias (LOTO)</option><option>Criticidade, FMEA e RCM</option><option>Gestão de ativos e ISO 55001</option><option>Estudos de LCC, RAM ou Weibull</option><option>Treinamento da equipe</option></select></div>
       <div class="full"><label for="cMsg">Mensagem *</label><textarea id="cMsg" required placeholder="Conte rapidamente o cenário da sua manutenção."></textarea></div>
       <label class="consent full" for="cOk"><input type="checkbox" id="cOk" required> Autorizo o uso dos meus dados para responder a esta solicitação.</label>
@@ -1423,6 +1529,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
   <div class="bot-foot">Assistente virtual · respostas automáticas</div>
 </div>
 
+<script src="assets/simulador-dados.js?v=4"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -1465,40 +1572,66 @@ $('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);
 car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 /* ---------------- SIMULADOR ---------------- */
-const SECTORS={
- 'Mineração':['Britador primário','Transportador de correia','Moinho de bolas','Bomba de polpa','Peneira vibratória','Empilhadeira'],
- 'Portos e terminais':['Virador de vagões','Transportador de correia','Recuperadora','Carregador de navios','Empilhadeira','Subestação'],
- 'Siderurgia':['Soprador do alto-forno','Laminador','Ponte rolante','Exaustor','Bomba de resfriamento','Redutor principal'],
- 'Energia':['Turbina','Gerador','Transformador','Bomba de alimentação','Torre de resfriamento','Compressor de ar'],
- 'Outra indústria':['Motor elétrico','Bomba centrífuga','Compressor','Redutor','Ponte rolante','Transportador']
-};
-const DIMS=['PCM e execução','Confiabilidade e RCA','Inspeção e lubrificação','Segurança e perdas','Gestão de ativos e dados'];
-const BADGES=['Mestre do PCM','Caçador de causas','Olho no P–F','Guardião da segurança','Estrategista de ativos'];
-const Q=[
- {d:0,t:'Como as ordens de serviço nascem e terminam na sua planta?',o:['A urgência do dia decide o que se faz','Há OS, mas sem priorização nem encerramento confiável','Fluxo de OS com priorização e programação semanal','Fluxo completo: priorização, kit, programação e encerramento com histórico'],a:['A07','Implantar fluxo completo das OS','Priorização, planejamento, kit, programação e encerramento',1]},
- {d:0,t:'Que parte do trabalho da manutenção é planejada?',o:['Menos de 30%: a corretiva domina','Entre 30% e 50%','Entre 50% e 80%','Mais de 80%, com aderência à programação medida'],a:['A06','Clarificar estrutura e capacidades','Papéis de execução, inspeção, PCM e engenharia',1]},
- {d:1,t:'Quando uma falha se repete, o que acontece?',o:['Troca-se a peça e a vida segue','Discute-se o problema, sem registro','Fazemos RCA nas falhas de maior impacto','RCA com FRACAS e verificação de eficácia das ações'],a:['A03','RCA das falhas recorrentes','Análise causal, ações, FRACAS e verificação',1]},
- {d:1,t:'Vocês sabem quais ativos mais pesam no risco e no custo?',o:['Não há lista de criticidade','Lista informal, baseada na experiência','Matriz de criticidade aplicada a parte dos ativos','Criticidade validada, com FMEA e RCM nos críticos'],a:['B04','Aplicar criticidade, FMEA e RCM','Ranking por risco, catálogo de falhas e estratégias',2]},
- {d:2,t:'Como as degradações são detectadas?',o:['Quando o equipamento para','Inspeção sensitiva, sem rota definida','Rotas de inspeção e alguma preditiva','Preditiva e online, com ação dentro do intervalo P–F'],a:['B06','Padronizar tarefas e estratégias de manutenção','Planos, IT, inspeções, preditiva e janela P–F',2]},
- {d:2,t:'Como está a lubrificação dos equipamentos?',o:['Sem plano: cada um lubrifica como sabe','Há plano, mas ele não é seguido','Plano por ponto, com lubrificante correto','Plano controlado, com análise de óleo e controle de contaminação'],a:['ON1','Plano de lubrificação','Eliminar perdas evitáveis com lubrificantes e rotas corretos',1]},
- {d:3,t:'Como é feito o bloqueio de energias antes de uma intervenção?',o:['Depende de cada executante','Existe um procedimento genérico','Procedimento por equipamento, com etapas na OS','Padronizado, autorizado, verificado e auditado'],a:['A08','Padronizar bloqueio de energias (LOTO)','Cartilha, etapas na OS, autorização e verificação',1,true]},
- {d:3,t:'Vocês conhecem o tamanho das perdas?',o:['Não medimos perdas por parada','Sabemos as horas paradas, mas não o custo','Temos Pareto de perdas e bad actors','Perdas, custo por OS e desvios de OPEX acompanhados'],a:['A02','Pareto das grandes perdas e riscos','Perdas evitáveis, exposição e bad actors',1]},
- {d:4,t:'Como estão os indicadores e as reuniões de gestão?',o:['Não há indicadores confiáveis','Indicadores sem fonte nem dono','Painel com MTBF, disponibilidade e backlog, revisado em reuniões','KPIs com fórmula, fonte, dono, baseline e OKRs'],a:['A05','Implantar indicadores e ritos','Painel com fonte, fórmula, dono e baseline',1]},
- {d:4,t:'Como vocês decidem reformar, substituir ou comprar um ativo?',o:['Quando ele quebra de vez','Pela experiência e pelo orçamento do ano','Análise técnica caso a caso','LCC/TOTEX, risco e desempenho, alinhados à ISO 55001'],a:['C03','Aplicar confiabilidade quantitativa (LCC, RAM)','Casos LCC, LDA, RGA e RAM com premissas',3]}
-];
-/* equipamentos ligados às perguntas */
-const EQ_LINKS=[[0,2],[4,5],[3,6],[1,7],[4,8],[2,9]];
-const LEVELS=[[0,'Reativo','Mato alto: a urgência comanda a rotina.'],[25,'Em estabilização','Há esforço, mas o controle ainda escapa.'],[50,'Estruturado','A base existe; falta padronizar e sustentar.'],[70,'Gerenciado','Gestão por dados, pronta para otimizar o ciclo de vida.'],[85,'Referência','Gestão de ativos madura e sustentável.']];
-const ST_LABEL=['Falha iminente','Em alarme','Estável','Confiável'];
+/* Regras: Memorial Técnico Rev. 06 / Simulador Rev. 04 do Jefferson. Dados em assets/simulador-dados.js */
+const Q=window.JET_SIM.questions,CATALOG=window.JET_SIM.catalog,SECTORS=Object.keys(CATALOG);
+const HIGHLIGHT={'Portos e Terminais':['Pátio de estocagem de materiais','Empilhadeira de material (Stacker)','Recuperadora de material (Reclaimer)','Virador de vagões','Portêiner (Ship-to-Shore — STS)','Transportador de correia','Carregador de navios (Shiploader)','Descarregador de navios (Ship Unloader)','Subestação elétrica']};
+const CH={4:['Contexto da organização','Arquiteto do contexto','Contexto'],5:['Liderança','Líder da gestão de ativos','Liderança'],6:['Planejamento','Estrategista de risco e ativos','Planej.'],7:['Apoio','Guardião dos recursos e dados','Apoio'],8:['Operação','Mestre da execução confiável','Operação'],9:['Avaliação de desempenho','Analista de valor e desempenho','Desemp.'],10:['Melhoria','Especialista em melhoria contínua','Melhoria']};
+const CK=Object.keys(CH).map(Number),byCh=c=>Q.filter(q=>q.cl===c);
+const LT=['A','B','C','D','E','F'];
+const LEVELS=[['Inocente','Práticas inexistentes ou predominantemente reativas.'],['Consciente','Há reconhecimento do problema, com práticas informais.'],['Em desenvolvimento','Práticas parciais ou em implantação.'],['Competente','Processos definidos, implantados e comprovados.'],['Em otimização','Controle e melhoria orientados por resultados.'],['Excelente','Maturidade sustentada e valor demonstrado.']];
+const LCOL=['#D64545','#F26A1B','#E8A317','#22A06B','#3FC48A','#7FDDB5'];
+const TECH=[['Mestre do PCM',[18,19,20,21,22]],['Caçador de causas',[33,7,66]],['Olho no P–F',[23,24,26,59,65]],['Guardião da segurança',[25,28,58,63]],['Estrategista de ativos',[3,29,9,13,60]],['Engenharia de confiabilidade',[7,8,10,11,12,58]],['RAM e confiabilidade quantitativa',[30,31,61,62]],['Mestre da prontidão',[14,20,21,22,46]],['Lean e Six Sigma',[34,35,36]],['Guardião da informação',[15,17,48,50,51,52,62]]];
+const BADGES=[...CK.map(c=>({n:CH[c][1],g:byCh(c)})),{n:'Jornada de Gestão de Ativos',g:Q},...TECH.map(([n,ids])=>({n,g:Q.filter(q=>ids.includes(+q.id.slice(1)))}))];
+const RANKS={BRONZE:1,PRATA:2,OURO:3};
+const MAX_XP=Q.reduce((s,q)=>s+100*q.weight,0);
 
-const S={step:-1,sector:'Mineração',costH:50000,hours:18,ans:Array(Q.length).fill(null),badges:new Set()};
+const S={step:-1,sector:SECTORS[0],area:'',costH:50000,hours:18,ans:{},ev:{},nj:{},seen:false};
+const KEY='jet-sim-rev04';
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({sector:S.sector,costH:S.costH,hours:S.hours,ans:S.ans,ev:S.ev,nj:S.nj,seen:S.seen}))}catch(_){}}
+try{const o=JSON.parse(sessionStorage.getItem(KEY)||'null');if(o&&CATALOG[o.sector])Object.assign(S,o)}catch(_){}
 const game=$('#game');
+const escH=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const f2=x=>x==null?'–':x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f1=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
 
-function score(){const a=S.ans.filter(v=>v!==null);if(!a.length)return null;return Math.round(a.reduce((s,v)=>s+v,0)/(a.length*3)*100)}
-function dimScores(){return DIMS.map((_,d)=>{const qs=Q.map((q,i)=>q.d===d?i:-1).filter(i=>i>=0);const v=qs.map(i=>S.ans[i]).filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,0)/(v.length*3)*100:null})}
-function level(sc){let L=LEVELS[0];LEVELS.forEach(l=>{if(sc>=l[0])L=l});return L}
+/* média ponderada M = Σ(w·n)/Σ(w), só com itens pontuados; N/A justificado sai da conta */
+const num=q=>Number.isInteger(S.ans[q.id])?S.ans[q.id]:null;
+const isNA=q=>S.ans[q.id]==='na'&&!!(S.nj[q.id]||'').trim();
+const answered=q=>num(q)!==null||isNA(q);
+function score(g=Q){
+  const v=g.filter(q=>num(q)!==null),den=v.reduce((s,q)=>s+q.weight,0),na=g.filter(isNA);
+  return {mean:den?v.reduce((s,q)=>s+q.weight*num(q),0)/den:null,n:v.length,na:na.length,done:v.length+na.length,total:g.length,
+    min:v.length?Math.min(...v.map(num)):null,ok:v.filter(q=>num(q)>=3).length,
+    xp:v.reduce((s,q)=>s+20*q.weight*num(q),0),xpMax:MAX_XP-na.reduce((s,q)=>s+100*q.weight,0),
+    crit:v.filter(q=>q.weight===5&&num(q)<3).length,critNA:na.filter(q=>q.weight===5).length};
+}
+const cls=m=>Math.min(5,Math.floor(m+1e-9));
+function badge(b){const s=score(b.g),full=s.n===s.total,rank=full&&s.min>=3?(s.min===5?'OURO':s.min>=4?'PRATA':'BRONZE'):'';
+  return {rank,s,status:rank||(full?'A desenvolver':s.done===s.total&&s.na?'N/A a validar':s.done?'Em andamento':'A iniciar')}}
 function annualLoss(){return S.costH*S.hours*12}
-function recoverPct(sc){return Math.max(.1,Math.min(.45,.45-(sc/100)*.33))}
+function recoverPct(pc){return Math.max(.1,Math.min(.45,.45-(pc/100)*.33))}
+
+/* plano de evolução */
+const PRIO={5:'Crítica',4:'Muito alta',3:'Alta'};
+function rec(q){
+  const v=num(q),o={q,v,gap:v===null?null:Math.max(0,3-v),na:isNA(q)};
+  if(v===null){o.prio=q.weight===5?'Validar prioritariamente':'Validar aplicabilidade';o.wave='Validação de aplicabilidade';
+    o.acts=[['Validar','Confirmar a justificativa de não aplicabilidade com o responsável do processo e a liderança, considerando escopo, contexto e requisitos. Se for aplicável, reavaliar o item e gerar a trilha.']];return o}
+  if(v<3){o.prio=PRIO[q.weight]||'Complementar';o.wave=v<2?'Onda 1 · Estabilizar e Onda 2 · Estruturar':'Onda 2 · Estruturar';
+    o.acts=q.steps.slice(v).map((t,i)=>[`${v+i} → ${v+i+1}`,t]);return o}
+  o.prio='Sustentação';o.wave='Onda 3 · Sustentar e evoluir';
+  o.acts=[['Manter '+v,`Manter a prática do nível declarado: ${q.options[v]}. Verificar evidências, desempenho e eficácia periodicamente, corrigir desvios e revisar após mudanças relevantes.`]];
+  if(v===3)o.acts.push(['3 → 4',`Evolução opcional: ${q.options[4]}. Definir indicadores e comprovar benefícios antes de reclassificar.`]);
+  else if(v===4)o.acts.push(['4 → 5',`Evolução opcional: ${q.options[5]}. Validar resultados sustentados e contexto antes de reclassificar.`]);
+  else o.acts.push(['Manter 5','Sustentar com auditorias, aprendizado, benchmarking pertinente e revisão contínua.']);
+  return o;
+}
+const recSort=(a,b)=>b.q.weight-a.q.weight||(b.gap??-1)-(a.gap??-1)||a.q.id.localeCompare(b.q.id);
+function plan(){
+  const all=Q.map(rec),val=all.filter(r=>r.v!==null),gaps=all.filter(r=>r.gap>0).sort(recSort),den=val.reduce((s,r)=>s+r.q.weight,0);
+  return {all,gaps,crit:gaps.filter(r=>r.q.weight===5),keep:all.filter(r=>r.v>=3),na:all.filter(r=>r.na),
+    proj:den?val.reduce((s,r)=>s+r.q.weight*Math.max(3,r.v),0)/den:null};
+}
 
 /* ---------- efeitos do jogo ---------- */
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1512,148 +1645,245 @@ function burstEl(el,n){if(!el)return;const r=el.getBoundingClientRect();burst(r.
 function loop(){cx2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx2.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.life--;p.rot+=.2;cx2.save();cx2.globalAlpha=Math.min(1,p.life/30);cx2.translate(p.x,p.y);cx2.rotate(p.rot);cx2.fillStyle=p.c;cx2.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);cx2.restore()});fxRaf=parts.length?requestAnimationFrame(loop):0;if(!parts.length)cx2.clearRect(0,0,innerWidth,innerHeight)}
 function toast(html,cls=''){const t=document.createElement('div');t.className='g-toast '+cls;t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700)}
 function floatXP(el,txt){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='xp-float';f.textContent=txt;f.style.left=(r.right-90)+'px';f.style.top=(r.top+r.height/2-12)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
-const XP_PER=[25,50,75,100],FEED=[['bad','Ponto crítico detectado','Esta prática expõe a planta a perdas e riscos.'],['warn','Prática frágil','Existe algo, mas ainda depende de pessoas, não de método.'],['good','Boa prática','A base está aqui. Falta padronizar e sustentar.'],['top','Nível referência','Prática madura, como nas melhores operações.']];
-const MEDALS=['Aprendiz','Operador','Técnico','Especialista','Referência'];
+const FEED=[['bad','Ponto crítico detectado','Esta prática expõe a planta a perdas e riscos.'],['warn','Prática frágil','Existe algo, mas ainda depende de pessoas, não de método.'],['good','No caminho certo','A prática começou. Falta implantar por completo e comprovar.'],['top','Meta mínima atingida','Processo definido, implantado e comprovado.'],['top','Boa prática','Controle e melhoria guiados por resultados.'],['top','Nível excelente','Maturidade sustentada, com valor demonstrado.']];
 
+function ruler(m,done){
+  const lv=m===null?-1:cls(m);
+  return `<div class="ruler" role="meter" aria-label="Régua de maturidade" aria-valuemin="0" aria-valuemax="5" ${m===null?'aria-valuetext="Sem dados"':`aria-valuenow="${m.toFixed(2)}" aria-valuetext="${f2(m)} de 5, ${LEVELS[lv][0]}"`}>
+   <div class="rl-bar">${m===null?'':`<i style="left:${m*20}%"></i>`}<u title="Meta mínima: nível 3"></u></div>
+   <div class="rl-lv">${LEVELS.map((l,k)=>`<span class="${k===lv?'on':''}" style="--lc:${LCOL[k]}"><b>${k}</b>${l[0].replace('desenvolvimento','desenvol&shy;vimento')}</span>`).join('')}</div>
+   <div class="rl-ft"><span>${done} de ${Q.length} respondidas</span><span>Meta mínima: nível 3 (60%)</span></div></div>`;
+}
+const pills=()=>BADGES.map((b,i)=>{const d=badge(b);return `<span class="badge ${d.rank?'on r-'+d.rank.toLowerCase():''}" data-b="${i}" title="${d.rank?'Medalha de '+d.rank.toLowerCase():d.status}. Bronze: todos os itens em 3 ou mais; prata: 4 ou mais; ouro: 5."><svg><use href="#i-trophy"/></svg>${b.n}<small>${d.rank||d.s.ok+'/'+d.s.total}</small></span>`}).join('');
+const earned=()=>BADGES.filter(b=>badge(b).rank).length;
+
+let ranks=BADGES.map(b=>RANKS[badge(b).rank]||0);
 function renderPlant(hit){
-  const names=SECTORS[S.sector];
+  const s=score(),tile=(name,g,on)=>{const m=score(g).mean,k=m===null?'none':Math.min(3,cls(m));
+    return `<div class="asset${on?' hit':''}" data-s="${k}"><div class="top"><svg class="spin"><use href="#eq-rot"/></svg><span class="led"></span></div><div class="nm">${name}</div><div class="st">${m===null?'Sem dados':f1(m)+' · nível '+cls(m)}</div></div>`};
   $('#plantSector').textContent=S.sector;
-  $('#assets').innerHTML=names.map((n,i)=>{
-    const v=EQ_LINKS[i].map(q=>S.ans[q]).filter(x=>x!==null);
-    const s=v.length?Math.round(Math.min(...v)*.6+v.reduce((a,b)=>a+b,0)/v.length*.4):'none';
-    const h=hit!==undefined&&EQ_LINKS[i].includes(hit)?' hit':'';
-    return `<div class="asset${h}" data-s="${s}"><div class="top"><svg class="spin"><use href="#eq-rot"/></svg><span class="led"></span></div><div class="nm">${n}</div><div class="st">${s==='none'?'Sem dados':ST_LABEL[s]}</div></div>`;
-  }).join('');
-  const sc=score();
-  $('#gScore').innerHTML=(sc===null?'–':sc)+'<small>/100</small>';
-  const sb=$('#gScoreBar');sb.style.width=(sc||0)+'%';sb.style.background=sc===null?'transparent':sc<25?'var(--bad)':sc<50?'var(--orange)':sc<70?'var(--warn)':'var(--ok)';
+  $('#assets').innerHTML=CK.map(c=>tile(CH[c][0],byCh(c),hit&&hit.cl===c)).join('')+tile('Visão geral',Q,!!hit);
+  $('#gScore').innerHTML=f2(s.mean)+'<small>/5</small>';
+  const sb=$('#gScoreBar');sb.style.width=(s.mean||0)*20+'%';sb.style.background=s.mean===null?'transparent':LCOL[cls(s.mean)];
+  $('#gLevel').textContent=s.mean===null?'Aguardando respostas':LEVELS[cls(s.mean)][0]+' · '+f1(s.mean*20)+'%';
+  $('#ruler').innerHTML=ruler(s.mean,s.done);
+  $('#critNote').innerHTML=s.crit||s.critNA?`<b>Atenção:</b> ${[s.crit&&`${s.crit} ${s.crit>1?'lacunas críticas':'lacuna crítica'} (peso 5 abaixo do nível 3)`,s.critNA&&`${s.critNA} N/A de peso 5 para validar`].filter(Boolean).join(' · ')}`:'';
+  $('#critNote').hidden=!(s.crit||s.critNA);
   const loss=annualLoss();
   $('#gLoss').textContent=fmtShort(loss);
   $('#gLossBar').style.width=Math.min(100,loss/60e6*100)+'%';
-  const ds=dimScores();let fresh=-1;
-  ds.forEach((v,d)=>{if(v===100&&!S.badges.has(d)){S.badges.add(d);fresh=d}});
-  $('#badges').innerHTML=BADGES.map((b,d)=>`<span class="badge ${S.badges.has(d)?'on':''}" data-b="${d}" title="${S.badges.has(d)?'Conquistado':'Responda o nível máximo em '+DIMS[d]}"><svg><use href="#i-trophy"/></svg>${b}</span>`).join('');
-  if(fresh>=0){setTimeout(()=>{burstEl(document.querySelector(`.badge[data-b="${fresh}"]`),46);SFX.badge();toast(`<svg><use href="#i-trophy"/></svg><div><small>Conquista desbloqueada</small><b>${BADGES[fresh]}</b></div>`,'badge-t')},250)}
+  $('#badges').innerHTML=pills();
+  const now=BADGES.map(b=>RANKS[badge(b).rank]||0),fresh=now.findIndex((r,i)=>r>ranks[i]);ranks=now;
+  if(hit&&fresh>=0){const nm=['','Bronze','Prata','Ouro'][now[fresh]];setTimeout(()=>{burstEl(document.querySelector(`#badges .badge[data-b="${fresh}"]`),46);SFX.badge();toast(`<svg><use href="#i-trophy"/></svg><div><small>Conquista · ${nm}</small><b>${BADGES[fresh].n}</b></div>`,'badge-t')},250)}
 }
 
-function hud(label,pill,pillN){const xp=S.xp||0;return `<div class="hud"><span class="mono">${label}</span><div class="hud-r"><span class="xp-count" id="xpCount"><svg><use href="#i-perf"/></svg>${xp.toLocaleString('pt-BR')} XP</span><button type="button" class="snd" id="sndBtn" aria-pressed="${FX.sound}" aria-label="Efeitos sonoros">${FX.sound?'🔊':'🔈'}</button><span class="level-pill" id="lvPill"><i>${pillN}</i>${pill}</span></div></div>`}
-function dots(cur){return `<div class="mdots" aria-hidden="true">${Q.map((_,k)=>`<span class="${S.ans[k]!==null?'a'+S.ans[k]:''} ${k===cur?'cur':''}"></span>`).join('')}</div>`}
-function bindSnd(){const b=$('#sndBtn');if(b)b.onclick=()=>{FX.sound=!FX.sound;b.setAttribute('aria-pressed',FX.sound);b.textContent=FX.sound?'🔊':'🔈';if(FX.sound)tone(660,.1,'triangle')}}
+/* painel da planta: catálogo por área. Sem dados de condição, nenhum índice é calculado */
+function renderCatalog(){
+  const areas=CATALOG[S.sector],hl=HIGHLIGHT[S.sector],prelim=S.sector==='Papel e Celulose';
+  const groups=S.area==='*'?[['Ativos destacados',hl]]:S.area===''?areas:areas.filter(a=>a[0]===S.area);
+  const n=groups.reduce((s,g)=>s+g[1].length,0);
+  $('#catalog').innerHTML=`<div class="plant-head"><h3>Painel da planta</h3><span class="mono" style="color:var(--steel)">${S.sector}</span></div>
+   <div class="cat-top">
+    <div class="gauge"><label class="mono" for="catArea">Área de processo</label><select id="catArea">${prelim?'<option value="">Exemplos a validar</option>':`<option value="">Todas as áreas</option>${hl?`<option value="*" ${S.area==='*'?'selected':''}>Ativos destacados</option>`:''}${areas.map(a=>`<option ${a[0]===S.area?'selected':''}>${a[0]}</option>`).join('')}`}</select></div>
+    <div class="gauge"><div class="mono">Índice de confiabilidade</div><div class="v">–<small> /100</small></div></div>
+    <div class="gauge"><div class="mono">Ativos selecionados</div><div class="v">${n}</div></div>
+   </div>
+   <div class="cat-list" tabindex="0" role="region" aria-label="Equipamentos">${groups.map(g=>`<h4>${g[0]}</h4><div class="assets">${g[1].map(x=>`<div class="asset" data-s="none"><div class="top"><svg><use href="#eq-rot"/></svg><span class="led"></span></div><div class="nm">${x}</div><div class="st">Sem dados</div></div>`).join('')}</div>`).join('')}</div>
+   <p class="plant-note">${prelim?'Catálogo preliminar, em validação. ':''}O farol e o índice de confiabilidade de cada ativo dependem de dados reais de falha e condição, levantados na visita técnica. Cinza: sem dados · Verde: confiável · Amarelo: atenção · Laranja: alarme · Vermelho: crítico.</p>`;
+  $('#catArea').onchange=e=>{S.area=e.target.value;renderCatalog();$('#catArea').focus()};
+}
+
+function hud(label){const s=score(),L=s.mean===null?null:cls(s.mean);return `<div class="hud"><span class="mono">${label}</span><div class="hud-r"><span class="xp-count" id="xpCount"><svg><use href="#i-perf"/></svg>${s.xp.toLocaleString('pt-BR')} XP</span><button type="button" class="snd" id="sndBtn" aria-pressed="${FX.sound}" aria-label="Efeitos sonoros">${FX.sound?'🔊':'🔈'}</button><span class="level-pill" id="lvPill"><i>${L===null?'–':L}</i>${L===null?'Sem leitura ainda':LEVELS[L][0]}</span></div></div>`}
+function chNav(cur){
+  const c=cur===null?null:Q[cur].cl;
+  return `<div class="chs" role="group" aria-label="Capítulos">${CK.map(k=>{const s=score(byCh(k));return `<button type="button" data-c="${k}" class="${k===c?'cur':''} ${s.done===s.total?'full':''}" title="${CH[k][0]}" aria-label="Capítulo ${k}, ${CH[k][0]}, ${s.done} de ${s.total}"><b>${k}</b><small>${s.done}/${s.total}</small></button>`}).join('')}</div>
+  ${c===null?'':`<div class="mdots" style="grid-template-columns:repeat(${byCh(c).length},minmax(0,1fr))">${Q.map((q,k)=>q.cl!==c?'':`<button type="button" data-q="${k}" aria-label="Pergunta ${k+1}: ${escH(q.topic)}" ${k===cur?'aria-current="true"':''}><span class="${num(q)!==null?'a'+num(q):isNA(q)?'ana':''} ${k===cur?'cur':''}"></span></button>`).join('')}</div>`}`;
+}
+function bindNav(){
+  const b=$('#sndBtn');if(b)b.onclick=()=>{FX.sound=!FX.sound;b.setAttribute('aria-pressed',FX.sound);b.textContent=FX.sound?'🔊':'🔈';if(FX.sound)tone(660,.1,'triangle')};
+  game.querySelectorAll('.chs button').forEach(x=>x.onclick=()=>{const c=+x.dataset.c,p=Q.findIndex(q=>q.cl===c&&!answered(q));goQ(p<0?Q.findIndex(q=>q.cl===c):p)});
+  game.querySelectorAll('.mdots button').forEach(x=>x.onclick=()=>goQ(+x.dataset.q));
+}
+let tmr=0;
+function goQ(i){clearTimeout(tmr);S.step=i;renderQ()}
+const pending=()=>Q.findIndex(q=>!answered(q));
+function advance(){
+  clearTimeout(tmr);
+  if(pending()<0){if(S.seen)renderResult();else{S.seen=true;save();analyzing()}}
+  else if(S.step<Q.length-1)goQ(S.step+1);
+  else renderResult();
+}
 
 function renderSetup(){
+  clearTimeout(tmr);S.step=-1;
   $('.sim-shell').classList.remove('done');
-  game.innerHTML=hud('Missão 0 de '+Q.length+' · Configure a sua planta','Pronto para começar','0')+dots(-1)+`
+  const s=score(),go=s.done===0?'Iniciar missão':s.done===s.total?'Ver meu diagnóstico':'Continuar missão';
+  game.innerHTML=hud('Configure a sua planta')+chNav(null)+`
   <div class="setup-grid">
-    <div class="field"><span class="lab">Setor da planta</span><div class="sector-chips" role="group" aria-label="Setor">${Object.keys(SECTORS).map(s=>`<button type="button" aria-pressed="${s===S.sector}" data-s="${s}">${s}</button>`).join('')}</div></div>
+    <div class="field"><span class="lab">Segmento industrial</span><div class="sector-chips" role="group" aria-label="Segmento industrial">${SECTORS.map(x=>`<button type="button" aria-pressed="${x===S.sector}" data-s="${x}">${x}</button>`).join('')}</div></div>
     <div class="field"><label for="rCost">Quanto custa 1 hora de parada <output id="oCost">${fmtBRL(S.costH)}</output></label><input type="range" id="rCost" min="5000" max="500000" step="5000" value="${S.costH}"><small>Produção perdida + mão de obra + reparos. Exemplo preenchido; ajuste para a sua realidade.</small></div>
     <div class="field"><label for="rHours">Horas de parada não planejada por mês <output id="oHours">${S.hours} h</output></label><input type="range" id="rHours" min="1" max="120" step="1" value="${S.hours}"></div>
-    <div class="rules"><div><b>10</b><span>missões</span></div><div><b>1.000</b><span>XP máximo</span></div><div><b>5</b><span>conquistas</span></div></div>
-    <button class="btn btn-primary btn-go" id="startBtn" type="button">Iniciar missão <svg><use href="#i-arrow"/></svg></button>
+    <div class="rules"><div><b>${Q.length}</b><span>missões em 7 capítulos</span></div><div><b>${MAX_XP.toLocaleString('pt-BR')}</b><span>XP máximo</span></div><div><b>${BADGES.length}</b><span>conquistas</span></div></div>
+    <button class="btn btn-primary btn-go" id="startBtn" type="button">${go} <svg><use href="#i-arrow"/></svg></button>
+    <p class="plant-note" style="margin:0">Você pode pular perguntas, voltar e revisar quando quiser. As respostas ficam só nesta aba do navegador.</p>
   </div>`;
-  bindSnd();
-  game.querySelectorAll('.sector-chips button').forEach(b=>b.onclick=()=>{S.sector=b.dataset.s;game.querySelectorAll('.sector-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPlant()});
-  $('#rCost').oninput=e=>{S.costH=+e.target.value;$('#oCost').textContent=fmtBRL(S.costH);renderPlant()};
-  $('#rHours').oninput=e=>{S.hours=+e.target.value;$('#oHours').textContent=S.hours+' h';renderPlant()};
-  $('#startBtn').onclick=()=>{S.step=0;S.xp=0;renderQ()};
+  bindNav();
+  game.querySelectorAll('.sector-chips button').forEach(b=>b.onclick=()=>{S.sector=b.dataset.s;S.area='';save();game.querySelectorAll('.sector-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPlant();renderCatalog()});
+  $('#rCost').oninput=e=>{S.costH=+e.target.value;$('#oCost').textContent=fmtBRL(S.costH);save();renderPlant()};
+  $('#rHours').oninput=e=>{S.hours=+e.target.value;$('#oHours').textContent=S.hours+' h';save();renderPlant()};
+  $('#startBtn').onclick=()=>{const p=pending();p<0?renderResult():goQ(p)};
 }
 
 function renderQ(){
-  const i=S.step,q=Q[i],sc=score(),L=sc===null?null:level(sc);
-  game.innerHTML=hud('Missão '+(i+1)+' de '+Q.length,L?L[1]:'Sem leitura ainda',L?LEVELS.indexOf(L)+1:'–')+dots(i)+`
-  <div class="q-wrap"><div class="q-dim">${DIMS[q.d]}</div>
-  <h3 class="q-title">${q.t}</h3>
-  <div class="opts" role="radiogroup" aria-label="${q.t}">${q.o.map((o,k)=>`<button type="button" role="radio" aria-checked="${S.ans[i]===k}" class="opt ${S.ans[i]===k?'sel':''}" data-k="${k}"><span class="lv">${k}</span><span class="tx">${o}</span><span class="pts">+${XP_PER[k]} XP</span></button>`).join('')}</div>
+  const i=S.step,q=Q[i],na=isNA(q),mobile=window.matchMedia('(max-width:980px)').matches;
+  $('.sim-shell').classList.remove('done');
+  game.innerHTML=hud('Missão '+(i+1)+' de '+Q.length)+chNav(i)+`
+  <div class="q-wrap"><div class="q-dim">Capítulo ${q.cl} · ${CH[q.cl][0]}</div>
+  <h3 class="q-title">${escH(q.q)}</h3>
+  <p class="q-meta">${escH(q.topic)} · ISO 55001: ${escH(q.iso)} · GFMAM ${escH(q.gfmam)} · Peso ${q.weight} de 5</p>
+  <div class="opts" role="radiogroup" aria-label="${escH(q.q)}">${q.options.map((o,k)=>`<button type="button" role="radio" aria-checked="${num(q)===k}" class="opt ${num(q)===k?'sel':''}" data-k="${k}"><span class="lv">${LT[k]}</span><span class="tx">${escH(o)}</span><span class="pts">+${20*q.weight*k} XP</span></button>`).join('')}</div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="q-nav"><button class="linkbtn" id="backBtn" type="button">← Voltar</button><span class="mono" style="color:var(--steel)">0 = reativo · 3 = referência</span></div></div>`;
-  bindSnd();
+  <div class="q-extra">
+   <details class="ev" id="evBox" ${S.ev[q.id]?'open':''}><summary>Registrar evidência (opcional)</summary><p>Sugestões: ${escH(q.evidence)}</p><textarea id="evTx" rows="2" aria-label="Evidência registrada" placeholder="Ex.: documento, sistema ou registro que comprova a prática">${escH(S.ev[q.id])}</textarea></details>
+   <details class="ev" id="naBox" ${na?'open':''}><summary>${na?'Marcada como não aplicável':'Não se aplica à minha planta'}</summary><p>Conte por que este item não se aplica. Ele sai da média e fica marcado para validação.${q.weight===5?' <b>Item de peso 5: a não aplicabilidade precisa ser validada.</b>':''}</p><textarea id="naTx" rows="2" aria-label="Justificativa de não aplicabilidade" placeholder="Justificativa obrigatória">${escH(S.nj[q.id])}</textarea><button type="button" class="linkbtn" id="naBtn">Confirmar N/A →</button></details>
+  </div>
+  <div class="q-nav"><button class="linkbtn" id="backBtn" type="button">← Voltar</button>${score().done?'<button class="linkbtn" id="partBtn" type="button">Ver resultado</button>':''}<button class="linkbtn" id="nextBtn" type="button">${answered(q)?'Próxima':'Pular'} →</button></div></div>`;
+  bindNav();
   let locked=false;
+  const open=()=>$('#evBox').open||$('#naBox').open;
+  const stop=()=>{if(locked){clearTimeout(tmr);locked=false}};
+  $('#evBox').ontoggle=()=>{if($('#evBox').open)stop()};
+  $('#naBox').ontoggle=()=>{if($('#naBox').open)stop()};
+  $('#evTx').oninput=e=>{S.ev[q.id]=e.target.value;save()};
+  const naB=$('#naBtn'),naT=$('#naTx');
+  /* a justificativa só vale quando confirmada; apagar o texto de um N/A desfaz a marcação */
+  naT.oninput=()=>{naB.disabled=!naT.value.trim();if(S.ans[q.id]==='na'){S.nj[q.id]=naT.value;if(!naT.value.trim()){delete S.ans[q.id];$('#nextBtn').textContent='Pular →'}save();renderPlant()}};
+  naB.disabled=!naT.value.trim();
+  naB.onclick=()=>{S.nj[q.id]=naT.value.trim();S.ans[q.id]='na';save();renderPlant(q);advance()};
   game.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(locked)return;locked=true;
-    const k=+b.dataset.k,prevL=sc===null?-1:LEVELS.indexOf(level(sc)),prevAns=S.ans[i];
-    S.ans[i]=k;
-    if(prevAns===null){S.xp=(S.xp||0)+XP_PER[k];floatXP(b,'+'+XP_PER[k]+' XP')}
-    game.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b);if(x!==b)x.classList.add('dim')});
-    b.classList.add('pick-'+FEED[k][0]);
+    if(locked)return;
+    const k=+b.dataset.k,p=score(),prevL=p.mean===null?-1:cls(p.mean);
+    S.ans[q.id]=k;delete S.nj[q.id];naT.value='';naB.disabled=true;$('#naBox').open=false;save();
+    const s=score(),gain=s.xp-p.xp;
+    if(gain>0)floatXP(b,'+'+gain+' XP');
+    game.querySelectorAll('.opt').forEach(x=>{x.className='opt'+(x===b?' sel pick-'+FEED[k][0]:' dim');x.setAttribute('aria-checked',x===b)});
     const f=$('#feedback');f.className='feedback show '+FEED[k][0];f.innerHTML=`<b>${FEED[k][1]}</b><span>${FEED[k][2]}</span>`;
-    const xc=$('#xpCount');if(xc){xc.innerHTML=`<svg><use href="#i-perf"/></svg>${S.xp.toLocaleString('pt-BR')} XP`;xc.classList.remove('bump');void xc.offsetWidth;xc.classList.add('bump')}
-    SFX.ans(k);if(k===3)burstEl(b,18);
-    renderPlant(i);
-    const nL=LEVELS.indexOf(level(score()));
-    if(prevL>=0&&nL>prevL){setTimeout(()=>{const p=$('#lvPill');if(p){p.innerHTML=`<i>${nL+1}</i>${LEVELS[nL][1]}`;p.classList.add('up')}SFX.up();toast(`<svg><use href="#i-perf"/></svg><div><small>Subiu de nível</small><b>${LEVELS[nL][1]}</b></div>`,'up-t')},300)}
-    if(window.matchMedia('(max-width:980px)').matches){}
-    setTimeout(()=>{if(S.step<Q.length-1){S.step++;renderQ()}else{analyzing()}},1150);
+    const xc=$('#xpCount');xc.innerHTML=`<svg><use href="#i-perf"/></svg>${s.xp.toLocaleString('pt-BR')} XP`;xc.classList.remove('bump');void xc.offsetWidth;xc.classList.add('bump');
+    SFX.ans(k);if(k>=4)burstEl(b,18);
+    renderPlant(q);
+    const nL=cls(s.mean),pill=$('#lvPill');pill.innerHTML=`<i>${nL}</i>${LEVELS[nL][0]}`;
+    if(prevL>=0&&nL>prevL){pill.classList.add('up');setTimeout(()=>{SFX.up();toast(`<svg><use href="#i-perf"/></svg><div><small>Subiu de nível</small><b>${LEVELS[nL][0]}</b></div>`,'up-t')},300)}
+    $('#nextBtn').textContent='Próxima →';
+    if(!open()){locked=true;tmr=setTimeout(advance,1150)}
   });
-  $('#backBtn').onclick=()=>{if(S.step===0){S.step=-1;renderSetup()}else{S.step--;renderQ()}};
-  if(window.matchMedia('(max-width:980px)').matches&&i>0){game.scrollIntoView({block:'start',behavior:'smooth'})}
+  $('#backBtn').onclick=()=>{if(i===0)renderSetup();else goQ(i-1)};
+  $('#nextBtn').onclick=advance;
+  const pb=$('#partBtn');if(pb)pb.onclick=()=>{clearTimeout(tmr);renderResult()};
+  if(mobile)game.scrollIntoView({block:'start',behavior:'smooth'});
 }
 
 function analyzing(){
-  const steps=['Lendo as respostas das 10 missões','Avaliando PCM, confiabilidade e segurança','Calculando a perda anual com paradas','Priorizando o backlog pelas três ondas'];
+  const steps=[`Lendo as respostas das ${Q.length} missões`,'Ponderando os 7 capítulos da ISO 55001','Calculando a perda anual com paradas','Montando a trilha até o nível 3'];
   game.innerHTML=`<div class="analyze"><div class="scan"><img src="${document.querySelector('.brand img').src}" alt=""><span class="beam"></span></div><b>Gerando o seu diagnóstico</b><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;
+  game.scrollIntoView({block:'start',behavior:'smooth'});
   const lis=[...game.querySelectorAll('.analyze li')];
   lis.forEach((li,k)=>setTimeout(()=>{li.classList.add('ok');tone(500+k*120,.08,'triangle',.05)},RM?0:450+k*480));
-  setTimeout(renderResult,RM?200:2500);
+  tmr=setTimeout(renderResult,RM?200:2500);
 }
 
-function radarSVG(ds,light){
-  const ink=light?'#405263':'#C9D5E0',grid=light?'#D3DCE5':'#21415A';
-  const cx=150,cy=140,R=100,n=ds.length,pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-  let g='';[25,50,75,100].forEach(p=>{g+=`<polygon points="${ds.map((_,k)=>pt(k,R*p/100).join(',')).join(' ')}" fill="none" stroke="${grid}" stroke-width="1"/>`});
+function radarSVG(ds){
+  const ink='#405263',grid='#D3DCE5',cx=150,cy=140,R=100,n=ds.length,pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+  let g='';[20,40,60,80,100].forEach(p=>{g+=`<polygon points="${ds.map((_,k)=>pt(k,R*p/100).join(',')).join(' ')}" fill="none" stroke="${p===60?'#22A06B':grid}" ${p===60?'stroke-dasharray="4 3"':''}/>`});
   ds.forEach((_,k)=>{const[x,y]=pt(k,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${grid}"/>`});
-  const poly=ds.map((v,k)=>pt(k,R*Math.max(v,4)/100).join(',')).join(' ');
-  g+=`<polygon class="rpoly" points="${poly}" fill="rgba(242,106,27,.25)" stroke="#F26A1B" stroke-width="2.5" stroke-linejoin="round"/>`;
-  ds.forEach((v,k)=>{const[x,y]=pt(k,R*Math.max(v,4)/100);g+=`<circle cx="${x}" cy="${y}" r="4" fill="#F26A1B"/>`});
-  const short=['PCM','Confiab.','Inspeção','Segurança','Ativos'];
-  ds.forEach((_,k)=>{const[x,y]=pt(k,R+22);g+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${ink}" font-family="IBM Plex Mono,monospace" font-size="11">${short[k]}</text>`});
-  return `<svg viewBox="0 0 300 280" role="img" aria-label="Radar de maturidade por dimensão">${g}</svg>`;
+  const at=(v,k)=>pt(k,R*Math.max((v||0)*20,4)/100);
+  g+=`<polygon class="rpoly" points="${ds.map((v,k)=>at(v,k).join(',')).join(' ')}" fill="rgba(242,106,27,.25)" stroke="#F26A1B" stroke-width="2.5" stroke-linejoin="round"/>`;
+  ds.forEach((v,k)=>{const[x,y]=at(v,k);g+=`<circle cx="${x}" cy="${y}" r="4" fill="#F26A1B"/>`});
+  CK.forEach((c,k)=>{const[x,y]=pt(k,R+20);g+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${ink}" font-family="IBM Plex Mono,monospace" font-size="11">${CH[c][2]}</text>`});
+  return `<svg viewBox="-20 0 340 270" role="img" aria-label="Radar de maturidade por capítulo; a linha verde marca o nível 3">${g}</svg>`;
+}
+
+function recCard(r){
+  const q=r.q;
+  return `<article class="rc ${r.gap>0?(q.weight===5?'crit':'gap'):r.na?'na':'ok'}"><div class="rc-h"><div><span class="mono">${q.id} · ISO ${escH(q.iso)} · Peso ${q.weight}</span><h5>${escH(q.topic)}</h5></div><em>${r.na?r.prio:r.gap>0?'Prioridade '+r.prio.toLowerCase():r.prio}</em></div>
+   <p>${r.na?`<b>N/A.</b> ${escH(S.nj[q.id])}`:`<b>${LT[r.v]} · nível ${r.v}.</b> ${escH(q.options[r.v])}`}</p>
+   <ol>${r.acts.map(a=>`<li><b>${a[0]}</b><span>${escH(a[1])}</span></li>`).join('')}</ol>
+   <p class="rc-m"><b>${r.wave}</b><br>Responsável sugerido: ${escH(q.owner)}<br>${r.gap>0?`Critério de aceite (nível 3): ${escH(q.options[3])}<br>`:''}Evidência esperada: ${escH(q.evidence)}${S.ev[q.id]?`<br>Evidência registrada: ${escH(S.ev[q.id])}`:''}</p></article>`;
 }
 
 function renderResult(){
-  S.step=Q.length;
-  const sc=score(),L=level(sc),li=LEVELS.indexOf(L),ds=dimScores().map(v=>v||0),loss=annualLoss(),pct=recoverPct(sc),rec=loss*pct;
-  const wave=sc<40?['01','Estabilizar','Baixar o mato alto: controlar perdas, riscos e a rotina de OS.']:sc<70?['02','Estruturar','Organizar a base: criticidade, planos por modo de falha e MRO.']:['03','Sustentar','Consolidar o valor: gestão de ativos, LCC/RAM e continuidade.'];
-  const acts=Q.map((q,i)=>({i,v:S.ans[i],a:q.a})).filter(x=>x.v<3).sort((x,y)=>(y.a[4]?1:0)-(x.a[4]?1:0)||x.v-y.v||x.a[3]-y.a[3]).slice(0,5);
-  const C=2*Math.PI*64,col=sc<25?'#D64545':sc<50?'#F26A1B':sc<70?'#E8A317':'#22A06B';
-  S.summary={sc,L,wave,loss,rec,pct,acts};
+  clearTimeout(tmr);
+  const s=score(),full=s.done===s.total,has=s.mean!==null,m=s.mean||0,pc=m*20,lv=cls(m),ds=CK.map(c=>score(byCh(c)).mean),loss=annualLoss(),pct=recoverPct(pc),recv=loss*pct,p=plan();
+  const wave=m<2?['01','Estabilizar','Criar as bases, tratar a ausência de práticas e organizar as rotinas.']:m<3?['02','Estruturar','Formalizar, implantar e consolidar as práticas até o nível 3.']:['03','Sustentar e evoluir','Manter a eficácia, otimizar e demonstrar resultados sustentados.'];
+  const C=2*Math.PI*64,col=has?LCOL[lv]:'#93A6B8',top=p.gaps.slice(0,10);
   $('.sim-shell').classList.add('done');
   game.innerHTML=`<div class="result report">
-   <div class="rep-head"><div><span class="mono">Relatório de confiabilidade · ${S.sector}</span><h3>Seu diagnóstico está pronto</h3></div><div class="rep-xp"><span>${(S.xp||0).toLocaleString('pt-BR')} XP</span><span>${S.badges.size} de 5 conquistas</span></div></div>
+   <div class="rep-head"><div><span class="mono">Diagnóstico de maturidade · ${S.sector}</span><h3>${full?'Seu diagnóstico está pronto':'Resultado parcial'}</h3></div><div class="rep-xp"><span>${s.xp.toLocaleString('pt-BR')} de ${s.xpMax.toLocaleString('pt-BR')} XP</span><span>${earned()} de ${BADGES.length} conquistas</span></div></div>
    <div class="rep-grid">
     <div class="rep-col">
      <div class="res-top">
-       <div class="ring-box"><div class="score-ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#E3EAF1" stroke-width="12"/><circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/></svg><div class="val"><b id="scoreNum">0</b></div></div><span class="ring-lab">Índice de 0 a 100</span></div>
-       <div><span class="medal" style="--mc:${col}"><svg><use href="#i-trophy"/></svg>Nível ${li+1} · ${MEDALS[li]}</span><div class="res-level">${L[1]}</div><p class="res-text">${L[2]}</p></div>
+       <div class="ring-box"><div class="score-ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#E3EAF1" stroke-width="12"/><circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="${has&&m>0?'round':'butt'}" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/></svg><div class="val"><b id="scoreNum">${has?f2(0):'–'}</b></div></div><span class="ring-lab">Maturidade de 0 a 5</span></div>
+       <div><span class="medal" style="--mc:${col}"><svg><use href="#i-trophy"/></svg>${has?`Nível ${lv} · ${f1(pc)}%`:'Sem dados'}</span><div class="res-level">${has?LEVELS[lv][0]:'Sem itens pontuados'}</div><p class="res-text">${has?LEVELS[lv][1]:'Responda ao menos uma pergunta com nota para calcular o índice.'}</p></div>
      </div>
+     ${ruler(s.mean,s.done)}
+     ${s.crit||s.critNA?`<p class="crit-note">${$('#critNote').innerHTML}</p>`:''}
      <div class="money">
        <div><span class="mono">Perda anual com paradas</span><div class="v o">${fmtBRL(loss)}</div><p>${fmtBRL(S.costH)} por hora × ${S.hours} h por mês × 12</p></div>
-       <div><span class="mono">Potencial de recuperação</span><div class="v g">até ${fmtBRL(rec)}</div><p>Faixa de referência de ${Math.round(pct*100)}% para o seu nível de maturidade</p></div>
+       ${full&&has?`<div><span class="mono">Potencial de recuperação</span><div class="v g">até ${fmtBRL(recv)}</div><p>Faixa de referência de ${Math.round(pct*100)}% para o seu nível de maturidade</p></div>`:''}
      </div>
-     <div class="radar-wrap"><div class="radar">${radarSVG(ds,true)}</div>
-       <div class="dimlist">${DIMS.map((d,k)=>`<div class="dimrow"><div class="mono"><span>${d}</span><span>${Math.round(ds[k])}</span></div><div class="bar"><b style="--w:${ds[k]}%;background:${ds[k]<34?'#D64545':ds[k]<67?'#E8A317':'#22A06B'}"></b></div></div>`).join('')}</div></div>
-     <div class="rep-badges">${BADGES.map((b,d)=>`<span class="badge ${S.badges.has(d)?'on':''}"><svg><use href="#i-trophy"/></svg>${b}</span>`).join('')}</div>
+     <div class="radar-wrap"><div class="radar">${radarSVG(ds)}</div>
+       <div class="dimlist">${CK.map((c,k)=>`<div class="dimrow"><div class="mono"><span>${c} · ${CH[c][0]}</span><span>${f2(ds[k])}</span></div><div class="bar"><b style="--w:${(ds[k]||0)*20}%;background:${ds[k]===null?'transparent':LCOL[cls(ds[k])]}"></b></div></div>`).join('')}</div></div>
+     <div class="rep-badges">${pills()}</div>
     </div>
     <div class="rep-col">
-     <div class="plan"><h4>Seu plano de ação priorizado</h4><span class="wave-rec">Começar pela Onda ${wave[0]} · ${wave[1]}</span><p class="res-text" style="margin:0 0 12px">${wave[2]}</p>
-       ${acts.length?`<ol>${acts.map(x=>`<li><span class="id">${x.a[0]==='ON1'?'O1':x.a[0]}</span><div><b>${x.a[1]}</b><span>${x.a[2]}</span></div><em class="${x.a[4]?'hot':''}">${x.a[4]?'Imediato':'Onda '+x.a[3]}</em></li>`).join('')}</ol>`:'<p class="res-text">Todas as práticas estão no nível de referência. O próximo passo é reavaliar maturidade e vulnerabilidades (C04) e sustentar o valor.</p>'}
-     </div>
-     <div class="res-ctas"><a class="btn btn-primary" href="#contato" id="sendDiag">Enviar meu diagnóstico ao Jefferson <svg><use href="#i-arrow"/></svg></a><button class="linkbtn" id="redo" type="button">↻ Jogar de novo</button></div>
-     <p class="disclaimer">Estimativa didática para iniciar a conversa. Pela metodologia da Jeff.Eng.Tec, metas e ganhos só são definidos após baseline validado e visita técnica.</p>
+     ${full?`<div class="plan"><h4>Seu plano de evolução</h4>${has?`<span class="wave-rec">Começar pela Onda ${wave[0]} · ${wave[1]}</span><p class="res-text" style="margin:0 0 14px">${wave[2]}</p>`:''}
+       <div class="pstats"><div><b>${p.gaps.length}</b><span>itens abaixo do nível 3</span></div><div><b>${p.crit.length}</b><span>lacunas críticas</span></div><div><b>${p.keep.length}</b><span>itens a sustentar</span></div><div><b>${f2(p.proj)}</b><span>cenário com todas as lacunas em 3</span></div></div>
+       ${top.length?`<p class="res-text" style="margin:16px 0 10px">Prioridades de intervenção</p><ol>${top.map((r,i)=>`<li><span class="id">${String(i+1).padStart(2,'0')}</span><div><b>${escH(r.q.topic)}</b><span>${escH(r.acts[0][1])}</span></div><em class="${r.q.weight===5?'hot':''}">${r.v} → 3 · ${r.prio}</em></li>`).join('')}</ol>`:has?'<p class="res-text" style="margin-top:14px">Nenhum item pontuado está abaixo do nível 3. O foco agora é sustentar e evoluir.</p>':''}
+     </div>`:`<div class="plan"><h4>Plano de evolução bloqueado</h4><p class="res-text" style="margin:8px 0 16px">${s.total-s.done===1?'Falta 1 pergunta':`Faltam ${s.total-s.done} perguntas`} para liberar o plano com ações por item, prioridades e responsáveis.</p><button class="btn btn-primary" id="pendBtn" type="button">Continuar missão <svg><use href="#i-arrow"/></svg></button></div>`}
+     <div class="res-ctas">${full?'<a class="btn btn-primary" href="#contato" id="sendDiag">Enviar meu diagnóstico ao Jefferson <svg><use href="#i-arrow"/></svg></a>':''}</div>
+     <div class="res-ctas exp">${full?'<button class="linkbtn" id="expCsv" type="button">Baixar plano (Excel)</button>':''}<button class="linkbtn" id="expJson" type="button">Baixar respostas (JSON)</button><button class="linkbtn" id="expPdf" type="button">Imprimir ou salvar PDF</button><button class="linkbtn" id="revBtn" type="button">Revisar respostas</button><button class="linkbtn" id="redo" type="button">↻ Jogar de novo</button></div>
+     <p class="disclaimer">Autoavaliação orientativa, inspirada na ISO 55001:2024, no IAM e no GFMAM. Não é certificação nem auditoria de conformidade, e as medalhas são autodeclaradas. Valores em reais são estimativa didática: metas e ganhos só são definidos após baseline validado e visita técnica.</p>
     </div>
    </div>
+   ${full?`<div class="rep-full"><h4>Ações por capítulo</h4><p>Trilha completa de cada item até o nível mínimo 3, e o que fazer para sustentar o que já está bom.</p>${CK.map((c,k)=>{const it=p.all.filter(r=>r.q.cl===c),g=it.filter(r=>r.gap>0).length;return `<details class="rch"><summary><b>${c} · ${CH[c][0]}</b><span>${it.length} itens · ${g} ${g===1?'lacuna':'lacunas'}</span><i>${f2(ds[k])}</i></summary><div class="rcs">${it.map(recCard).join('')}</div></details>`}).join('')}</div>`:''}
   </div>`;
-  requestAnimationFrame(()=>{setTimeout(()=>{const a=$('#ringArc');if(a)a.style.strokeDashoffset=C*(1-sc/100);game.querySelector('.report').classList.add('go')},80)});
-  const el=$('#scoreNum'),t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(sc*e);if(p<1)requestAnimationFrame(tick);else{SFX.done()}})(t0);
-  $('#redo').onclick=()=>{S.ans.fill(null);S.badges.clear();S.xp=0;S.step=-1;renderSetup();renderPlant();$('#simulador .sim-shell').scrollIntoView({block:'start',behavior:'smooth'})};
-  $('#sendDiag').onclick=()=>{
+  requestAnimationFrame(()=>{setTimeout(()=>{const a=$('#ringArc');if(a)a.style.strokeDashoffset=C*(1-pc/100);const r=game.querySelector('.report');if(r)r.classList.add('go')},80)});
+  if(has){const el=$('#scoreNum'),t0=performance.now();(function tick(t){const q=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-q,3);el.textContent=f2(q<1?m*e:m);if(q<1)requestAnimationFrame(tick);else if(full)SFX.done()})(t0)}
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('#pendBtn',()=>goQ(pending()));
+  on('#revBtn',()=>goQ(0));
+  on('#expCsv',exportCSV);on('#expJson',exportJSON);on('#expPdf',()=>window.print());
+  on('#redo',e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Apagar as respostas? Clique de novo';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='↻ Jogar de novo'}},4000);return}
+    S.ans={};S.ev={};S.nj={};S.seen=false;save();renderSetup();renderPlant();$('.sim-shell').scrollIntoView({block:'start',behavior:'smooth'})});
+  on('#sendDiag',()=>{
     $('#cSetor').value=S.sector;
-    const s=S.summary;
-    $('#cMsg').value=`Fiz o diagnóstico no site.\nÍndice de confiabilidade: ${s.sc}/100 (${s.L[1]}).\nPerda anual estimada com paradas: ${fmtBRL(s.loss)}.\nRecomendação: começar pela Onda ${s.wave[0]} (${s.wave[1]}).\nPrioridades: ${s.acts.map(x=>x.a[1]).join('; ')||'reavaliar maturidade'}.\nGostaria de agendar uma visita técnica.`;
-  };
+    $('#cMsg').value=`Fiz o diagnóstico no site.\n${has?`Maturidade: ${f2(m)} de 5 (${LEVELS[lv][0]}, ${f1(pc)}%).\nItens abaixo do nível 3: ${p.gaps.length}, sendo ${p.crit.length} de peso 5.\n`:''}Perda anual estimada com paradas: ${fmtBRL(loss)}.\n${has?`Recomendação: começar pela Onda ${wave[0]} (${wave[1]}).\n`:''}Prioridades: ${top.slice(0,5).map(r=>r.q.topic).join('; ')||'sustentar as práticas atuais'}.\nGostaria de agendar uma visita técnica.`;
+  });
   game.scrollIntoView({block:'start',behavior:'smooth'});
 }
 
-/* estado inicial: exemplo já preenchido no painel, setup visível */
-renderSetup();renderPlant();
+/* exportações */
+function dl(name,type,txt){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const cell=v=>{let t=String(v??'');if(/^[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+function exportCSV(){
+  if(pending()>=0)return;
+  const rows=[['ID','Capítulo','Tema','ISO 55001','Peso','Nível atual','Meta mínima','Nível a manter','Lacuna até 3','Prioridade','Onda','Responsável sugerido','Ações recomendadas','Critério nível 3','Evidência esperada','Evidência registrada','Prazo','Status']];
+  plan().all.sort((a,b)=>(b.gap>0)-(a.gap>0)||recSort(a,b)).forEach(r=>{const q=r.q;rows.push([q.id,q.cl,q.topic,q.iso,q.weight,r.na?'N/A':r.v,r.na?'':3,r.na?'':Math.max(3,r.v),r.gap??'',r.prio,r.wave,q.owner,r.acts.map(a=>a[0]+': '+a[1]).join(' | '),q.options[3],q.evidence,r.na?'Justificativa N/A: '+S.nj[q.id]:S.ev[q.id]||'','A definir',r.na?'Validar aplicabilidade':r.gap>0?'Não iniciado':'Sustentar'])});
+  dl('Plano_de_Evolucao_JEFFENGTEC.csv','text/csv;charset=utf-8','\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n'));
+}
+function exportJSON(){
+  const s=score(),full=s.done===s.total,p=plan();
+  dl('Diagnostico_JEFFENGTEC.json','application/json',JSON.stringify({instrumento:'Simulador Rev. 04 / Memorial Rev. 06',data:new Date().toISOString(),segmento:S.sector,custoHoraParada:S.costH,horasParadaMes:S.hours,situacao:full?'final':'parcial',
+    maturidade:s.mean,indicePercentual:s.mean===null?null:s.mean*20,classe:s.mean===null?null:LEVELS[cls(s.mean)][0],xp:s.xp,xpMaximoAplicavel:s.xpMax,lacunasCriticas:s.crit,
+    capitulos:CK.map(c=>({capitulo:c,nome:CH[c][0],maturidade:score(byCh(c)).mean})),
+    conquistas:BADGES.map(b=>({nome:b.n,situacao:badge(b).status})),
+    respostas:Q.map(q=>({id:q.id,capitulo:q.cl,tema:q.topic,pergunta:q.q,alternativas:q.options,iso:q.iso,gfmam:q.gfmam,peso:q.weight,nivel:num(q),alternativa:num(q)===null?(isNA(q)?'N/A':null):LT[num(q)],justificativaNA:isNA(q)?S.nj[q.id]:null,evidencia:S.ev[q.id]||null})),
+    planoDeEvolucao:full?{cenarioNivel3:p.proj,itens:p.all.map(r=>({id:r.q.id,nivel:r.v,lacuna:r.gap,prioridade:r.prio,onda:r.wave,responsavel:r.q.owner,acoes:r.acts.map(a=>({etapa:a[0],acao:a[1]}))}))}:null},null,2));
+}
+let shut=[];
+addEventListener('beforeprint',()=>{shut=[...document.querySelectorAll('.rch:not([open])')];shut.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{shut.forEach(d=>d.open=false);shut=[]});
+
+renderSetup();renderPlant();renderCatalog();
 
 
 /* calculadora da home */
@@ -1790,7 +2020,7 @@ function renderArticle(slug){const a=ARTS.find(x=>x.slug===slug);if(!a)return fa
    <div class="rd-meta"><img src="${jimg}" alt=""><span><b>Jefferson Alvarenga Lima</b>Fundador da Jeff.Eng.Tec · consultor sênior em confiabilidade</span></div></div>${cover}</header>
    <div class="wrap"><div class="rd-body">${body}
    <div class="rd-tie"><div><span class="mono">No método Jeff.Eng.Tec</span><b>${a.tie[0]}</b><span style="color:var(--ink-2)">${a.tie[1]}</span></div><a class="more-link" href="#metodo" style="margin-top:0">Ver o método <svg><use href="#i-arrow"/></svg></a></div></div>
-   <div class="rd-cta"><div><b>Como está a sua planta?</b><span>Faça o diagnóstico em 3 minutos ou converse direto com o Jefferson.</span></div><div class="ctas"><a class="btn btn-primary" href="#simulador">Fazer o diagnóstico</a><a class="btn btn-ghost" href="#contato">Agendar visita</a></div></div>
+   <div class="rd-cta"><div><b>Como está a sua planta?</b><span>Faça o diagnóstico de maturidade ou converse direto com o Jefferson.</span></div><div class="ctas"><a class="btn btn-primary" href="#simulador">Fazer o diagnóstico</a><a class="btn btn-ghost" href="#contato">Agendar visita</a></div></div>
    <section class="rd-rel" aria-label="Artigos relacionados"><h2>Leia também</h2><div class="art-grid">${rel}</div></section></div>`;
   document.title=a.title+' · Jeff.Eng.Tec';return true}
 /* abas */
@@ -1837,11 +2067,11 @@ const F={
  rca:{say:['Falha que se repete é dinheiro saindo todo mês. Fazemos <b>RCA</b> das falhas recorrentes com <b>FRACAS</b>: análise causal, plano de ação e verificação de eficácia.','Começamos pelo Pareto das grandes perdas para atacar primeiro os bad actors.'],q:BACK},
  iso:{say:['Estruturamos o sistema de gestão de ativos alinhado à <b>ISO 55001</b>: política, SAMP, planos e governança.','E apoiamos decisões de reformar ou substituir com <b>LCC/TOTEX</b>. O time liderado pelo Jefferson ficou em 2º lugar na ABRAMAN 2025 com um estudo de LCCA de motores elétricos.'],q:BACK},
  loto:{say:['Segurança vem antes de qualquer melhoria. Padronizamos o <b>bloqueio de energias</b> com cartilha, etapas dentro da OS, autorização e verificação.','No nosso método ele é tratado como prioridade <b>imediata</b> da Onda 1.'],q:BACK},
- paradas:{say:['Entendo. Quando a urgência vira rotina, a manutenção perde o controle e o custo cresce sem aparecer no orçamento.','Nesse cenário começamos pela <b>Onda 1 · Estabilizar</b>: Pareto de perdas, RCA das falhas recorrentes, fluxo de OS e bloqueio seguro.','Quer descobrir quanto essas paradas custam por ano? O simulador calcula em 3 minutos.'],q:[['Fazer o diagnóstico','diagnostico'],['Agendar visita técnica','visita'],['Ver o método em 3 ondas','pg-metodo']]},
+ paradas:{say:['Entendo. Quando a urgência vira rotina, a manutenção perde o controle e o custo cresce sem aparecer no orçamento.','Nesse cenário começamos pela <b>Onda 1 · Estabilizar</b>: Pareto de perdas, RCA das falhas recorrentes, fluxo de OS e bloqueio seguro.','Quer descobrir quanto essas paradas custam por ano? O simulador calcula na hora.'],q:[['Fazer o diagnóstico','diagnostico'],['Agendar visita técnica','visita'],['Ver o método em 3 ondas','pg-metodo']]},
  setores:{say:['Nossa experiência vem de dentro de operações de <b>siderurgia, mineração e portos</b>, e atendemos também <b>energia</b> e outras indústrias com ativos críticos.','Atuamos em todo o Brasil e na América Latina, a partir de Campos dos Goytacazes-RJ.'],q:[['Ver cases por setor','pg-cases'],['Agendar visita técnica','visita'],['Voltar ao menu','menu']]},
  jefferson:{say:['<b>Jefferson Alvarenga Lima</b> é o fundador da Jeff.Eng.Tec, com mais de 30 anos em siderurgia, mineração e portos.','Coordenou o PCM no sistema Minas-Rio (LLX) e liderou a engenharia de manutenção e confiabilidade na Ferroport, no Porto do Açu.'],q:[['Ver a trajetória completa','pg-quem-somos'],['Falar com ele','visita'],['Voltar ao menu','menu']]},
  preco:{say:['Cada projeto começa por um <b>diagnóstico</b> com visita técnica. O escopo e o investimento são definidos a partir do baseline da sua planta, sem pacote genérico.','Posso adiantar seu pedido de visita?'],q:[['Sim, agendar visita','visita'],['Primeiro, fazer o diagnóstico','diagnostico'],['Voltar ao menu','menu']]},
- diagnostico:{say:['Ótimo! Vou abrir o <b>Simulador de confiabilidade</b>. São 10 perguntas e o resultado sai na hora, com o plano de ação.'],after:()=>setTimeout(()=>go('simulador'),900),q:[['Voltar ao menu','menu']]},
+ diagnostico:{say:['Ótimo! Vou abrir o <b>Simulador de confiabilidade</b>. São 66 perguntas em 7 capítulos da ISO 55001. Você pode pular, voltar e ver o resultado parcial quando quiser. O plano de evolução sai ao concluir todas.'],after:()=>setTimeout(()=>go('simulador'),900),q:[['Voltar ao menu','menu']]},
  'pg-servicos':{say:['Abrindo a página de serviços.'],after:()=>go('servicos'),q:BACK},
  'pg-metodo':{say:['Abrindo o método em três ondas.'],after:()=>go('metodo'),q:BACK},
  'pg-cases':{say:['Abrindo os cases por setor.'],after:()=>go('cases'),q:BACK},
@@ -1849,7 +2079,7 @@ const F={
  visita:{say:['Perfeito, vou preparar seu pedido de visita técnica. São 4 perguntas rápidas.','Qual é o seu nome?'],ask:'nome'}
 };
 const PAINS=['Paradas e falhas recorrentes','PCM e backlog sem controle','Segurança e bloqueio (LOTO)','Gestão de ativos e ISO 55001','Ainda não sei, quero um diagnóstico'];
-const SECT=['Mineração','Portos e terminais','Siderurgia','Energia','Outra indústria'];
+const SECT=['Mineração','Portos e Terminais','Siderurgia de Aço','Energia','Papel e Celulose','Outra indústria'];
 function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function quick(opts){const w=document.createElement('div');w.className='quick';opts.forEach(([l,k])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{if(busy)return;w.remove();add('u',l);handle(k,l)};w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
