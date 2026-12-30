@@ -1,7 +1,7 @@
 # Jeff.Eng.Tec
 
-Site institucional da Jeff.Eng.Tec (engenharia de manutenção, confiabilidade e gestão de ativos).
+Site institucional da Jeff.Eng.Tec (engenharia de manutenção, confiabilidade e gestão de ativos). Site estático, publicado a partir da `main`.
 
-Site estático: abra `index.html` no navegador ou publique a pasta em qualquer hospedagem estática. As imagens ficam em `assets/`.
-
-Abas (navegação por `#`): `#inicio`, `#quem-somos`, `#servicos`, `#metodo`, `#simulador`, `#cases`, `#artigos`, `#contato` e páginas de artigo em `#artigo-<slug>`.
+- `index.html`: página principal, com abas por `#` (`#inicio`, `#quem-somos`, `#servicos`, `#metodo`, `#simulador`, `#cases`, `#artigos`, `#contato`, `#artigo-<slug>`).
+- `servicos/<slug>/index.html`: páginas de serviço, geradas por `python3 ferramentas/gerar-paginas.py` (junto com `sitemap.xml`). Não editar à mão.
+- `assets/site.css`, `assets/comum.js` (assistente, formulário e cookies), `assets/simulador-dados.js`, `assets/fit.css` e `assets/fit.js`. Ao editar, subir o `?v=`.
